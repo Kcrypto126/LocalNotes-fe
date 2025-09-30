@@ -1,0 +1,12 @@
+import { type RouteConfig, index, route, layout } from "@react-router/dev/routes";
+import { PATHS } from "./router/path";
+
+export default [
+    index("routes/home.tsx"),
+    route( PATHS.SIGNUP.url, PATHS.SIGNUP.path),
+    route(PATHS.SIGNIN.url, PATHS.SIGNIN.path),
+
+    layout("./features/dashboard/_layout.tsx",[
+        route(PATHS.DASHBOARD.INDEX.url, PATHS.DASHBOARD.INDEX.path)
+    ])
+] satisfies RouteConfig;

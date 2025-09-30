@@ -1,0 +1,29 @@
+export const PATHS = {
+    HOME:{
+        url:"/",
+        path:"./routes/home.tsx"
+    },
+    BUSINESS:{
+        url:"#/business",
+        path:""
+    },
+    EXPLORE:{
+        url:"#/explore",
+        path:""
+    },
+    SIGNIN:{
+        url:"/sign-in",
+        path:"./routes/SignInPage.tsx"
+    },
+    SIGNUP:{
+        url:"/sign-up",
+        path:"./routes/SignUpPage.tsx"
+    },
+    DASHBOARD:{
+        INDEX:{
+            url:"/dashboard",
+            path:"./features/dashboard/index.tsx"
+        }
+
+    }
+}

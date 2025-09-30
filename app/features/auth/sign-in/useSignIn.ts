@@ -1,0 +1,52 @@
+
+import { enqueueSnackbar } from "notistack";
+import { useState } from "react";
+import signUpService from "~/http/auth-api/auth.service";
+import type{  signInDAO, signInDTO } from "~/http/auth-api/types";
+import SessionManager, { SessionManagerKeys } from "~/utils/config/SessionManager";
+import { useNavigate } from "react-router";
+import { PATHS } from "~/router/path";
+import { useUserStore } from "~/stores/UserStore";
+
+export function useSignIn() {
+  const {user, setUser} = useUserStore()
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
+const [signInData, setSignInData] = useState<signInDAO | null>(null);
+  const signIn = async (dto: signInDTO) => {
+    setLoading(true);
+    const { data, error } = await signUpService.SignIn(dto);
+
+    if (error) {
+      console.log(error.messsage)
+      setSuccess(false);
+      setLoading(false);
+      enqueueSnackbar({
+        variant:"error",
+        message:error?.messsage
+      })
+      return { error };
+    }
+    if (data) {
+      setSignInData(data.data);
+      setUser(data.data)
+      console.log(signInData)
+      enqueueSnackbar({
+        variant:"success",
+        message:data?.message
+      })
+      SessionManager.Store({key: SessionManagerKeys.ACCESS_TOKEN,
+        value:data.data.token
+      })
+      if(user !== null && user.account_type !== "Business")
+      navigate(PATHS.DASHBOARD.INDEX.url)
+    }
+
+    setSuccess(true);
+    setLoading(false);
+    return {data: data?.data ?? null };
+  };
+
+  return { signIn, loading, success, signInData };
+}

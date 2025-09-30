@@ -1,0 +1,29 @@
+import { PublicHttpService } from "..";
+import type{ signUpDTO, signInDTO, signInDAO } from "./types";
+
+class SignUpService extends PublicHttpService{
+    constructor() {
+    super({
+      baseURL: "/accounts",
+    });
+  }
+    async SignUp(dto: signUpDTO) {
+    return await this.SendRequest({
+      method: "post",
+      path: "/register",
+      body: dto,
+    });
+    
+
+  }
+  async SignIn(dto: signInDTO) {
+    return await this.SendRequest<signInDAO>({
+      method: "post",
+      path: "/login",
+      body: dto,
+    });
+
+  }
+}
+
+export default new SignUpService()

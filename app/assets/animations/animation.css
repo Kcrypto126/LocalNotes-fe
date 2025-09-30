@@ -1,0 +1,143 @@
+Default mansory styles
+.mansory {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    max-height: 436px;
+    grid-template-areas:
+        "left-image first-middle-image second-middle-image end-image"
+        ". first-middle-image second-middle-image end-image"
+        ". first-middle-image second-middle-image end-image";
+}
+
+.mansory .g-1 {
+    grid-area: left-image;
+    margin-top: 100%;
+}
+
+.mansory .g-2 {
+    grid-area: first-middle-image;
+    align-self: flex-start;
+    margin-top: 30%;
+}
+
+.mansory .g-3 {
+    grid-area: first-middle-image;
+    align-self: center;
+    margin-top: 165%;   
+}
+
+.mansory .g-4 {
+    grid-area: second-middle-image;
+    align-self: flex-start;
+    margin-top: 30%;
+}
+
+.mansory .g-5 {
+    grid-area: second-middle-image;
+    align-self: center;
+    margin-top: 100%;
+}
+
+.mansory .g-6 {
+    grid-area: end-image;
+    align-self: flex-start;
+}
+
+.mansory .g-7 {
+    grid-area: end-image;
+    align-self: center;
+    margin-top: 110%;
+}
+
+
+.mansory .g-8,
+.mansory .g-9,
+.mansory .g-10 {
+    display: none;
+}
+
+
+.mansory-active {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    max-height: 650px;
+    grid-template-areas:
+        "left-image first-middle-image second-middle-image end-image"
+        "left-image first-middle-image second-middle-image end-image"
+        "left-image first-middle-image second-middle-image end-image";
+}
+
+
+.mansory-active .g-1 {
+    grid-area: left-image;
+    margin-top: 40%;
+    justify-self: end;
+}
+
+.mansory-active .g-2 {
+    grid-area: first-middle-image;
+    align-self: center;
+    margin-top: 30%;
+}
+
+.mansory-active .g-3 {
+    grid-area: first-middle-image;
+    align-self: end;
+    margin-top: 260%;   
+}
+
+.mansory-active .g-4 {
+    grid-area: second-middle-image;
+    align-self: start;
+    margin-top: 5%;
+    justify-self: start;
+    margin-left: -20%;
+}
+
+.mansory-active .g-5 {
+    grid-area: second-middle-image;
+    align-self: center;
+    margin-top: -30%;
+    justify-self: start;
+    margin-left: -20%;
+}
+
+.mansory-active .g-6 {
+    grid-area: end-image;
+    align-self: center;
+    margin-top: -80%;
+    justify-self: start;
+    margin-left: -25%;
+}
+
+.mansory-active .g-7 {
+    grid-area: end-image;
+    align-self: center;
+    justify-self: start;
+    margin-left: -25%;
+    margin-top: 95%;
+}
+
+
+.mansory-active .g-8 {
+    display: block;
+    grid-area: left-image;
+    margin-top: 160%;
+}
+
+.mansory-active .g-9 {
+    display: block;
+    grid-area: second-middle-image;
+    align-self: center;
+    margin-top: 195%;
+    justify-self: start;
+    margin-left: -20%;
+}
+
+.mansory-active .g-10 {
+    display: block;
+    grid-area: first-middle-image;
+    align-self: start;
+}
