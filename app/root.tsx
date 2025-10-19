@@ -31,7 +31,15 @@ export const links: Route.LinksFunction = () => [
     href:"https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
   }
 ];
-
+export function HydrateFallback() {
+  return (
+    <div className="flex items-center justify-center h-screen w-screen bg-white">
+      <div className="text-gray-700 text-lg font-medium animate-pulse">
+        Loading your experience...
+      </div>
+    </div>
+  );
+}
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -56,22 +64,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-
-    const [isClient, setIsClient] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // Ensure this runs only on the client
     setIsClient(true);
   }, []);
 
   if (!isClient) {
-    // Render a loader or fallback content during SSR
-    return (
-      <div className="flex items-center justify-center h-screen">
-        
-      </div>
-    );
+    // 👇 This is the first-time mount loader (optional)
+    return <HydrateFallback />;
   }
+
   return <Outlet />;
 }
 

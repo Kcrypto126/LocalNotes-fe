@@ -5,6 +5,7 @@ import TextEditor from "./TextEditor";
 import FormInput from "~/Components/form/formInput/FormInput";
 import StepIndicator from "./StepIndicator";
 import FormSelect from "~/Components/form/formSelect/FormSelect"; // adjust path
+import { useListStore } from "~/stores/listStore";
 
 const categoryOptions = [
   { value: "coffee", label: "Coffee" },
@@ -47,28 +48,26 @@ interface StepperFormProps {
 const StepperForm: React.FC<StepperFormProps> = ({ title, isNew }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
       const { watch } = useForm<FormValues>();
-
+  const {stepOneData, setNotes, setCafes, setStepOneData} = useListStore()
   const name = watch("name");
   const category = watch("category");
   const location = watch("location");
   const { register, handleSubmit, formState, control } = useForm<FormValues>({
     defaultValues: {
-      name: "List of good cafes in Paris",
-      category: "Coffee",
-      location: "Paris",
-      notes: [
-        "",
-      ],
-      shareOption: "Public",
-      allowComments: true,
-      allowShare: true,
-      specificUsers: [],
+      name: stepOneData.name,
+      category: stepOneData.category,
+      location: stepOneData.category,
+      notes: stepOneData.notes,
+      shareOption: stepOneData.shareOption,
+      allowComments: stepOneData.allowComments,
+      allowShare: stepOneData.allowShare,
+      specificUsers: stepOneData.specificUsers,
     },
   });
-
-  const [notes, setNotes] = useState<string[]>([
-    "",
-  ]);
+  const [notes, setNotesState] = useState(stepOneData.notes);
+  // const [notes, setNotes] = useState<string[]>([
+  //   "",
+  // ]);
 
   const [cafes] = useState<Cafe[]>([
     { id: 1, name: "Gabi Cafe", tags: ["Chill Spot"], description: "Lorem ipsum dolor sit amet..." },
@@ -77,20 +76,33 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew }) => {
     { id: 4, name: "Cafe04", tags: ["Late Night Food"], description: "---" },
   ]);
 
-  // --- Notes Handlers ---
-  const addNote = () => setNotes([...notes, "<p>Write something...</p>"]);
 
   const updateNote = (index: number, content: string) => {
-    const updated = [...notes];
-    updated[index] = content;
-    setNotes(updated);
-  };
-  const removeNote = (index: number) => setNotes(notes.filter((_, i) => i !== index));
+  const updated = [...notes];
+  updated[index] = content;
+  setNotesState(updated);
+  setNotes(updated);
+};
+  const addNote = () => {
+  const updated = [...notes, "<p>Write something...</p>"];
+  setNotesState(updated);
+  setNotes(updated);
+};
+
+const removeNote = (index: number) => {
+  const updated = notes.filter((_, i) => i !== index);
+  setNotesState(updated);
+  setNotes(updated);
+};
+
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log({ ...data, notes });
-    setCurrentStep(2);
-  };
+  const updatedData = { ...data, notes, cafes };
+  setStepOneData(updatedData); // ✅ stores everything globally
+  setCurrentStep(2);
+  console.log(stepOneData)
+};
+
 
   // --- Horizontal Step Indicator (default) ---
   
@@ -152,11 +164,11 @@ const Step1 = () => (
 
           {/* Notes */}
             <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-900 mb-2">
+            <label className="block text-sm font-bold text-black mb-2">
               Notes
             </label>
             {notes.map((note, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 mb-3">
+              <div key={index} className="p-4 mb-3">
                 <div className="flex justify-between items-center mb-2">
                   <h4 className="text-sm font-medium text-gray-700">
                     Note {index + 1}
@@ -165,9 +177,9 @@ const Step1 = () => (
                     <button
                       type="button"
                       onClick={() => removeNote(index)}
-                      className="p-1 text-gray-400 hover:text-red-600"
+                      className="p-4 text-red-600"
                     >
-                      <Icon icon="mdi:close" className="w-4 h-4" />
+                      <Icon icon="mdi:close" className="w-4 h-4 text-red-400" />
                     </button>
                   )}
                 </div>
@@ -180,13 +192,13 @@ const Step1 = () => (
               className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900 mt-3"
             >
               <Icon icon="mdi:plus" className="w-4 h-4" />
-              Add
+              Add Note
             </button>
           </div>
 
           {/* Cafes */}
           <div className="space-y-4 mb-6">
-            {cafes.map((cafe) => (
+            {stepOneData.cafes.map((cafe) => (
               <div key={cafe.id} className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg">
                 <div className="flex items-center gap-4 mb-2">
                  <Icon icon="mdi:drag" className="w-4 h-4 text-gray-400" />
@@ -220,6 +232,14 @@ const Step1 = () => (
                 </div>
               </div>
             ))}
+            <button
+              type="button"
+              onClick={addNote}
+              className="flex items-center gap-2 text-base font-medium text-[#0A86CD] px-6 bg-white rounded-xl py-3 shadow-xl mt-3"
+            >
+              <Icon icon="mdi:plus" className="w-4 h-4" />
+              Create New Tag
+            </button>
           </div>
           {/* Actions */}
           <div className="flex justify-between mt-8">
@@ -244,10 +264,12 @@ const Step1 = () => (
   );
   
  const Step2 = () => {
-  const shareOption = watch("shareOption");
-  const allowComments = watch("allowComments");
-  const allowShare = watch("allowShare");
-  console.log(notes)
+  // const shareOption = watch("shareOption");
+  // const allowComments = watch("allowComments");
+  // const allowShare = watch("allowShare");
+  // console.log(notes)
+  const {stepOneData}= useListStore();
+  const {cafes}= stepOneData;
 
   return (
     <div className="">
@@ -280,7 +302,7 @@ const Step1 = () => (
                     value={option}
                     {...register("shareOption")}
                     className="mt-1 text-orange-500 focus:ring-orange-500"
-                    defaultChecked={shareOption === option}
+                    defaultChecked={stepOneData.shareOption === option}
                   />
                   <div className="flex-1">
                     <div className="font-medium text-gray-900">{option}</div>
@@ -324,7 +346,7 @@ const Step1 = () => (
               <input
                 type="checkbox"
                 {...register("allowComments")}
-                defaultChecked={allowComments}
+                defaultChecked={stepOneData.allowComments}
                 className="text-blue-600 focus:ring-blue-500"
               />
               <span className="text-sm font-medium text-gray-900">
@@ -336,7 +358,7 @@ const Step1 = () => (
               <input
                 type="checkbox"
                 {...register("allowShare")}
-                defaultChecked={allowShare}
+                defaultChecked={stepOneData.allowShare}
                 className="text-blue-600 focus:ring-blue-500"
               />
               <span className="text-sm font-medium text-gray-900">
@@ -358,17 +380,17 @@ const Step1 = () => (
                   className="w-5 h-5 text-blue-600"
                 />
               </div>
-              <h4 className="text-lg font-semibold text-gray-900">{name}</h4>
+              <h4 className="text-lg font-semibold text-gray-900">{stepOneData.name}</h4>
             </div>
 
             <div className="mb-4">
               <div className="text-sm text-gray-600 mb-2">
-                <strong>Category:</strong> {category} &nbsp;&nbsp;&nbsp;
-                <strong>Location:</strong> {location}
+                <strong>Category:</strong> {stepOneData.category} &nbsp;&nbsp;&nbsp;
+                <strong>Location:</strong> {stepOneData.location}
               </div>
 
               {/* Render notes */}
-              {notes?.map((note, i) => (
+              {stepOneData.notes?.map((note, i) => (
                 <div
                   key={i}
                   className="text-sm text-gray-600 mb-1"
@@ -378,7 +400,7 @@ const Step1 = () => (
             </div>
 
             <div className="space-y-3">
-              {cafes.map((cafe) => (
+              {stepOneData.cafes.map((cafe) => (
                 <div
                   key={cafe.id}
                   className="flex items-start justify-between py-2"

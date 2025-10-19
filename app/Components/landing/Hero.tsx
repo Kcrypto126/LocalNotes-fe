@@ -21,8 +21,8 @@ function Hero() {
     }
   };
   return (
-    <div className="bg-light">
-      <div className="flex items-center w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl relative">
+    <div className="bg-light relative 2xl:pb-12">
+      <div className="flex items-center w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl">
         <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[55%] 2xl:w-[55%] pt-20 lg:pt-32 2xl:pt-[187px] text-black pb-28 lg:pb-40 xl:pb-[290px]">
           <h1 className="text-[40px] lg:text-[56px] xl:text-6xl 2xl:text-7xl font-semibold lg:leading-20 2xl:leading-[90px]">
             <span className="relative">Discover <img src={underline} alt="" className="w-[90px] lg:w-[190px] absolute -bottom-2" /></span> 
@@ -78,7 +78,7 @@ function Hero() {
         </div>
             <img src={one} alt="" className="absolute z-10 right-0 top-0 hidden lg:block md:w-1/5 lg:w-[24%] 2xl:w-auto h-auto" />
             <img src={two} alt="" className="absolute z-10 right-[22%] lg:right-[26%] 2xl:right-[27%] top-10 2xl:top-16 hidden lg:block md:w-1/5 lg:w-[16%] xl:w-[19%] 2xl:w-auto h-auto"  />
-            <img src={three} alt="" className="absolute z-10 right-3 lg:right-12 2xl:right-24 top-[51%] xl:top-1/2 2xl:top-[57%] hidden lg:block md:w-[19%] lg:w-1/5 h-auto"  />
+            <img src={three} alt="" className="absolute z-10 right-3 lg:right-12 2xl:right-24 top-[51%] xl:top-1/2 2xl:top-[54%] hidden lg:block md:w-[19%] lg:w-1/5 h-auto"  />
             <img src={four} alt="" className="absolute z-10 right-[22%] lg:right-[25%] top-[57%] 2xl:right-[27%] lg:top-[45%] xl:top-[46%] 2xl:top-1/2  hidden lg:block md:w-1/4 max-2xl:w-3/4 h-auto"  />
       </div>
     </div>

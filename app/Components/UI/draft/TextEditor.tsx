@@ -60,9 +60,9 @@ export default function TextEditor({ value, onChange }: Props) {
   };
 
   return (
-    <div className="border border-gray-200 rounded-lg shadow-sm bg-white p-3">
+    <div className="border border-gray-200 rounded-lg shadow-sm bg-white px-3 py-1 min-h-[70px]">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center p-2 space-x-2">
+      <div className="flex flex-wrap items-center p-2 space-x-4">
         {/* Undo / Redo */}
         <button onClick={() => editor.chain().focus().undo().run()}>
           <Icon icon="qlementine-icons:undo-16" />
@@ -79,7 +79,7 @@ export default function TextEditor({ value, onChange }: Props) {
             else editor.chain().focus().toggleHeading({ level: level as Level }).run();
           }}
           defaultValue="0"
-          className="px-1 py-1"
+          className="px-3 py-1"
         >
           <option value="0">Normal</option>
           <option value="1">H1</option>
@@ -140,7 +140,9 @@ export default function TextEditor({ value, onChange }: Props) {
       </div>
 
       {/* Editor */}
-      <EditorContent editor={editor} className=" min-h-fit outline-none focus:outline-none" />
+      <div className="border-none outline-none focus:outline-none focus:border-none">
+        <EditorContent editor={editor}  />
+      </div>
     </div>
   );
 }
