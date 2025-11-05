@@ -30,8 +30,9 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
     }
     if (data) {
       setSignInData(data.data);
-      setUser(data.data)
       console.log(signInData)
+      setUser(data.data)
+      console.log(user)
       enqueueSnackbar({
         variant:"success",
         message:data?.message

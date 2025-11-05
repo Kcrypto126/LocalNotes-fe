@@ -21,8 +21,16 @@ export const PATHS = {
     },
     DASHBOARD:{
         INDEX:{
-            url:"/dashboard",
+            url:"/dashboard/overview",
             path:"./features/dashboard/index.tsx"
+        },
+        PROFILE:{
+            url:"/dashboard/profile",
+            path:"./features/dashboard/profile/index.tsx"
+        },
+        EXPLORE:{
+            url:"/dashboard/explore",
+            path:"./features/dashboard/explore/index.tsx"
         }
 
     }

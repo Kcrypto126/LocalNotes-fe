@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import ListCard from '~/Components/UI/ListCard';
 import CardGrid from '~/Components/UI/CardGrid';
+import useEngagement from './useEngagementCard';
 
 // Dropdown Component
 interface DropdownProps {
@@ -25,9 +26,13 @@ const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
 
 
 const MyFavoritesDashboard: React.FC = () => {
+
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [favorites, setFavorites] = useState<string[]>(['1', '2', '3']);
-
+  const {list, isLoading, error} = useEngagement()
+    console.log('list data:', list);
+  console.log('list length:', list?.length);
+  console.log('list type:', typeof list);
   const toggleFavorite = (id: string) => {
     setFavorites(prev =>
       prev.includes(id)
@@ -36,80 +41,35 @@ const MyFavoritesDashboard: React.FC = () => {
     );
   };
 
-  const cardData = [
-    {
-      id: '1',
-      title: 'List of good cafes in Paris',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🍽️',
-      iconBg: 'bg-blue-100'
-    },
-    {
-      id: '2',
-      title: 'Famous tourist attractions',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🏛️',
-      iconBg: 'bg-cyan-100'
-    },
-    {
-      id: '3',
-      title: 'List of cinemas',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🎬',
-      iconBg: 'bg-purple-100'
-    },
-    {
-      id: '4',
-      title: 'List of good cafes in Paris',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🍽️',
-      iconBg: 'bg-blue-100'
-    },
-    {
-      id: '5',
-      title: 'Famous tourist attractions',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🏛️',
-      iconBg: 'bg-cyan-100'
-    },
-    {
-      id: '6',
-      title: 'List of cinemas',
-      timeAgo: '4 hours ago',
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl cursus dum sit nulla accusam sodales ornare. At urna viverra non suspendisse neque. Quis lobortis nisl cursus dum sit nulla accum',
-      reactions: 201,
-      saved: 99,
-      shares: 201,
-      tags: ['Personality Color', 'Coffee', '3 Notes'],
-      icon: '🎬',
-      iconBg: 'bg-purple-100'
-    }
-  ];
+if (isLoading) {
+    return (
+      <div className="bg-white p-4 pb-8 rounded-xl mt-6">
+        <div className="flex items-center justify-center py-20">
+          <div className="text-gray-500">Loading favorites...</div>
+        </div>
+      </div>
+    );
+  }
+
+  // Add error state
+  if (error) {
+    return (
+      <div className="bg-white p-4 pb-8 rounded-xl mt-6">
+        <div className="flex items-center justify-center py-20">
+          <div className="text-red-500">Error loading favorites</div>
+        </div>
+      </div>
+    );
+  }
+   if (!list || list.length === 0) {
+    return (
+      <div className="bg-white p-4 pb-8 rounded-xl mt-6">
+        <div className="flex items-center justify-center py-20">
+          <div className="text-gray-500">No favorites found</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white p-4 pb-8 rounded-xl mt-6">
@@ -175,12 +135,21 @@ const MyFavoritesDashboard: React.FC = () => {
 
         {/* Cards Grid */}
         <CardGrid columns={3} gap={6}>
-          {cardData.map((card) => (
+          {list?.map((card) => (
             <ListCard
               key={card.id}
-              {...card}
-              isFavorited={favorites.includes(card.id)}
+              title={card.name}
+              id={card.id}
+              published_at={card.published_at}
+              description={card.notes}
+              reactions={card.likes}
+              saves={card.saves}
+              shares={card.shared_with.length}
+              items={card.items}
+              is_pinned={card.isPinned}
               onToggleFavorite={toggleFavorite}
+              location={card.location}
+              category={card.category}
             />
           ))}
         </CardGrid>

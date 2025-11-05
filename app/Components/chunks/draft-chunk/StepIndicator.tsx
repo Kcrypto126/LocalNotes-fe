@@ -13,7 +13,7 @@ const StepIndicator: React.FC<StepIndicatorProps> = ({
   if (direction === "horizontal") {
     return (
       <div className="flex flex-col gap-y-3">
-        <div className="flex items-center justify-center w-1/4 mx-auto">
+        <div className="flex items-center justify-center w-1/3 mx-auto">
         <div
           className={`w-10 h-8 flex items-center justify-center rounded-full font-medium ${
             currentStep >= 1
@@ -40,11 +40,11 @@ const StepIndicator: React.FC<StepIndicatorProps> = ({
           2
         </div>
       </div>
-      <div className="flex items-center justify-between w-1/4 mx-auto">
-          <div className="mt-2 text-left">
+      <div className="flex items-start justify-between w-1/3 mx-auto">
+          <div className="mt-2 text-left -ml-8">
             <h3 className="font-semibold">Name and Category</h3>
           </div>
-          <div className="mt-2 text-left">
+          <div className="mt-2 text-left -mr-3">
             <h3 className="font-semibold">Publish</h3>
           </div>
         </div>

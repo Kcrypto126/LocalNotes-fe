@@ -18,6 +18,7 @@ function FormInput<TFieldValues extends FieldValues>({
   rules,
   disabled,
   small,
+  onChange:customOnChange
 }: FormInputProps<TFieldValues>) {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -60,6 +61,10 @@ function FormInput<TFieldValues extends FieldValues>({
               disabled={disabled}
               {...register(name, )}
               onInput={removeEmojis}
+              onChange={(e) => {
+                register(name).onChange(e); // Call react-hook-form's onChange
+                customOnChange?.(e); // Call custom onChange
+              }}
             />
             {type === "password" && (
               <div
