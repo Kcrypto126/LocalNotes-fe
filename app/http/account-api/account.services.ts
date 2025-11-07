@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { profileDAO } from "./types";
+import type { profileItemDAO } from "./types";
 
 class AccountService extends AppHttpService{
     constructor(){
@@ -7,8 +7,8 @@ class AccountService extends AppHttpService{
             baseURL:"/accounts"
         })
     }
-    async fetchUsers(){
-       return await this.SendRequest<profileDAO>({
+    async fetchUser(){
+       return await this.SendRequest<profileItemDAO>({
         method:"get",
         path:"/profile"
        }) 

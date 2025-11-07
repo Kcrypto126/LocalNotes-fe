@@ -1,0 +1,48 @@
+import { AppHttpService } from "..";
+import type { CreateListDTO, serchDTO, ListItemDAO,listDTO } from "./types";
+
+class ListService extends AppHttpService{
+    constructor() {
+    super({
+      baseURL: "/lists",
+    });
+    }
+    async fetchLists(){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:"/",
+      
+      })
+    }
+    async fetchTrendingLists(){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:"/trending-lists",
+      })
+    }
+    async fetchOtherLists(dto:listDTO){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:"/other-lists",
+        query:dto,
+      })
+    }
+    async searchLists(dto:serchDTO){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:"/search",
+        query:dto,
+      })
+    }
+    async createList(dto: CreateListDTO){
+      return await this.SendRequest<ListItemDAO>({
+        method:"post",
+        path:"/",
+        body:dto,
+      })
+    }
+
+    
+}
+
+export default new ListService()

@@ -10,7 +10,7 @@ type Tab = {
 
 const tabs: Tab[] = [
   { name: "Dashboard", icon: "fluent:grid-circles-28-regular", path: `${PATHS.DASHBOARD.INDEX.url}` },
-  { name: "Explore", icon: "ph:rocket-launch", path: "/explore" },
+  { name: "Explore", icon: "ph:rocket-launch", path: `${PATHS.DASHBOARD.EXPLORE.url}`},
   { name: "Smart Picks", icon: "ph:sparkle-light", path: "/smart-picks" },
 ];
 

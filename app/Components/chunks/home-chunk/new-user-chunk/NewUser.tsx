@@ -1,7 +1,8 @@
 import React from 'react'
 import WelcomeSection from '../returning-user-chunk/welcome-chunk/WelcomeSection'
-import StepperForm from '~/Components/UI/draft/StepperForm'
+import StepperForm from '~/Components/chunks/draft-chunk/StepperForm'
 import { useUserStore } from '~/stores/UserStore'
+import ColorPersonalityQuiz from '../../personality-picker/ColorPersonalityQuiz'
 
 function NewUser() {
     const {user} = useUserStore()
@@ -11,7 +12,7 @@ function NewUser() {
     <div className='pt-6'>
         <WelcomeSection userName={firstName ? firstName : ""} />
         <StepperForm title='How it Works' isNew={true}/>
-        {/* <StepperForm /> */}
+        <ColorPersonalityQuiz />
     </div>
   )
 }

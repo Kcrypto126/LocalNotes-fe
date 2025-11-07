@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import useActivityFeed from './useActivityFeed';
 import ActivityFeedSkeleton from './ActivitySkeleton';
-import type { ActivityItemDAO } from '~/http/list-api/type';
+import type { ActivityItemDAO } from '~/http/home-api/type';
 import ActivityItemComponent from './ActivityItemComponent';
 
 interface ActivityFeedProps {

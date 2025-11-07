@@ -17,4 +17,5 @@ export interface FormSelectProps<TFieldValues extends FieldValues> {
   multi?: boolean;
   small?: boolean;
   defaultValue?: any;
+  onChange?:(value:any)=> void;
 };

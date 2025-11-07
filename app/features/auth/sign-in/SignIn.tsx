@@ -49,11 +49,13 @@ function SignIn() {
           className="absolute inset-0 z-0 w-full h-screen  object-fill aspect-[calc(4*2+4)/calc(14)]"
         />
         <div className="relative z-10 flex flex-col justify-between h-full">
-          <div className="flex items-center space-x-2 text-white">
+          <Link to={PATHS.HOME.url}>
+            <div className="flex items-center space-x-2 text-white">
             <span className="font-bold text-lg madimi-one-regular">
               LocalNotes
             </span>
           </div>
+          </Link>
           <div className="mt-auto">
             <h2 className="text-4xl font-bold leading-tight mb-4">
               Not just a list. A lifestyle.

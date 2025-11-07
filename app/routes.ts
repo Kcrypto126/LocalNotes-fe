@@ -7,6 +7,8 @@ export default [
     route(PATHS.SIGNIN.url, PATHS.SIGNIN.path),
 
     layout("./features/dashboard/_layout.tsx",[
-        route(PATHS.DASHBOARD.INDEX.url, PATHS.DASHBOARD.INDEX.path)
+        route(PATHS.DASHBOARD.INDEX.url, PATHS.DASHBOARD.INDEX.path),
+        route(PATHS.DASHBOARD.PROFILE.url, PATHS.DASHBOARD.PROFILE.path),
+        route(PATHS.DASHBOARD.EXPLORE.url, PATHS.DASHBOARD.EXPLORE.path)
     ])
 ] satisfies RouteConfig;

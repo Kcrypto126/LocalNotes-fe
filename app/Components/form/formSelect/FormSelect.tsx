@@ -6,17 +6,18 @@ import { type FormSelectProps } from "./types";
 
 function FormSelect<TFieldValues extends FieldValues>({
   label,
-  subLabel, // optional
-  bottomLabel, // optional
+  subLabel,
+  bottomLabel,
   control,
   name,
-  placeholder, // optional
+  placeholder,
   options,
   formState,
   rules,
   disabled,
   multi,
   defaultValue,
+  onChange: customOnChange,
 }: FormSelectProps<TFieldValues>) {
   return (
     <div className="FormSelect">
@@ -31,7 +32,12 @@ function FormSelect<TFieldValues extends FieldValues>({
         render={({ field: { onChange, onBlur, value } }) => (
           <Select
             options={options}
-           onChange={(val) => onChange(val)}
+            onChange={(val) => {
+              onChange(val); // Update react-hook-form
+              if (customOnChange) {
+                customOnChange(val); // Call your custom onChange
+              }
+            }}
             value={value}
             onBlur={onBlur}
             placeholder={placeholder}

@@ -1,0 +1,61 @@
+export interface Tag {
+  id:number;
+  business: string;
+  tags: string[];
+  new_tags: string[];
+  description: string;
+}
+export interface Location {
+  city:string;
+  region:string;
+  country:string;
+  latitude:number;
+  longitude:number;
+}
+export interface CreateListDTO {
+  name: string;
+  location: Location;
+  category: string;
+  items: Tag[];
+  notes: string;
+  privacy: string;
+  others_can_comment: boolean;
+  others_can_share: boolean;
+  shared_with: string[];
+}
+export interface ListItemDAO {
+  id:string;
+  name: string;
+  location: Location;
+  category: string;
+  items: Tag[];
+  notes: string;
+  privacy: string;
+  others_can_comment: boolean;
+  others_can_share: boolean;
+  shared_with: string[];
+  published_at:string;
+  saves:number;
+  is_published:boolean;
+  isPinned:boolean;
+  created_at:string;
+  likes:0;
+}
+
+export type ListDAO ={
+  data: ListItemDAO[];
+  message: string;
+  pagination: {
+    next: number | null;
+    page: number;
+    total: number;
+  };
+  success: boolean;
+}
+
+export interface serchDTO{
+  query:string;
+}
+export interface listDTO{
+  category:string;
+}

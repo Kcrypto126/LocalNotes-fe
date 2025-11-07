@@ -42,7 +42,7 @@ export default function DashboardLayout() {
         onVoiceSearch={handleVoiceSearch}
         onSettings={handleSettings}
         onNotifications={handleNotifications}
-        onUserProfile={handleUserProfile}
+        // onUserProfile={handleUserProfile}
       />
       <main className="min-h-screen h-full pb-10 bg-slate-50">
         <TopNav />

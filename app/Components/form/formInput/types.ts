@@ -16,4 +16,5 @@ export type FormInputProps<TFieldValues extends FieldValues> = {
   rules?: Record<string, any>;
   disabled?: boolean;
   small?: boolean;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 };

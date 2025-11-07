@@ -27,3 +27,20 @@ export type ActivitiesDAO = {
   };
   success: boolean;
 };
+
+
+export interface categoriesItemDAO{
+  name:string;
+  id:string;
+}
+export type CategoriesDAO ={
+  data: categoriesItemDAO[];
+  message: string;
+  pagination: {
+    next: number | null;
+    page: number;
+    total: number;
+  };
+  success: boolean;
+}
+

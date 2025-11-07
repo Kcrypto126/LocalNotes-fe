@@ -5,9 +5,10 @@ import bg from "~/assets/illustrations/dashboard-bg.svg"
 
 interface WelcomeSectionProps {
   userName: string;
+  openModal?:()=> void;
 }
 
-const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName }) => {
+const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, openModal }) => {
   return (
     <div 
       className="bg-[#E76E04]/10 p-6 rounded-xl relative overflow-clip"
@@ -21,7 +22,7 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName }) => {
       <p className="mb-10">
         Your experience could be just what someone else needs—let’s hear it!
       </p>
-      <UiButton children={"Create New List"}  frontIcon={<Icon icon="mdi:plus" width="24" height="24"  style={{color: "#fff"}} />} className='bg-primary text-white font-semibold' />
+      <UiButton onClick={openModal} children={"Create New List"}  frontIcon={<Icon icon="mdi:plus" width="24" height="24"  style={{color: "#fff"}} />} className='bg-primary text-white font-semibold' />
       <img src={bg} alt="" className='absolute -top-16 right-0 z-[1]'/>
     </div>
   );

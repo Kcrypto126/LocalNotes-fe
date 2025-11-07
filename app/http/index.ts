@@ -43,17 +43,17 @@ export class HttpService {
       const instance = axios.create(params());
 
       instance.interceptors.request.use((config) => {
-        // emitPageLoadStart();
+ 
         return config;
       });
 
       instance.interceptors.response.use(
         (config) => {
-        //   emitPageLoadEnd();
+ 
           return config;
         },
         (error) => {
-        //   emitPageLoadEnd();
+
           return Promise.reject(error);
         }
       );
@@ -72,7 +72,6 @@ export class HttpService {
       const { data: apiResponse } = await fn;
       data = apiResponse;
     } catch (_error: any) {
-    //   emitPageLoadEnd();
       error = _error.response?.data || {
         message: _error.message,
         statusCode: 400,

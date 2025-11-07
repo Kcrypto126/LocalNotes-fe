@@ -1,4 +1,4 @@
-import type { ActivityItemDAO } from "~/http/list-api/type";
+import type { ActivityItemDAO } from "~/http/home-api/type";
 interface ActivityItemProps {
   activity: ActivityItemDAO;
   onListClick?: (listUrl: string, listName: string) => void;
