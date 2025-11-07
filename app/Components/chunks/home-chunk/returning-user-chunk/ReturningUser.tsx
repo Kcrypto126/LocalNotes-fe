@@ -16,16 +16,14 @@ export const ReturningUser = () => {
   const [openModal, setOpenModal] = useState(false);
   const [showPublishedModal, setShowPublishedModal] = useState(false);
 
-  // ✅ Handle success state in useEffect
+
   useEffect(() => {
     if (success) {
-      // Close the creation modal
+
       setOpenModal(false);
       
-      // Show the published modal
+ 
       setShowPublishedModal(true);
-      
-      // Optional: Reset success after 3 seconds
       const timer = setTimeout(() => {
         setSuccess(false);
       }, 3000);
@@ -51,20 +49,20 @@ export const ReturningUser = () => {
         <MyFavoritesDashboard />
       </div>
 
-      {/* Creation Modal */}
+  
       {openModal && (
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
           <StepperForm isNew={false} close={() => setOpenModal(false)} />
         </div>
       )}
 
-      {/* Published Success Modal */}
+     
       {showPublishedModal && (
         <PublishedModal
           isOpen={showPublishedModal}
           onClose={() => {
             setShowPublishedModal(false);
-            setSuccess(false); // Reset success state when closing
+            setSuccess(false); 
           }}
         />
       )}

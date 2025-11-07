@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 import { useUserStore } from "~/stores/UserStore";
 import { useListStore } from "~/stores/listStore";
+
 interface HeaderProps {
 	userName?: string;
 	onCreateList?: () => void;
@@ -27,7 +28,7 @@ const Navbar: React.FC<HeaderProps> = ({
 	const dropdownRef = useRef<HTMLDivElement | null>(null);
 	const navigate = useNavigate();
 	const {clearUser} = useUserStore();
-	const {resetStepOneData} = useListStore()
+	const {resetStepOneData} = useListStore();
 	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = e.target.value;
 		setSearchQuery(value);
