@@ -13,6 +13,19 @@ class AccountService extends AppHttpService{
         path:"/profile"
        }) 
     }
+    async fetchOtherUser(userId: string){
+       return await this.SendRequest<profileItemDAO>({
+        method:"get",
+        path:`/${userId}/profile`
+       }) 
+    }
+    async creatPersonalityProfile(dto:any){
+       return await this.SendRequest<profileItemDAO>({
+        method:"post",
+        path:`/personality-profile`,
+        body:dto,
+       }) 
+    }
 }
 
 export default new AccountService()
