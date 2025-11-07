@@ -1,4 +1,5 @@
 import React from "react";
+import published from "~/assets/images/publishedModal.png"
 
 interface PublishedModalProps {
   isOpen: boolean;
@@ -14,13 +15,13 @@ const PublishedModal: React.FC<PublishedModalProps> = ({ isOpen, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-xl p-6 flex flex-col items-center justify-center relative"
-        onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+        className="bg-white shadow-xl p-6 flex flex-col items-center justify-center relative"
+        onClick={(e) => e.stopPropagation()} 
       >
         <img
-          src="/b9b6167f-bbee-482c-94df-b49b317b9dfd.png"
+          src={published}
           alt="Published success"
-          className="w-80 h-auto mb-4"
+          className="w-[597px] h-auto mb-4 mx-auto"
         />
       </div>
     </div>

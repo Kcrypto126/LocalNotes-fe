@@ -3,23 +3,26 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 interface Tag {
-  id:number;
+  id: number;
   business: string;
-  tags:[];
+  tags: [];
   new_tags: string[];
   description: string;
 }
+
 interface Location {
-  city:string;
-  region:string;
-  country:string;
-  latitude:number;
-  longitude:number;
+  city: string;
+  region: string;
+  country: string;
+  latitude: number;
+  longitude: number;
 }
-interface Category{
+
+interface Category {
   name: string;
-  id:string;
+  id: string;
 }
+
 interface StepOneData {
   name: string;
   location: Location;
@@ -34,36 +37,45 @@ interface StepOneData {
 
 interface ListStoreState {
   stepOneData: StepOneData;
+  success: boolean;  
   setStepOneData: (data: Partial<StepOneData>) => void;
   setNotes: (notes: string[]) => void;
   setItems: (tags: Tag[]) => void;
+  setSuccess: (success: boolean) => void;
   resetStepOneData: () => void;
 }
+
+const initialStepOneData: StepOneData = {
+  name: "",
+  category: {
+    name: "",
+    id: ""
+  },
+  location: {
+    city: "",
+    region: "",
+    country: "",
+    latitude: 0,
+    longitude: 0
+  },
+  notes: [""],
+  shareOption: "",
+  allowComments: false,
+  allowShare: false,
+  specificUsers: [],
+  items: [],
+};
 
 export const useListStore = create<ListStoreState>()(
   persist(
     (set) => ({
-      stepOneData: {
-        name: "",
-        category: {
-          name:"",
-          id:""
-        },
-        location: {
-          city:"",
-          region:"",
-          country:"",
-          latitude:0,
-          longitude:0
-        },
-        notes: [""],
-        shareOption: "",
-        allowComments: false,
-        allowShare: false,
-        specificUsers: [],
-        items: [],
-      },
+      // Initial state
+      stepOneData: initialStepOneData,
+      loading: false,
+      success: false,
+      error: null,
 
+      // Data setters
       setStepOneData: (data) =>
         set((state) => ({
           stepOneData: { ...state.stepOneData, ...data },
@@ -79,30 +91,19 @@ export const useListStore = create<ListStoreState>()(
           stepOneData: { ...state.stepOneData, items },
         })),
 
+      
+      setSuccess: (success) => set({ success }),
       resetStepOneData: () =>
         set({
-          stepOneData: {
-            name: "",
-            category:{
-              name:"",
-              id:""
-            },
-            location: {
-              city:"",
-              region:"",
-              country:"",
-              latitude:0,
-              longitude:0
-            },
-            notes: [""],
-            shareOption: "",
-            allowComments: false,
-            allowShare: false,
-            specificUsers: [],
-            items: [],
-          },
+          stepOneData: initialStepOneData,
         }),
     }),
-    { name: "list-store" }
+    { 
+      name: "list-store",
+      // Don't persist loading, success, and error states
+      partialize: (state) => ({ 
+        stepOneData: state.stepOneData 
+      }),
+    }
   )
 );
