@@ -27,7 +27,7 @@ export function useDraft() {
       return { error };
     }
     if (data) {
-      setSuccess(true);
+      h.setSuccess(true)
       setLoading(false);
       h.resetStepOneData()
     }
