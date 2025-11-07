@@ -8,7 +8,7 @@ class BusinessService extends AppHttpService{
         })
     }
     async fetchBusiness(){
-       return await this.SendRequest<BusinessDAO>({
+       return await this.SendRequest<BusinessItemDAO[]>({
         method:"get",
         path:"/"
        }) 

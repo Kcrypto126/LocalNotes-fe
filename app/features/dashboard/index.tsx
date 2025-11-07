@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react'
 import { useNavigate } from 'react-router';
 import type { Route } from "../../+types/root";
-import homeService from "~/http/list-api/home.service";
+import homeService from "~/http/home-api/home.service";
 import accountServices from '~/http/account-api/account.services';
 import { useUserStore } from '~/stores/UserStore';
 import { PATHS } from '~/router/path';

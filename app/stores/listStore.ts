@@ -44,7 +44,7 @@ export const useListStore = create<ListStoreState>()(
   persist(
     (set) => ({
       stepOneData: {
-        name: "List of good cafes in Paris",
+        name: "",
         category: {
           name:"",
           id:""
@@ -57,9 +57,9 @@ export const useListStore = create<ListStoreState>()(
           longitude:0
         },
         notes: [""],
-        shareOption: "Public",
-        allowComments: true,
-        allowShare: true,
+        shareOption: "",
+        allowComments: false,
+        allowShare: false,
         specificUsers: [],
         items: [],
       },
@@ -96,8 +96,8 @@ export const useListStore = create<ListStoreState>()(
             },
             notes: [""],
             shareOption: "",
-            allowComments: true,
-            allowShare: true,
+            allowComments: false,
+            allowShare: false,
             specificUsers: [],
             items: [],
           },

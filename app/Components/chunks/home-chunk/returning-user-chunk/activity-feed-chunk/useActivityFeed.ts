@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
-import homeService from "~/http/list-api/home.service";
-import type { ActivitiesDAO } from "~/http/list-api/type";
+import homeService from "~/http/home-api/home.service";
+import type { ActivitiesDAO } from "~/http/home-api/type";
 
 
 const useActivityFeed = () => {         

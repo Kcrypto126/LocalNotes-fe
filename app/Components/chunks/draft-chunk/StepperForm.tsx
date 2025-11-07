@@ -491,7 +491,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                 <Icon
                   icon="eos-icons:three-dots-loading"
                   width="48"
-                  height="32"
+                  height="16"
                   style={{ color: "#fff" }}
                 />
               ) : (
@@ -506,14 +506,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
 
   return (
     <>
-      {/* Loading Overlay */}
-      {h.loading && (
-        <LoadingOverlay
-          text="Publishing List....."
-          subText="Please wait while we publish your list"
-        />
-      )}
-
       <div
         className={`py-8 ${!isNew ? "relative max-h-4/5 overflow-y-scroll bg-white no-scrollbar w-3/4" : ""}`}
       >
@@ -534,12 +526,12 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
           {currentStep === 1 ? <Step1 /> : <Step2 />}
         </div>
       </div>
-      {showPublishedModal && (
+      {/* {h.success && showPublishedModal && (
         <PublishedModal
           isOpen={showPublishedModal}
           onClose={() => setShowPublishedModal(false)}
         />
-      )}
+      )} */}
     </>
   );
 };

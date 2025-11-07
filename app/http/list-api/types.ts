@@ -1,36 +1,3 @@
-export type activitiesDTO ={
-    page:number;
-}
-
-// ~/http/list-api/types.ts
-
-export type ActivityItemDAO = {
-  id: string;
-  userId: string;
-  userName: string;
-  userInitial: string;
-  avatarColor: string;
-  action: string;
-  listName: string;
-  listUrl?: string;
-  timestamp: string;
-  timeAgo: string;
-};
-export interface serchDTO{
-  search:string;
-}
-
-export type ActivitiesDAO = {
-  data: ActivityItemDAO[];
-  message: string;
-  pagination: {
-    next: number | null;
-    page: number;
-    total: number;
-  };
-  success: boolean;
-};
-
 export interface Tag {
   id:number;
   business: string;
@@ -74,20 +41,7 @@ export interface ListItemDAO {
   created_at:string;
   likes:0;
 }
-export interface categoriesItemDAO{
-  name:string;
-  id:string;
-}
-export type CategoriesDAO ={
-  data: categoriesItemDAO[];
-  message: string;
-  pagination: {
-    next: number | null;
-    page: number;
-    total: number;
-  };
-  success: boolean;
-}
+
 export type ListDAO ={
   data: ListItemDAO[];
   message: string;
@@ -97,4 +51,11 @@ export type ListDAO ={
     total: number;
   };
   success: boolean;
+}
+
+export interface serchDTO{
+  query:string;
+}
+export interface listDTO{
+  category:string;
 }

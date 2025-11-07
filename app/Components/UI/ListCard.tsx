@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react';
-import type { Tag, Location } from '~/http/list-api/type';
+import type { Tag, Location } from '~/http/home-api/type';
 
 // Reusable Card Component
 interface CardProps {

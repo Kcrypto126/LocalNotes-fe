@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
-import homeService from "~/http/list-api/home.service";
-import type { serchDTO } from "~/http/list-api/type";
+import homeService from "~/http/home-api/home.service";
+import type { serchDTO } from "~/http/list-api/types";
+import listService from "~/http/list-api/list.service";
 
-interface UseExploreParams {
+interface UseSearchParams {
   searchQuery?: string;
   searchBy?: string;
   // Add other filter params as needed
@@ -17,26 +18,26 @@ interface UseExploreParams {
   vibe?: string;
 }
 
-const useExplore = (params?: UseExploreParams) => {
+const useSearch = (params?: UseSearchParams) => {
   const [hasSearched, setHasSearched] = useState(false);
   const [searchParams, setSearchParams] = useState<any>({});
 
   const shouldFetch = hasSearched && searchParams;
 
-  const { data, error, isLoading, mutate } = useSWR(
-    shouldFetch ? ["homeService.searchList", searchParams] : null,
-    SWRFetcher(() => homeService.searchLists(searchParams)),
+  const { data:searchedList, error, isLoading, mutate } = useSWR(
+    shouldFetch ? ["listService.searchLists", searchParams] : null,
+    SWRFetcher(() => listService.searchLists(searchParams)),
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
     }
   );
 
-  const search = (query: string, filters?: Omit<UseExploreParams, 'searchQuery'>) => {
+  const search = (query: string, filters?: Omit<UseSearchParams, 'searchQuery'>) => {
     if (!query.trim()) return;
 
     const searchDTO: any = {
-      search: query,
+      query: query,
       search_by: filters?.searchBy || params?.searchBy,
       category: filters?.category || params?.category,
       location: filters?.location || params?.location,
@@ -47,19 +48,19 @@ const useExplore = (params?: UseExploreParams) => {
     setHasSearched(true);
   };
 
-  // Function to clear search
+
   const clearSearch = () => {
     setHasSearched(false);
     setSearchParams({});
   };
 
-  // Function to update filters without changing query
+
   const updateFilters = (filters: Partial<serchDTO>) => {
     setSearchParams((prev: any) => ({ ...prev, ...filters }));
   };
 
   return {
-    data: data?.data || null,
+    searchedList: searchedList?.data,
     error: error,
     isLoading,
     hasSearched,
@@ -70,4 +71,4 @@ const useExplore = (params?: UseExploreParams) => {
   };
 };
 
-export default useExplore;
+export default useSearch;

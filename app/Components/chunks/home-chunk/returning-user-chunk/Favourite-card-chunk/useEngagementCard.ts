@@ -1,14 +1,13 @@
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
-import homeService from "~/http/list-api/home.service";
-import type { ActivitiesDAO } from "~/http/list-api/type";
+import listService from "~/http/list-api/list.service";
 
 
 const useEngagement = () => {         
   const {data:list, isLoading, error} = useSWR(
-    "homeService.fetchList" + 1,
+    "listService.fetchList" + 1,
     SWRFetcher(()=>
-    homeService.fetchLists())
+    listService.fetchLists())
   )
   if(list){
     console.log(list.data)
