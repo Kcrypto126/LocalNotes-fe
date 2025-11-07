@@ -3,26 +3,22 @@ import { Icon } from "@iconify/react";
 
 interface ProfileHeaderProps {
   name: string;
-  username?: string;
-  lists: number;
+  lists: string;
   followers: number;
   following: number;
   likes: string;
   bio: string;
-  achievements?: { title: string; year: string }[];
   externalLinks?: { platform: string; url: string }[];
   isView?:boolean;
 }
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   name,
-  username,
   lists,
   followers,
   following,
   likes,
   bio,
-  achievements = [],
   externalLinks = [],
   isView
 }) => {
@@ -57,28 +53,6 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               <span>Personalization Settings</span>
             </button>
           </div>
-        </div>
-
-        {/* Achievements */}
-        <div className="flex items-center gap-6 flex-wrap">
-          {/* {achievements.slice(0, 2).map((a, index) => (
-            <div
-              key={index}
-              className="text-center text-sm text-gray-700 flex flex-col items-center"
-            >
-              <Icon
-                icon="mdi:laurel"
-                className="text-green-600"
-                width={32}
-                height={32}
-              />
-              <p className="font-semibold">{a.title}</p>
-              <p className="text-xs text-gray-500">{a.year}</p>
-            </div>
-          ))}
-          {achievements.length > 2 && (
-            <p className="text-gray-600 font-medium">+ {achievements.length - 2}</p>
-          )} */}
         </div>
       </div>
 

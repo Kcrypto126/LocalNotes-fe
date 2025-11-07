@@ -14,6 +14,13 @@ class ListService extends AppHttpService{
       
       })
     }
+     async fetchUserLists(userId:string){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:`/accounts/${userId}`,
+      
+      })
+    }
     async fetchTrendingLists(){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",

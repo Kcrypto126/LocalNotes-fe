@@ -106,7 +106,6 @@ export class HttpService {
  */
 class AppHttpService extends HttpService {
   constructor(params: HttpServiceConstructorParams) {
-    // const url = new URL(window.location.href);
     super(() => ({
       ...params,
       baseURL: `${Environment.API_BASE_URL}${params.baseURL || ""}`,

@@ -10,16 +10,11 @@ const index = () => {
         <div className='my-6'>
         <ProfileHeader
         name={user?.name || ""}
-        lists={5}
-        followers={381}
-        following={28}
-        likes="15.6K"
-        bio="Hello everyone! I am a person who is passionate about traveling and always looking for opportunities to explore the world around me..."
-        achievements={[
-          { title: "Most Followed", year: "2024" },
-          { title: "Top Contributor", year: "2025" },
-          { title: "Community Choice", year: "2023" },
-        ]}
+        lists={user?.list_count || ""}
+        followers={user?.followed_count || 0}
+        following={user?.followers_count || 0}
+        likes={user?.total_likes?.toString() || ""}
+        bio={user?.bio || ""}
         externalLinks={[
           { platform: "linkedin", url: "https://linkedin.com" },
           { platform: "facebook", url: "https://facebook.com" },
