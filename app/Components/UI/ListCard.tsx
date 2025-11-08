@@ -17,6 +17,7 @@ interface CardProps {
   iconBg?: string;
   is_pinned?: boolean;
   onToggleFavorite?: (id: string) => void;
+  isLoading?:any;
 }
 
 const ListCard: React.FC<CardProps> = ({
@@ -28,6 +29,7 @@ const ListCard: React.FC<CardProps> = ({
   saves,
   shares,
   items,
+  isLoading,
   // icon,
   // iconBg,
   is_pinned,

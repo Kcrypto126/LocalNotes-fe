@@ -9,7 +9,6 @@ import { useListStore } from "~/stores/listStore";
 import TagManager from "./TagManager";
 import Map from "../../UI/Map";
 import { useDraft } from "./useDraft";
-import PublishedModal from "./PublishedModal";
 import LoadingOverlay from "./LoadingOverlay";
 import getColor from "~/utils/helpers/ui-helpers";
 interface Location {
