@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import ListCard from '~/Components/UI/ListCard';
 import CardGrid from '~/Components/UI/CardGrid';
 import useEngagement from './useEngagementCard';
+import listService from '~/http/list-api/list.service';
 
 // Dropdown Component
 interface DropdownProps {
@@ -28,18 +29,34 @@ const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
 const MyFavoritesDashboard: React.FC = () => {
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [pinnedLoading, setPinnedLoading] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(['1', '2', '3']);
   const {list, isLoading, error} = useEngagement()
     console.log('list data:', list);
   console.log('list length:', list?.length);
   console.log('list type:', typeof list);
-  const toggleFavorite = (id: string) => {
+const toggleFavorite = async (card: any) => {
+  const { id, isPinned } = card;
+  setPinnedLoading(id); // Start loading
+
+  try {
+    if (isPinned) {
+      await listService.unpinLists(id);
+    } else {
+      await listService.pinLists(id);
+    }
+
     setFavorites(prev =>
       prev.includes(id)
         ? prev.filter(fav => fav !== id)
         : [...prev, id]
     );
-  };
+  } catch (err) {
+    console.error(`Failed to toggle pin for list ${id}:`, err);
+  } finally {
+    setPinnedLoading(null); // End loading
+  }
+};
 
 if (isLoading) {
     return (
@@ -147,9 +164,10 @@ if (isLoading) {
               shares={card.shared_with.length}
               items={card.items}
               is_pinned={card.isPinned}
-              onToggleFavorite={toggleFavorite}
+              onToggleFavorite={() => toggleFavorite(card)}
               location={card.location}
               category={card.category}
+              isLoading={pinnedLoading === card.id}
             />
           ))}
         </CardGrid>

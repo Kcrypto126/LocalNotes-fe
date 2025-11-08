@@ -21,6 +21,19 @@ class ListService extends AppHttpService{
       
       })
     }
+    async pinLists(listId:string){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"post",
+        path:`/${listId}/pin`,
+      
+      })
+    }
+    async unpinLists(listId:string){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"delete",
+        path:`/${listId}/pin`,
+      })
+    }
     async fetchTrendingLists(){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
