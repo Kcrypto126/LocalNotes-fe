@@ -21,7 +21,7 @@ type HttpServiceParams<DTO, DQO> = {
 };
 
 export type HttpServiceResolverError = {
-  messsage: string;
+  message: string;
   statusCode: number;
 };
 

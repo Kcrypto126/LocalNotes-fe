@@ -19,12 +19,12 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
     const { data, error } = await signUpService.SignIn(dto);
 
     if (error) {
-      console.log(error.messsage)
+      console.log(error.message)
       setSuccess(false);
       setLoading(false);
       enqueueSnackbar({
         variant:"error",
-        message:error?.messsage
+        message:error?.message
       })
       return { error };
     }

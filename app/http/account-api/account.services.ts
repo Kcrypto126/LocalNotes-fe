@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { profileItemDAO } from "./types";
+import type { profileItemDAO, UserProfileData } from "./types";
 
 class AccountService extends AppHttpService{
     constructor(){
@@ -20,7 +20,7 @@ class AccountService extends AppHttpService{
        }) 
     }
     async creatPersonalityProfile(dto:any){
-       return await this.SendRequest<profileItemDAO>({
+       return await this.SendRequest<UserProfileData>({
         method:"post",
         path:`/personality-profile`,
         body:dto,

@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import illustration from "~/assets/illustrations/chat-bgsvg.svg"
+import ColorPersonalityQuiz from "~/Components/chunks/personality-picker/ColorPersonalityQuiz";
+import { usePersonalityStore } from "~/stores/personalityStore";
 
 const index = () => {
+  const [personalityPick, setPersonalityPick] = useState(false)
   const [chatMode, setChatMode] = useState<"options" | "conversation">(
     "options"
   );
@@ -11,12 +14,21 @@ const index = () => {
   const [selectedMode, setSelectedMode] = useState<"Personality" | "Vibes">(
     "Personality"
   );
+    const {profile, setProfile} = usePersonalityStore()
   const [selectedPersonalityOption, setSelectedPersonalityOption] =
     useState<string>("");
     const [selectedVibeOption, setSelectedVibeOption] =
     useState<string>("");
   const [messages, setMessages] = useState<any[]>([]);
   const [inputValue, setInputValue] = useState("");
+
+    const colorBreakdown = profile ? profile.color_breakdown : {};
+    const sortedColors = Object.entries(colorBreakdown).sort((a: any, b: any) => b[1] - a[1]);
+    const topColors = sortedColors.slice(0, 3).map(([color]) => color);
+    
+    const gradientStyle = {
+      background: `linear-gradient(135deg, ${topColors[0]} 0%, ${topColors[1] || topColors[0]} 50%, ${topColors[2] || topColors[1] || topColors[0]} 100%)`
+    };
 
   const occasions = [
     "Date",
@@ -469,9 +481,21 @@ const index = () => {
         )}
       </div>
 
-      {/* Right Sidebar */}
       <div className="w-80 bg-white border-l border-gray-200 p-6">
-        <div className="bg-teal-500 text-white rounded-2xl p-6 mb-6">
+        {profile !== null ? (
+          <div className=" text-white rounded-2xl p-6 mb-6" style={gradientStyle}>
+          <div className="flex items-center gap-3 mb-4">
+            <Icon icon="ph:lightbulb" className="w-8 h-8" />
+            <div>
+              <h3 className="font-bold madimi-one-regular">Your Personality Type</h3>
+            </div>
+          </div>
+          <p className="text-sm text-teal-50 mb-4">
+            This is your personality color!
+          </p>
+        </div>
+        ) : (
+          <div className="bg-teal-500 text-white rounded-2xl p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <Icon icon="ph:lightbulb" className="w-8 h-8" />
             <div>
@@ -484,10 +508,11 @@ const index = () => {
             you. The more details you share, the better we can match you with
             local gems that fit your vibe!
           </p>
-          <button className="w-full bg-white text-teal-600 py-2 px-4 rounded-lg font-medium hover:bg-teal-50">
+          <button className="w-full bg-white text-teal-600 py-2 px-4 rounded-lg font-medium hover:bg-teal-50" onClick={()=> setPersonalityPick(true)}>
             Take personality test
           </button>
         </div>
+        )}
 
         <div>
           <h3 className="font-bold text-gray-900 mb-4">
@@ -528,6 +553,11 @@ const index = () => {
           </div>
         </div>
       </div>
+      {personalityPick && (
+        <ColorPersonalityQuiz 
+        onClose={()=>setPersonalityPick(false)}
+        open={personalityPick}/>
+      )}
     </div>
   );
 };
