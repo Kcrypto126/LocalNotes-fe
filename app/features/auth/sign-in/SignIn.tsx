@@ -50,7 +50,7 @@ function SignIn() {
         />
         <div className="relative z-10 flex flex-col justify-between h-full">
           <Link to={PATHS.HOME.url}>
-            <div className="flex items-center space-x-2 text-white">
+            <div className="flex items-center space-x-2 text-white cursor-pointer">
             <span className="font-bold text-lg madimi-one-regular">
               LocalNotes
             </span>

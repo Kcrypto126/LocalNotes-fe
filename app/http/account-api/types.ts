@@ -15,3 +15,36 @@ export type profileDAO ={
     message:string;
     data:profileItemDAO
 }
+
+export type personalityDAO ={
+    success:boolean;
+    message:string;
+    data:UserProfileData
+}
+
+interface ColorBreakdown {
+  [color: string]: number; // Dynamic keys for hex colors with percentage values
+}
+
+interface TraitSide {
+  label: string;
+  color: string;
+  slug: string;
+}
+
+interface Trait {
+  id: string;
+  left_side: TraitSide;
+  right_side: TraitSide;
+}
+
+interface TraitScore {
+  trait: Trait;
+  left_value: number;
+  right_value: number;
+}
+
+export interface UserProfileData {
+  color_breakdown: ColorBreakdown;
+  trait_scores: TraitScore[];
+}

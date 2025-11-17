@@ -19,12 +19,12 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
     const { data, error } = await signUpService.SignIn(dto);
 
     if (error) {
-      console.log(error.messsage)
+      console.log(error.message)
       setSuccess(false);
       setLoading(false);
       enqueueSnackbar({
         variant:"error",
-        message:error?.messsage
+        message:error?.message
       })
       return { error };
     }
@@ -40,7 +40,7 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
       SessionManager.Store({key: SessionManagerKeys.ACCESS_TOKEN,
         value:data.data.token
       })
-      if(user !== null && user.account_type !== "Business")
+      if(data !== null && data.data.account_type !== "Business")
       navigate(PATHS.DASHBOARD.INDEX.url)
     }
 

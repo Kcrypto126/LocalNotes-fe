@@ -1,6 +1,7 @@
 import { useState } from "react";
 import signUpService from "~/http/auth-api/auth.service";
 import { type signUpDTO } from "~/http/auth-api/types";
+import { enqueueSnackbar } from "notistack";
 
 export function useSignUp() {
   const [loading, setLoading] = useState(false);
@@ -13,6 +14,10 @@ export function useSignUp() {
     if (error) {
       setSuccess(false);
       setLoading(false);
+      enqueueSnackbar({
+        variant: "error",
+        message: error?.message,
+      });
       return { error };
     }
 

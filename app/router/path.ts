@@ -31,7 +31,10 @@ export const PATHS = {
         EXPLORE:{
             url:"/dashboard/explore",
             path:"./features/dashboard/explore/index.tsx"
+        },
+        SMARTPICK:{
+            url:"/dashboard/smart-pick",
+            path:"./features/dashboard/smart-pick/index.tsx"
         }
-
     }
 }
