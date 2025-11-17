@@ -61,7 +61,7 @@ function SignUp() {
         <img src={Create} alt="" className="absolute inset-0 z-0 aspect-9/16" />
         <div className="relative z-10 flex flex-col justify-between h-full">
           <Link to={PATHS.HOME.url}>
-            <div className="flex items-center space-x-2 text-white">
+            <div className="flex items-center space-x-2 text-white cursor-pointer">
               <span className="font-bold text-lg madimi-one-regular">
                 LocalNotes
               </span>

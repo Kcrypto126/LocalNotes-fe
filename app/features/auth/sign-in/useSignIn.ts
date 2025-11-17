@@ -40,7 +40,7 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
       SessionManager.Store({key: SessionManagerKeys.ACCESS_TOKEN,
         value:data.data.token
       })
-      if(user !== null && user.account_type !== "Business")
+      if(data !== null && data.data.account_type !== "Business")
       navigate(PATHS.DASHBOARD.INDEX.url)
     }
 
