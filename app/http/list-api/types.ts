@@ -59,3 +59,13 @@ export interface serchDTO{
 export interface listDTO{
   category:string;
 }
+
+export type communityPickItem = {
+  id: string;
+  name: string;
+  notes: string;
+  share_count: number;
+  shares_summary: string;
+  primary_image: string;
+  created_at: string;
+};

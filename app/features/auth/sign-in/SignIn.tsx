@@ -11,9 +11,8 @@ import { type signInDTO } from "~/http/auth-api/types";
 import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 
-
 function SignIn() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const h = useSignIn();
   const [formType, setFormType] = useState("individual");
   const [step, setStep] = useState("selection"); // New state for the stepper
@@ -51,10 +50,10 @@ function SignIn() {
         <div className="relative z-10 flex flex-col justify-between h-full">
           <Link to={PATHS.HOME.url}>
             <div className="flex items-center space-x-2 text-white cursor-pointer">
-            <span className="font-bold text-lg madimi-one-regular">
-              LocalNotes
-            </span>
-          </div>
+              <span className="font-bold text-lg madimi-one-regular">
+                LocalNotes
+              </span>
+            </div>
           </Link>
           <div className="mt-auto">
             <h2 className="text-4xl font-bold leading-tight mb-4">
@@ -174,14 +173,16 @@ function SignIn() {
                   className="w-full bg-primary text-white py-3 flex items-center justify-center rounded-md font-semibold hover:bg-green-800 transition-colors mt-6"
                 >
                   Sign In
-                    {h.loading === true ? (
-                  <Icon
-                    icon="eos-icons:three-dots-loading"
-                    width="48"
-                    height="32"
-                    style={{ color: "#fff" }}
-                  />
-                ) : (<></>)}
+                  {h.loading === true ? (
+                    <Icon
+                      icon="eos-icons:three-dots-loading"
+                      width="48"
+                      height="32"
+                      style={{ color: "#fff" }}
+                    />
+                  ) : (
+                    <></>
+                  )}
                 </button>
                 <div className="flex items-center gap-x-2">
                   <div className="border border-gray-200 w-full"></div>
@@ -218,14 +219,18 @@ function SignIn() {
           )}
 
           {step === "selection" && (
-            <div className="text-center mt-6 text-base">
-              <span className="text-gray-600">Don't Have an account!</span>
-              <Link
-                to={PATHS.SIGNUP.url}
-                className="font-semibold ml-1"
-              >
-                Create an Account
-              </Link>
+            <div className="flex flex-col gap-3">
+              <div className="text-center mt-6 text-base">
+                <span className="text-gray-600">Don't Have an account!</span>
+                <Link to={PATHS.SIGNUP.url} className="font-semibold ml-1">
+                  Create an Account
+                </Link>
+              </div>
+              <div className="text-center text-base">
+                <Link to={PATHS.FORGOTPASSWORD.url} className="font-semibold ml-1">
+                  Forgot Password?
+                </Link>
+              </div>
             </div>
           )}
         </div>

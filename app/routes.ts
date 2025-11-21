@@ -5,6 +5,8 @@ export default [
     index("routes/home.tsx"),
     route( PATHS.SIGNUP.url, PATHS.SIGNUP.path),
     route(PATHS.SIGNIN.url, PATHS.SIGNIN.path),
+    route(PATHS.FORGOTPASSWORD.url, PATHS.FORGOTPASSWORD.path),
+    // route(PATHS.RESETPASSWORD.url, PATHS.RESETPASSWORD.path),
 
     layout("./features/dashboard/_layout.tsx",[
         route(PATHS.DASHBOARD.INDEX.url, PATHS.DASHBOARD.INDEX.path),

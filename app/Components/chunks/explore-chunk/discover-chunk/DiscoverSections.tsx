@@ -3,6 +3,7 @@ import { useState } from 'react';
 import CreatorCard from '../../../UI/CreatorCard';
 import PlaceCard from '~/Components/UI/PlaceCard';
 import TrendingLists from '../trending-chunk/TrendingList';
+import { useCommunityPicks } from './useDiscover';
 
 // Trending List Card Component
 
@@ -10,7 +11,7 @@ import TrendingLists from '../trending-chunk/TrendingList';
 
 
 const DiscoverySections = () => {
-
+  const h = useCommunityPicks()
   const communityPicks = [
     { letter: 'A', bgColor: 'bg-cyan-100', name: 'Place A', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', shares: 201, people: ['Zaid', 'Lynk'] },
     { letter: 'B', bgColor: 'bg-teal-100', name: 'Place B', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', shares: 201, people: ['Zaid', 'Lynk'] },
@@ -42,8 +43,13 @@ const DiscoverySections = () => {
               </div>
             </div>
             <div className="flex items-center justify-between flex-wrap gap-3">
-              {communityPicks.map((place, index) => (
-                <PlaceCard key={index} {...place} className={"w-[49%]"} />
+              {h?.community?.map((place, ) => (
+                <PlaceCard key={place.id}
+                  share_count={place.share_count}
+                  shares_summary={place.shares_summary}
+                  notes={place.notes}
+                  name={place.name}
+                 className={"w-[49%]"} />
               ))}
             </div>
             <button className="w-full mt-4 py-2 text-sm text-gray-600 hover:text-gray-900 flex items-center justify-center gap-2">

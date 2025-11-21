@@ -1,5 +1,5 @@
 import { PublicHttpService } from "..";
-import type{ signUpDTO, signInDTO, signInDAO } from "./types";
+import type{ signUpDTO, signInDTO, signInDAO, resetDTO } from "./types";
 
 class SignUpService extends PublicHttpService{
     constructor() {
@@ -22,7 +22,20 @@ class SignUpService extends PublicHttpService{
       path: "/login",
       body: dto,
     });
-
+  }
+  async ForgotPassword(dto:{email:string}) {
+    return await this.SendRequest({
+      method: "post",
+      path: "/password-reset",
+      body: dto,
+    });
+  }
+  async ResetPassword(dto: resetDTO) {
+    return await this.SendRequest<signInDAO>({
+      method: "post",
+      path: "/login",
+      body: dto,
+    });
   }
 }
 

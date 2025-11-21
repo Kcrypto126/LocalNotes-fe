@@ -11,6 +11,12 @@ export type signInDTO={
     password:string;
 }
 
+export type resetDTO={
+uid: string;
+token:string;
+new_password:string;
+}
+
 export type signInDAO ={
     name:string;
     email:string;
