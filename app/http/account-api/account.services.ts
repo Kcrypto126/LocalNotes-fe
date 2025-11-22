@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { profileItemDAO, UserProfileData } from "./types";
+import type { profileItemDAO, UserProfileData, topCreatorDAO, topCreatorItem } from "./types";
 
 class AccountService extends AppHttpService{
     constructor(){
@@ -24,6 +24,13 @@ class AccountService extends AppHttpService{
         method:"post",
         path:`/personality-profile`,
         body:dto,
+       }) 
+    }
+    async fetchTopCreators(dto:{account_type:string}){
+       return await this.SendRequest<topCreatorItem[]>({
+        method:"get",
+        path:`/top-creators`,
+        query:dto,
        }) 
     }
 }

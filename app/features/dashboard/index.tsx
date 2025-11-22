@@ -44,7 +44,7 @@ export default function Dashboard() {
 
   return (
     <div className="h-full px-[3%]">
-      {user.list_count ? <ReturningUser /> : <NewUser />}
+      {user?.list_count ? <ReturningUser /> : <NewUser />}
     </div>
   );
 }

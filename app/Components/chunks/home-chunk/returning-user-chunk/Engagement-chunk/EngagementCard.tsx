@@ -1,11 +1,11 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
 
-interface EngagementCardProps {
+export interface EngagementCardProps {
   name: string;
-  key?:number;
+  key?:string;
   description: string;
-  followers: string;
+  followers: number;
   bgColor?: string;
 }
 

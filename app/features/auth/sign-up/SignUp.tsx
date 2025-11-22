@@ -144,7 +144,7 @@ function SignUp() {
                     />
                     <FormInput
                       name="password"
-                      label="Password"
+                      label="Create Password"
                       type="password"
                       register={register}
                       formState={formState}
@@ -154,7 +154,7 @@ function SignUp() {
                     />
                     <FormInput
                       name="confirmPassword"
-                      label="Password"
+                      label="Confirm Password"
                       type="password"
                       register={register}
                       formState={formState}
@@ -183,7 +183,7 @@ function SignUp() {
                       register={register}
                       formState={formState}
                       rules={{ required: "Business Name is required" }}
-                      placeholder="LocalNotes Inc."
+                      placeholder="Enter your Business Name"
                     />
                     <FormInput
                       name="businessWebsite"
@@ -205,7 +205,7 @@ function SignUp() {
                     />
                     <FormInput
                       name="password"
-                      label="Password"
+                      label="Create Password"
                       type="password"
                       register={register}
                       formState={formState}
@@ -215,7 +215,7 @@ function SignUp() {
                     />
                     <FormInput
                       name="confirmPassword"
-                      label="Password"
+                      label="Confirm Password"
                       type="password"
                       register={register}
                       formState={formState}

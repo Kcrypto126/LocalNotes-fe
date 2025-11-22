@@ -3,6 +3,8 @@ import { Icon } from '@iconify/react';
 import ListCard from '~/Components/UI/ListCard';
 import CardGrid from '~/Components/UI/CardGrid';
 import useProfile from './useProfileList';
+import ProfileActivityItem from './ProfileActivity';
+import UserCard from './UserCard';
 
 // Dropdown Component
 interface DropdownProps {
@@ -23,6 +25,7 @@ const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
     </div>
   );
 };
+
 
 type TabType = 'my-lists' | 'saved' | 'collaborative' | 'contributed' | 'recent' | 'shared-with-me';
 
@@ -46,12 +49,123 @@ const ProfileList: React.FC = () => {
     { id: 'shared-with-me', label: 'Shared With Me', icon: 'ph:share-network-fill' },
   ];
 
+  const mockActivityData = [
+    {
+      user: { name: 'Zaid', avatar: 'Z', time: '4 hours ago', location: 'In Paris' },
+      listTitle: 'Best Coffee',
+      items: [
+        { id: '1', title: 'Close Friends Cafe', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+        { id: '2', title: 'Cafe O2', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+        { id: '3', title: 'Cafe O3', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+        { id: '4', title: 'Cafe O4', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+      ],
+      likes: 1924,
+      shares: 92,
+      likedBy: ['Zaid', 'Lynk'],
+    },
+    {
+      user: { name: 'Kaytlyn', avatar: 'K', time: '4 hours ago', location: 'In Paris' },
+      listTitle: 'Best Cinema',
+      items: [
+        { id: '1', title: 'Close Friends Cafe', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+        { id: '2', title: 'Cafe O2', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+      ],
+      likes: 1924,
+      shares: 92,
+      likedBy: ['Zaid', 'Lynk'],
+    },
+      {
+      user: { name: 'Kaytlyn', avatar: 'K', time: '4 hours ago', location: 'In Paris' },
+      listTitle: 'Best Cinema',
+      items: [
+        { id: '1', title: 'Close Friends Cafe', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+        { id: '2', title: 'Cafe O2', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...' },
+      ],
+      likes: 1924,
+      shares: 92,
+      likedBy: ['Zaid', 'Lynk'],
+    },
+  ];
+
+  const similarListsData = [
+    {
+      id: 'similar-1',
+      name: 'List of good cafes in Paris',
+      notes: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl...',
+      likes: 201,
+      saves: 99,
+      shared_with: ['user1', 'user2'],
+      items: ['item1', 'item2'],
+      isPinned: true,
+      location: 'Paris',
+      category: 'Coffee',
+      published_at: '2024-01-15',
+    },
+    {
+      id: 'similar-2',
+      name: 'Famous tourist attractions',
+      notes: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl...',
+      likes: 201,
+      saves: 99,
+      shared_with: ['user3'],
+      items: ['item1', 'item2', 'item3'],
+      isPinned: false,
+      location: 'Paris',
+      category: 'Travel',
+      published_at: '2024-01-14',
+    }
+  ];
+
+  const similarUsersData = [
+    {
+      name: 'Aneurin',
+      avatar: 'A',
+      followers: 378,
+      interactions: 'Zaid, Lynk and 201 others interactions',
+      listCount: 2,
+      color: 'bg-blue-600'
+    },
+    {
+      name: 'Hilary',
+      avatar: 'H',
+      followers: 378,
+      interactions: 'Zaid, Lynk and 201 others interactions',
+      listCount: 2,
+      color: 'bg-red-500'
+    },
+    {
+      name: 'Genevieve',
+      avatar: 'G',
+      followers: 378,
+      interactions: 'Zaid, Lynk and 201 others interactions',
+      listCount: 2,
+      color: 'bg-teal-600'
+    },
+    {
+      name: 'Rowena',
+      avatar: 'R',
+      followers: 378,
+      interactions: 'Zaid, Lynk and 201 others interactions',
+      listCount: 2,
+      color: 'bg-gray-700'
+    },
+    {
+      name: 'Serena',
+      avatar: 'S',
+      followers: 378,
+      interactions: 'Zaid, Lynk and 201 others interactions',
+      listCount: 2,
+      color: 'bg-green-700'
+    }
+  ];
+
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
     console.log('Active tab:', tabId);
   };
 
   const { list, isLoading, error } = useProfile({ category: activeTab });
+
   console.log('list data:', list);
   console.log('list length:', list?.length);
   console.log('list type:', typeof list);
@@ -63,6 +177,8 @@ const ProfileList: React.FC = () => {
         : [...prev, id]
     );
   };
+
+  const isActivityFeed = activeTab === 'recent';
 
   return (
     <div className="bg-white p-4 pb-8">
@@ -90,118 +206,177 @@ const ProfileList: React.FC = () => {
           </div>
         </div>
 
-        {/* Loading State */}
-        {isLoading && (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-3">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
-              <p className="text-gray-500">Loading Lists...</p>
-            </div>
+        {/* Filters and Controls - Always Visible for all tabs */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center space-x-4">
+            <span className="text-sm text-gray-600">Filter by:</span>
+            <Dropdown
+              label="Category"
+              value="Category"
+              icon={<Icon icon="ph:grid-three" className="w-4 h-4" />}
+            />
+            <Dropdown
+              label="Location"
+              value="Location"
+              icon={<Icon icon="ph:map-pin-fill" className="w-4 h-4" />}
+            />
+            <Dropdown
+              label="Status"
+              value="Status"
+              icon={<div className="w-4 h-4 rounded-full bg-gray-300" />}
+            />
           </div>
-        )}
 
-        {/* Error State */}
-        {error && !isLoading && (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-3">
-              <Icon icon="mdi:alert-circle" className="w-16 h-16 text-red-500" />
-              <p className="text-red-500 font-medium">Error loading Lists</p>
-              <button 
-                onClick={() => window.location.reload()} 
-                className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600"
+          <div className="flex items-center space-x-4">
+            <span className="text-sm text-gray-600">Sort by:</span>
+            <Dropdown
+              label="Sort"
+              value="Top Engaged List"
+              icon={<div className="w-4 h-4 bg-blue-100 rounded flex items-center justify-center">
+                <span className="text-xs">📊</span>
+              </div>}
+            />
+            
+            <div className="flex items-center space-x-1 ml-4 border rounded-md border-gray-200">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-3 ${viewMode === 'grid' ? 'bg-light' : ''}`}
               >
-                Retry
+                <Icon icon="ph:kanban-light" className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-3 ${viewMode === 'list' ? 'bg-light' : ''}`}
+              >
+                <Icon icon="ph:list-bullets" className="w-5 h-5" />
               </button>
             </div>
           </div>
-        )}
+        </div>
 
-        {/* Empty State */}
-        {!isLoading && !error && (!list || list.length === 0) && (
-          <div className="flex items-center justify-center py-20">
-            <div className="flex flex-col items-center gap-3">
-              <Icon icon="ph:folder-open" className="w-16 h-16 text-gray-300" />
-              <p className="text-gray-500 font-medium">No Lists found</p>
-              <p className="text-gray-400 text-sm">
-                {activeTab === 'my-lists' 
-                  ? 'Create your first list to get started' 
-                  : `No ${tabs.find(t => t.id === activeTab)?.label.toLowerCase()} available`
-                }
-              </p>
+        {/* Activity Feed View */}
+        {isActivityFeed ? (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Main Feed - Left 3 columns */}
+            <div className="lg:col-span-2">
+              {mockActivityData.map((activity, index) => (
+                <ProfileActivityItem key={index} {...activity} />
+              ))}
             </div>
-          </div>
-        )}
 
-        {/* Filters and Controls - Only show when there are lists */}
-        {!isLoading && !error && list && list.length > 0 && (
-          <>
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-600">Filter by:</span>
-                <Dropdown
-                  label="Category"
-                  value="Category"
-                  icon={<Icon icon="ph:grid-three" className="w-4 h-4" />}
-                />
-                <Dropdown
-                  label="Location"
-                  value="Location"
-                  icon={<Icon icon="ph:map-pin-fill" className="w-4 h-4" />}
-                />
-                <Dropdown
-                  label="Status"
-                  value="Status"
-                  icon={<div className="w-4 h-4 rounded-full bg-gray-300" />}
-                />
-              </div>
+            {/* Sidebar - Right column */}
+            <div className="lg:col-span-1 space-y-6">
+              {/* Similar Lists */}
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold text-gray-900">Similar Lists You May like</h3>
+                  <div className="flex items-center gap-1 text-blue-600 text-sm">
+                    <Icon icon="ph:magic-wand-fill" className="w-4 h-4" />
+                    <span>Smart Pick</span>
+                  </div>
+                </div>
+                <div className="space-y-4 max-h-[600px] overflow-y-auto">
+                  <CardGrid columns={1} gap={6}>
+                    {similarListsData.map((list) => (
+                    <ListCard
+                      key={list.id}
+                      title={list.name}
+                      id={list.id}
+                      published_at={list.published_at}
+                      description={list.notes}
+                      reactions={list.likes}
+                      saves={list.saves}
+                      shares={list.shared_with.length}
+                      items={list.items}
+                      is_pinned={list.isPinned}
+                      onToggleFavorite={toggleFavorite}
+                      location={list.location}
+                      category={list.category}
+                    />
+                  ))}
+                  </CardGrid>
+                </div>
 
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-600">Sort by:</span>
-                <Dropdown
-                  label="Sort"
-                  value="Top Engaged List"
-                  icon={<div className="w-4 h-4 bg-blue-100 rounded flex items-center justify-center">
-                    <span className="text-xs">📊</span>
-                  </div>}
-                />
-                
-                <div className="flex items-center space-x-1 ml-4 border rounded-md border-gray-200">
-                  <button
-                    onClick={() => setViewMode('grid')}
-                    className={`p-3 ${viewMode === 'grid' ? 'bg-light' : ''}`}
-                  >
-                    <Icon icon="ph:kanban-light" className="w-5 h-5" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode('list')}
-                    className={`p-3 ${viewMode === 'list' ? 'bg-light' : ''}`}
-                  >
-                    <Icon icon="ph:list-bullets" className="w-5 h-5" />
-                  </button>
+              {/* Similar Users */}
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold text-gray-900">Similar Users You May like</h3>
+                  <div className="flex items-center gap-1 text-blue-600 text-sm">
+                    <Icon icon="ph:magic-wand-fill" className="w-4 h-4" />
+                    <span>Smart Pick</span>
+                  </div>
+                </div>
+                <div className="space-y-2 max-h-[600px] overflow-y-auto">
+                  {similarUsersData.map((user, index) => (
+                    <UserCard key={user.name} user={user} />
+                  ))}
                 </div>
               </div>
             </div>
+        ) : (
+          <>
+            {/* Loading State */}
+            {isLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
+                  <p className="text-gray-500">Loading Lists...</p>
+                </div>
+              </div>
+            )}
 
-            {/* Cards Grid */}
-            <CardGrid columns={3} gap={6}>
-              {list.map((card) => (
-                <ListCard
-                  key={card.id}
-                  title={card.name}
-                  id={card.id}
-                  published_at={card.published_at}
-                  description={card.notes}
-                  reactions={card.likes}
-                  saves={card.saves}
-                  shares={card.shared_with.length}
-                  items={card.items}
-                  is_pinned={card.isPinned}
-                  onToggleFavorite={toggleFavorite}
-                  location={card.location}
-                  category={card.category}
-                />
-              ))}
-            </CardGrid>
+            {/* Error State */}
+            {error && !isLoading && (
+              <div className="flex items-center justify-center py-20">
+                <div className="flex flex-col items-center gap-3">
+                  <Icon icon="mdi:alert-circle" className="w-16 h-16 text-red-500" />
+                  <p className="text-red-500 font-medium">Error loading Lists</p>
+                  <button 
+                    onClick={() => window.location.reload()} 
+                    className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600"
+                  >
+                    Retry
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Empty State */}
+            {!isLoading && !error && (!list || list.length === 0) && (
+              <div className="flex items-center justify-center py-20">
+                <div className="flex flex-col items-center gap-3">
+                  <Icon icon="ph:folder-open" className="w-16 h-16 text-gray-300" />
+                  <p className="text-gray-500 font-medium">No Lists found</p>
+                  <p className="text-gray-400 text-sm">
+                    {activeTab === 'my-lists' 
+                      ? 'Create your first list to get started' 
+                      : `No ${tabs.find(t => t.id === activeTab)?.label.toLowerCase()} available`
+                    }
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Cards Grid - Only show when there are lists */}
+            {!isLoading && !error && list && list.length > 0 && (
+              <CardGrid columns={3} gap={6}>
+                {list.map((card) => (
+                  <ListCard
+                    key={card.id}
+                    title={card.name}
+                    id={card.id}
+                    published_at={card.published_at}
+                    description={card.notes}
+                    reactions={card.likes}
+                    saves={card.saves}
+                    shares={card.shared_with.length}
+                    items={card.items}
+                    is_pinned={card.isPinned}
+                    onToggleFavorite={toggleFavorite}
+                    location={card.location}
+                    category={card.category}
+                  />
+                ))}
+              </CardGrid>
+            )}
           </>
         )}
       </div>

@@ -19,6 +19,14 @@ export const PATHS = {
         url:"/sign-up",
         path:"./routes/SignUpPage.tsx"
     },
+    FORGOTPASSWORD:{
+        url:"/forgot-password",
+        path:"./routes/ForgotPassword.tsx"
+    },
+    RESETPASSWORD:{
+        url:"/reset-password/:id",
+        path:""
+    },
     DASHBOARD:{
         INDEX:{
             url:"/dashboard/overview",

@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { CreateListDTO, serchDTO, ListItemDAO,listDTO } from "./types";
+import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem } from "./types";
 
 class ListService extends AppHttpService{
     constructor() {
@@ -38,6 +38,12 @@ class ListService extends AppHttpService{
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
         path:"/trending-lists",
+      })
+    }
+    async fetchCommunityPicks(){
+      return await this.SendRequest<communityPickItem[]>({
+        method:"get",
+        path:"/community-pick",
       })
     }
     async fetchOtherLists(dto:listDTO){
