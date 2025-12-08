@@ -16,13 +16,13 @@ export function useDraft() {
     setLoading(true);
     const { data, error } = await listService.createList(dto);
     if (error) {
-      console.log(error.messsage);
+      console.log(error.message);
       setSuccess(false);
       setLoading(false);
       console.log(success, loading);
       enqueueSnackbar({
         variant: "error",
-        message: error?.messsage,
+        message: error?.message,
       });
       return { error };
     }

@@ -12,8 +12,7 @@ const useActivityFeed = () => {
     homeService.fetchActivities())
   )
   if(data){
-    console.log(data)
-    
+    console.log(data?.data)
   }
   return { activities:data?.data, isLoading, error, };
 };

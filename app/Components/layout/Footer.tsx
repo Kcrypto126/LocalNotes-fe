@@ -1,11 +1,11 @@
 import React from 'react';
 // import { Linkedin, Facebook } from 'lucide-react';
-import Logo from "~/assets/LogoWhite.png"
+import Logo from "~/assets/Logo.png"
 import { Icon } from '@iconify/react';
 
 export default function Footer() {
   return (
-    <footer className="bg-black/20 text-black">
+    <footer className="bg-white">
       {/* Main footer content */}
       <div className="flex items-center justify-between px-6 py-4">
         {/* Logo */}
@@ -15,7 +15,7 @@ export default function Footer() {
 
         {/* Social media section */}
         <div className="flex items-center gap-3">
-          <span className="text-sm text-blue-300">Follow us</span>
+          <span className="text-sm text-black">Follow us</span>
           <div className="flex items-center gap-3">
             <Icon icon="cib:linkedin" width="24" height="24"  style={{color: "#0A66C2"}} />
             <Icon icon="devicon:facebook" width="24" height="24" />
@@ -29,11 +29,11 @@ export default function Footer() {
 
       {/* Bottom section */}
       <div className="flex flex-col-reverse lg:flex-row gap-y-3 lg:items-center justify-between px-6 pt-6 pb-12 text-sm">
-        <div className="tex-xs text-white">
+        <div className="tex-xs text-black">
           © 2025 All Rights Reserved
         </div>
         
-        <nav className="flex items-center gap-3 lg:gap-6 w-3/5 flex-wrap">
+        <nav className="flex items-center gap-3 lg:gap-6 w-3/5 flex-wrap text-black">
           <a href="#" className="text-white">For Business</a>
           <a href="#" className="text-white">Privacy Policy</a>
           <a href="#" className="text-white">Terms of Use</a>

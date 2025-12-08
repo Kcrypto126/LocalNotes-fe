@@ -2,7 +2,7 @@ export interface Tag {
   id:number;
   business: string;
   tags: string[];
-  new_tags: string[];
+  new_tags?: string[];
   description: string;
 }
 export interface Location {

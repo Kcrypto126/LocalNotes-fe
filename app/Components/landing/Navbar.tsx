@@ -22,12 +22,12 @@ function Navbar() {
           onClick={toggleNavbar}
         />
         <div className="flex items-center gap-x-8">
-          <img src={Logo} alt="" />
+          <Link to={"/"}><img src={Logo} alt="" /></Link>
           <ul className="hidden md:flex items-center gap-x-5 font-bold text-black/70 text-nowrap">
             <li className="cursor-pointer hover:text-black">Features</li>
             <li className="cursor-pointer hover:text-black">Explore</li>
             <li className="cursor-pointer hover:text-black">Personality</li>
-            <li className="cursor-pointer hover:text-black">For Business</li>
+            <Link to ={PATHS.BUSINESS.url}><li className="cursor-pointer hover:text-black">For Business</li></Link>
           </ul>
         </div>
         <div className="hidden md:flex items-center gap-x-5">

@@ -30,6 +30,9 @@ font-family: "Satoshi", sans-serif;
 .initial{
   font-family: "Inter", sans-serif;
 }
+.text-light{
+    color: rgba(231, 110, 4, 0.25)
+}
 .bg-primary{
   background-color: #E76E04;
 }

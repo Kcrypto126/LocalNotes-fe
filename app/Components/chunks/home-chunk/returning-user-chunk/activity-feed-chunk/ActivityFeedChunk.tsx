@@ -75,7 +75,7 @@ const h = useActivityFeed();
       <div className="px-6 py-4">
         {h.isLoading ? (
           <ActivityFeedSkeleton />
-        ): h?.activities?.data?.length === 0 ? (
+        ): h?.activities?.length === 0 ? (
           <div className="text-center py-8">
             <div className="text-gray-400 mb-2">📝</div>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
@@ -87,7 +87,7 @@ const h = useActivityFeed();
           </div>
         ) : (
           <div className="divide-y divide-gray-100">
-            {h?.activities?.data?.map((activity: any) => (
+            {h?.activities?.map((activity) => (
               <ActivityItemComponent
                 key={activity.id}
                 activity={activity}
@@ -97,7 +97,7 @@ const h = useActivityFeed();
           </div>
         )}
         
-        {h.error && h?.activities?.data?.length! > 0 && (
+        {h.error && h?.activities?.length! > 0 && (
           <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
             <div className="text-yellow-800 text-sm">
               ⚠️ {h.error}

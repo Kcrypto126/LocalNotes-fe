@@ -4,8 +4,8 @@ export const PATHS = {
         path:"./routes/home.tsx"
     },
     BUSINESS:{
-        url:"#/business",
-        path:""
+        url:"/business",
+        path:"./routes/BusinessLanding.tsx"
     },
     EXPLORE:{
         url:"#/explore",
@@ -43,6 +43,10 @@ export const PATHS = {
         SMARTPICK:{
             url:"/dashboard/smart-pick",
             path:"./features/dashboard/smart-pick/index.tsx"
+        },
+        OTHERPROFILE:{
+            url:"/dashboard/user/:id",
+            path:"./features/dashboard/otherprofile/index.tsx"
         }
     }
 }

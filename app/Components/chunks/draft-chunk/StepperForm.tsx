@@ -10,7 +10,8 @@ import TagManager from "./TagManager";
 import Map from "../../UI/Map";
 import { useDraft } from "./useDraft";
 import LoadingOverlay from "./LoadingOverlay";
-import getColor from "~/utils/helpers/ui-helpers";
+// import getColor from "~/utils/helpers/ui-helpers";
+import { useUserStore } from "~/stores/UserStore";
 interface Location {
   city: string;
   region: string;
@@ -19,18 +20,13 @@ interface Location {
   longitude: number;
 }
 
-interface Cafe {
-  id: number;
-  name: string;
-  tags: string[];
-  description: string;
-}
+
 
 interface FormValues {
   name: string;
   category: string;
   location: Location;
-  notes: string[];
+  notes: string;
   shareOption: string;
   allowComments: boolean;
   allowShare: boolean;
@@ -46,7 +42,6 @@ interface StepperFormProps {
 const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const { stepOneData, setNotes, setStepOneData } = useListStore();
-  const [showPublishedModal, setShowPublishedModal] = useState(false);
   const h = useDraft();
   if (h.loading) {
     return (
@@ -83,20 +78,8 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
     return parts.join(", ") || "";
   };
 
-  const updateNote = (index: number, content: string) => {
-    const updated = [...notes];
-    updated[index] = content;
-    setNotesState(updated);
-    setNotes(updated);
-  };
-  const addNote = () => {
-    const updated = [...notes, "<p>Write something...</p>"];
-    setNotesState(updated);
-    setNotes(updated);
-  };
-
-  const removeNote = (index: number) => {
-    const updated = notes.filter((_, i) => i !== index);
+  const updateNote = (content: string) => {
+    const updated = content;
     setNotesState(updated);
     setNotes(updated);
   };
@@ -172,36 +155,18 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
             <label className="block text-sm font-bold text-black mb-2">
               Notes
             </label>
-            {notes.map((note, index) => (
-              <div key={index} className="p-4 mb-3">
-                <div className="flex justify-between items-center mb-2">
-                  <h4 className="text-sm font-medium text-gray-700">
-                    Note {index + 1}
-                  </h4>
-                  {index > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => removeNote(index)}
-                      className="p-4 text-red-600"
-                    >
-                      <Icon icon="mdi:close" className="w-4 h-4 text-red-400" />
-                    </button>
-                  )}
-                </div>
                 <TextEditor
-                  value={note}
-                  onChange={(content) => updateNote(index, content)}
+                  value={notes}
+                  onChange={(content) => updateNote(content)}
                 />
-              </div>
-            ))}
-            <button
+            {/* <button
               type="button"
               onClick={addNote}
               className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900 mt-3"
             >
               <Icon icon="mdi:plus" className="w-4 h-4" />
               Add Note
-            </button>
+            </button> */}
             <TagManager />
           </div>
           <div className="flex justify-between mt-8">
@@ -233,17 +198,36 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const Step2 = () => {
     const h = useDraft();
     const { stepOneData } = useListStore();
+    const {user} = useUserStore()
+    function getSharedOption(shareOption:string){
+      switch (shareOption){
+        case "Public":
+          return "Public";
+        case "Friends Only":
+          return "Friends"
+        case "Private":
+          return "Private"
+        case "Share with Specific People":
+          return "Specific People"
+        default:
+          return "Public"
+      }
+    }
     const payload = {
       items: stepOneData.items,
       name: stepOneData.name,
       category: stepOneData.category.id,
       location: stepOneData.location,
-      notes: stepOneData.notes.join(""),
-      privacy: stepOneData.shareOption,
+      notes: stepOneData.notes,
+      privacy: getSharedOption(stepOneData.shareOption),
       others_can_share: stepOneData.allowShare,
       others_can_comment: stepOneData.allowComments,
       is_published: true,
       shared_with: stepOneData.specificUsers,
+      account:{
+        name:user?.name,
+        profile_image:""
+      }
     };
 
     return (
@@ -385,14 +369,11 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                   {formatLocation(stepOneData.location)}
                 </div>
 
-                {/* Render notes */}
-                {stepOneData.notes?.map((note, i) => (
+                
                   <div
-                    key={i}
                     className="text-sm text-gray-600 mb-1"
-                    dangerouslySetInnerHTML={{ __html: note }}
+                    dangerouslySetInnerHTML={{ __html: stepOneData.notes }}
                   />
-                ))}
               </div>
 
               {/* <div className="space-y-3">
@@ -440,7 +421,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                         {tag.new_tags.map((tag, i) => (
                           <span
                             key={i}
-                            className={`px-3 py-1 rounded-md text-sm font-medium ${getColor(tag)}`}
+                            className={`px-3 py-1 rounded-md text-sm font-medium `}
                           >
                             {tag}
                           </span>

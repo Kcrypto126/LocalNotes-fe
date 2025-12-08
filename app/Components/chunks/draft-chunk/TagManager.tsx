@@ -16,7 +16,6 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useDraft } from "./useDraft";
-import getColor from "~/utils/helpers/ui-helpers";
 interface Tag {
   id:number;
   business: string;
@@ -71,7 +70,7 @@ const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) 
           tag.new_tags.map((innerTag, index) => (
             <div
               key={index}
-              className={`px-3 py-1 rounded-md text-xs border ${getColor(innerTag)}`}
+              className={`px-3 py-1 rounded-md text-xs border`}
             >
               {innerTag}
             </div>
@@ -111,7 +110,7 @@ export default function TagManager() {
   const { stepOneData, setItems } = useListStore();
   const items = stepOneData?.items ?? [];
 
-  const [isCreating, setIsCreating] = useState(false);
+  // const [isCreating, setIsCreating] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [innerTagInput, setInnerTagInput] = useState("");
   const [innerTags, setInnerTags] = useState<string[]>([]);
@@ -164,7 +163,7 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    setIsCreating(false);
+    // setIsCreating(false);
   };
 
   const handleDeleteTag = (tagId: number) => {
@@ -179,7 +178,7 @@ const getBusinessName = (businessId?: string) => {
       setInnerTags(tagToEdit.new_tags);
       setNotesInput(tagToEdit.description);
       setEditingTagId(tagId);
-      setIsCreating(true);
+      // setIsCreating(true);
     }
   };
 
@@ -197,7 +196,7 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    setIsCreating(false);
+    // setIsCreating(false);
     setEditingTagId(null);
   };
 
@@ -206,7 +205,7 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    setIsCreating(false);
+    // setIsCreating(false);
     setEditingTagId(null);
   };
 
@@ -224,7 +223,29 @@ const getBusinessName = (businessId?: string) => {
 
   return (
     <div className="space-y-4">
-      {isCreating && (
+         <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+        autoScroll={false}
+      >
+        <SortableContext
+          items={items.map((t) => t.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <div className="space-y-2">
+            {items.map((tag) => (
+              <SortableTag
+                key={tag.id}
+                tag={tag}
+                onEdit={handleEditTag}
+                onDelete={handleDeleteTag}
+                businessName={getBusinessName(tag.business)}
+              />
+            ))}
+          </div>
+        </SortableContext>
+      </DndContext>
         <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg border border-gray-200 flex-wrap">
           {/* <input
             type="text"
@@ -291,33 +312,9 @@ const getBusinessName = (businessId?: string) => {
             <Icon icon="mdi:close" className="w-5 h-5" />
           </button>
         </div>
-      )}
-
       {/* 🔹 Sortable List */}
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-        autoScroll={false}
-      >
-        <SortableContext
-          items={items.map((t) => t.id)}
-          strategy={verticalListSortingStrategy}
-        >
-          <div className="space-y-2">
-            {items.map((tag) => (
-              <SortableTag
-                key={tag.id}
-                tag={tag}
-                onEdit={handleEditTag}
-                onDelete={handleDeleteTag}
-                businessName={getBusinessName(tag.business)}
-              />
-            ))}
-          </div>
-        </SortableContext>
-      </DndContext>
-            {!isCreating && (
+     
+            {/* {!isCreating && (
          <button
               type="button"
               onClick={() => setIsCreating(true)}
@@ -331,7 +328,7 @@ const getBusinessName = (businessId?: string) => {
         <div className="text-center py-8 text-gray-500">
           No tags created yet. Click "Create Tag" to add one.
         </div>
-      )}
+      )} */}
     </div>
   );
 }

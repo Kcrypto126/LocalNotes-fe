@@ -6,15 +6,17 @@ export type activitiesDTO ={
 
 export type ActivityItemDAO = {
   id: string;
-  userId: string;
-  userName: string;
-  userInitial: string;
-  avatarColor: string;
+  account: {
+    id: string;
+    name: string;
+    profile_image: string | null;
+  };
+  entity: string;
   action: string;
-  listName: string;
-  listUrl?: string;
-  timestamp: string;
-  timeAgo: string;
+  data: {
+    id: string;
+    name: string;
+  };
 };
 
 export type ActivitiesDAO = {

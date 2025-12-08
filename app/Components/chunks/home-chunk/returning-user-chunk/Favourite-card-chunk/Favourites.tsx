@@ -37,7 +37,7 @@ const MyFavoritesDashboard: React.FC = () => {
   console.log('list type:', typeof list);
 const toggleFavorite = async (card: any) => {
   const { id, isPinned } = card;
-  setPinnedLoading(id); // Start loading
+  setPinnedLoading(id); 
 
   try {
     if (isPinned) {
@@ -151,7 +151,7 @@ if (isLoading) {
         </div>
 
         {/* Cards Grid */}
-        <CardGrid columns={3} gap={6}>
+        <CardGrid columns={3} gap={6} viewMode={viewMode}>
           {list?.map((card) => (
             <ListCard
               key={card.id}
@@ -162,9 +162,7 @@ if (isLoading) {
               reactions={card.likes}
               saves={card.saves}
               shares={card.shared_with.length}
-              items={card.items}
               is_pinned={card.isPinned}
-              onToggleFavorite={() => toggleFavorite(card)}
               location={card.location}
               category={card.category}
               isLoading={pinnedLoading === card.id}

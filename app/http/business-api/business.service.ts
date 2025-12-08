@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { BusinessItemDAO, BusinessDAO } from "./types";
+import type { BusinessItemDAO, BusinessDAO, searchBusinessDTO } from "./types";
 
 class BusinessService extends AppHttpService{
     constructor(){
@@ -11,6 +11,13 @@ class BusinessService extends AppHttpService{
        return await this.SendRequest<BusinessItemDAO[]>({
         method:"get",
         path:"/"
+       }) 
+    }
+    async searchBusiness(dto: searchBusinessDTO){
+       return await this.SendRequest<BusinessItemDAO[]>({
+        method:"get",
+        path:"/",
+        query:dto,
        }) 
     }
 }

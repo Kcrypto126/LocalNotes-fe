@@ -26,3 +26,7 @@ export type BusinessDAO= {
     };
     success: boolean;
 }
+
+export interface searchBusinessDTO{
+  query:string;
+}

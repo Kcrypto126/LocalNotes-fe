@@ -1,38 +1,92 @@
 import { AppHttpService } from "..";
-import type { profileItemDAO, UserProfileData, topCreatorDAO, topCreatorItem } from "./types";
+import type {
+  profileItemDAO,
+  UserProfileData,
+  topCreatorDAO,
+  topCreatorItem,
+  newCreatorItem,
+  searchUserDTO,
+  searchUserDAO,
+  notificationDTO,
+  notificationDAO
+} from "./types";
 
-class AccountService extends AppHttpService{
-    constructor(){
-        super({
-            baseURL:"/accounts"
-        })
-    }
-    async fetchUser(){
-       return await this.SendRequest<profileItemDAO>({
-        method:"get",
-        path:"/profile"
-       }) 
-    }
-    async fetchOtherUser(userId: string){
-       return await this.SendRequest<profileItemDAO>({
-        method:"get",
-        path:`/${userId}/profile`
-       }) 
-    }
-    async creatPersonalityProfile(dto:any){
-       return await this.SendRequest<UserProfileData>({
-        method:"post",
-        path:`/personality-profile`,
-        body:dto,
-       }) 
-    }
-    async fetchTopCreators(dto:{account_type:string}){
-       return await this.SendRequest<topCreatorItem[]>({
-        method:"get",
-        path:`/top-creators`,
-        query:dto,
-       }) 
-    }
+class AccountService extends AppHttpService {
+  constructor() {
+    super({
+      baseURL: "/accounts",
+    });
+  }
+  async fetchUser() {
+    return await this.SendRequest<profileItemDAO>({
+      method: "get",
+      path: "/profile",
+    });
+  }
+  async fetchOtherUser(userId: string) {
+    return await this.SendRequest<profileItemDAO>({
+      method: "get",
+      path: `/${userId}/profile`,
+    });
+  }
+  async creatPersonalityProfile(dto: any) {
+    return await this.SendRequest<UserProfileData>({
+      method: "post",
+      path: `/personality-profile`,
+      body: dto,
+    });
+  }
+  async fetchTopCreators(dto: { account_type: string }) {
+    return await this.SendRequest<topCreatorItem[]>({
+      method: "get",
+      path: `/top-creators`,
+      query: dto,
+    });
+  }
+  async fetchNewCreators() {
+    return await this.SendRequest<newCreatorItem[]>({
+      method: "get",
+      path: `/new-creators`,
+    });
+  }
+  async followUser(userId: string) {
+    return await this.SendRequest({
+      method: "post",
+      path: `/${userId}/follow`,
+    });
+  }
+  async getNotification(dto:notificationDTO) {
+    return await this.SendRequest<notificationDAO>({
+      method: "get",
+      path: "/notifications",
+      query:dto,
+    });
+  }
+  async getNotificationCount() {
+    return await this.SendRequest({
+      method: "get",
+      path: "/notifications/count",
+    });
+  }
+  async markAllNotificationsAsRead() {
+    return await this.SendRequest({
+      method: "post",
+      path: "/notifications",
+    });
+  }
+  async searchUser(dto: searchUserDTO) {
+    return await this.SendRequest<searchUserDAO[]>({
+      method: "get",
+      path: "/search-friends",
+      query: dto,
+    });
+  }
+  async unfollowUser(userId: string) {
+    return await this.SendRequest({
+      method: "delete",
+      path: `/${userId}/follow`,
+    });
+  }
 }
 
-export default new AccountService()
+export default new AccountService();
