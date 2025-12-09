@@ -10,6 +10,7 @@ import { useSignIn } from "./useSignIn";
 import { type signInDTO } from "~/http/auth-api/types";
 import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
+import Logo from "~/assets/Logo.png"
 
 function SignIn() {
   const navigate = useNavigate();
@@ -65,16 +66,19 @@ function SignIn() {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center w-full lg:w-3/5 overflow-hidden">
-        {/* Right Side: Signup Form */}
+      <div className="flex flex-col items-center justify-center w-full lg:w-3/5 overflow-hidden">
+         <img src={Logo} alt="" className="block lg:hidden mx-auto"/>
+         <h1 className="my-8 lg:hidden text-3xl madimi-one-regular text-center text-gray-800 mb-8">
+                Sign In
+          </h1>
         <div className="w-full  max-w-[506px] flex flex-col justify-center">
           {step === "selection" && (
-            <div className="flex justify-around flex-col items-center mb-8 shadow-lg rounded-lg p-8">
-              <h1 className="text-3xl madimi-one-regular text-center text-gray-800 mb-8">
+            <div className="flex justify-around flex-col w-11/12 mx-auto items-center mb-8 shadow-sm md:shadow-lg rounded-lg p-8">
+              <h1 className="hidden lg:block text-3xl madimi-one-regular text-center text-gray-800 mb-8">
                 Sign In
               </h1>
               <button
-                className={`p-4 flex items-center gap-x-4 w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200 border-b-1 border-gray-200`}
+                className={`p-4 flex items-center gap-x-4 w-11/12 lg:w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200 border-b-1 border-gray-200`}
                 onClick={() => handleSelect("individual")}
               >
                 <Icon icon="fluent:person-12-regular" width="28" height="28" />
@@ -83,7 +87,7 @@ function SignIn() {
                 </span>
               </button>
               <button
-                className={`p-4 rounded-xl flex items-center gap-x-4 w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200`}
+                className={`p-4 rounded-xl flex items-center gap-x-4 w-11/12 lg:w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200`}
                 onClick={() => handleSelect("business")}
               >
                 <Icon icon="famicons:business-outline" width="28" height="28" />
@@ -96,11 +100,11 @@ function SignIn() {
             <>
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="space-y-4 shadow-md rounded-lg p-10"
+                className="space-y-4 shadow-sm lg:shadow-md rounded-lg p-10"
               >
                 {isIndividual ? (
                   <>
-                    <span className="flex items-center gap-x-32">
+                    <span className="flex items-center gap-x-4 lg:gap-x-32">
                       <Icon
                         onClick={() => setStep("selection")}
                         icon="material-symbols:arrow-back-rounded"
@@ -108,7 +112,8 @@ function SignIn() {
                         height="24"
                         style={{ color: "#000" }}
                       />
-                      <h1 className="text-3xl font-normal text-center madimi-one-regular text-gray-800">
+                      <p className="block md:hidden">Back to Selection</p>
+                      <h1 className="hidden md:block text-3xl font-normal text-center madimi-one-regular text-gray-800">
                         Sign In
                       </h1>
                     </span>
@@ -134,7 +139,7 @@ function SignIn() {
                   </>
                 ) : (
                   <>
-                    <span className="flex items-center gap-x-32">
+                    <span className="flex items-center gap-x-4 lg:gap-x-32">
                       <Icon
                         onClick={() => setStep("selection")}
                         icon="material-symbols:arrow-back-rounded"
@@ -142,7 +147,8 @@ function SignIn() {
                         height="24"
                         style={{ color: "#000" }}
                       />
-                      <h1 className="text-3xl font-normal text-center madimi-one-regular text-gray-800">
+                      <p className="block md:hidden">Back to Selection</p>
+                      <h1 className="hidden md:block text-3xl font-normal text-center madimi-one-regular text-gray-800">
                         Sign In
                       </h1>
                     </span>
@@ -155,13 +161,14 @@ function SignIn() {
                       rules={{ required: "Full Name is required" }}
                       placeholder="you@yourbusiness.com"
                     />
-
+                      
                     <FormInput
                       name="password"
                       label="Password"
                       type="password"
                       register={register}
                       formState={formState}
+                       subLabel="Forgot Password"
                       rules={{ required: "Password is required" }}
                       placeholder="Enter your password"
                     />
@@ -191,7 +198,7 @@ function SignIn() {
                   </span>
                   <div className="border border-gray-200 w-full"></div>
                 </div>
-                <div className="flex items-center gap-x-24 w-3/5 mx-auto h-full">
+                <div className="flex items-center gap-x-24 w-11/12 lg:w-3/5 mx-auto h-fit lg:h-full">
                   <div className="flex items-center gap-x-1">
                     <Icon
                       icon="flat-color-icons:google"
@@ -206,15 +213,6 @@ function SignIn() {
                   </div>
                 </div>
               </form>
-
-              {/* <div className="text-center mt-4">
-                <button
-                  
-                  className="text-[#03614C] font-semibold text-sm"
-                >
-                  Back to selection
-                </button>
-              </div> */}
             </>
           )}
 
@@ -226,11 +224,11 @@ function SignIn() {
                   Create an Account
                 </Link>
               </div>
-              <div className="text-center text-base">
+              {/* <div className="text-center text-base">
                 <Link to={PATHS.FORGOTPASSWORD.url} className="font-semibold ml-1">
                   Forgot Password?
                 </Link>
-              </div>
+              </div> */}
             </div>
           )}
         </div>

@@ -256,7 +256,7 @@ const Navbar: React.FC<HeaderProps> = ({
 				<div className="flex items-center justify-between max-w-full">
 					{/* Logo */}
 					<Link to={PATHS.HOME.url}>
-						<div className="flex-shrink-0">
+						<div className="shrink-0">
 							<h1 className="text-2xl font-bold text-gray-800">
 								Local<span className="text-orange-500">Notes</span>
 							</h1>
@@ -264,7 +264,7 @@ const Navbar: React.FC<HeaderProps> = ({
 					</Link>
 
 					{/* Search Bar */}
-					<div className="flex-1 max-w-2xl mx-8">
+					<div className="hidden md:block md:flex-1 max-w-2xl mx-8">
 						<div className="relative">
 							<div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
 								<Icon
@@ -309,7 +309,7 @@ const Navbar: React.FC<HeaderProps> = ({
 									style={{ color: "#fff" }}
 								/>
 							}
-							className="bg-primary text-white font-semibold"
+							className="bg-primary text-white font-semibold hidden md:inline-flex"
 							onClick={onCreateList}
 						/>
 
@@ -325,8 +325,6 @@ const Navbar: React.FC<HeaderProps> = ({
 								style={{ color: "#000" }}
 							/>
 						</button>
-
-						{/* Notifications */}
 						<div className="relative" ref={notificationRef}>
 							<button
 								onClick={handleNotificationClick}
@@ -348,7 +346,7 @@ const Navbar: React.FC<HeaderProps> = ({
 
 							{/* Notification Modal */}
 							{notificationModalOpen && (
-								<div className="absolute right-0 mt-2 w-96 bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-[500px] flex flex-col">
+								<div className="absolute -right-16 md:right-0 mt-2 w-96 bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-[500px] flex flex-col">
 									{/* Header */}
 									<div className="p-4 border-b border-gray-200">
 										<div className="flex items-center justify-between">

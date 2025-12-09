@@ -11,6 +11,7 @@ import { type signUpDTO } from "~/http/auth-api/types";
 import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 import { enqueueSnackbar } from "notistack";
+import Logo from "~/assets/Logo.png"
 
 function SignUp() {
   const h = useSignUp();
@@ -77,16 +78,19 @@ function SignUp() {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center w-full lg:w-3/5 overflow-hidden">
-        {/* Right Side: Signup Form */}
-        <div className="w-full  max-w-[506px] flex flex-col justify-center">
+      <div className="flex flex-col items-center justify-center w-full lg:w-3/5 overflow-y-scroll no-scroll lg:overflow-hidden">
+       <img src={Logo} alt="" className="block lg:hidden mx-auto pt-8"/>
+         <h1 className="mt-8 lg:hidden text-3xl madimi-one-regular text-center text-gray-800 mb-8">
+               Create your account
+          </h1>
+        <div className="w-full max-w-[506px] flex flex-col justify-center">
           {step === "selection" && (
             <div className="flex justify-around flex-col items-center mb-8 shadow-lg rounded-lg p-8">
-              <h1 className="text-3xl madimi-one-regular text-center text-gray-800 mb-8">
+              <h1 className="hidden lg:block text-3xl madimi-one-regular text-center text-gray-800 mb-8">
                 Create your account
               </h1>
               <button
-                className={`p-4 flex items-center gap-x-4 w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200 border-b-1 border-gray-200`}
+                className={`p-4 flex items-center gap-x-4 w-11/12 lg:w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200 border-b-1 border-gray-200`}
                 onClick={() => handleSelect("individual")}
               >
                 <Icon icon="fluent:person-12-regular" width="28" height="28" />
@@ -95,7 +99,7 @@ function SignUp() {
                 </span>
               </button>
               <button
-                className={`p-4 rounded-xl flex items-center gap-x-4 w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200`}
+                className={`p-4 rounded-xl flex items-center gap-x-4 w-11/12 lg:w-[65%] mx-auto transition-colors bg-gray-100 hover:bg-gray-200`}
                 onClick={() => handleSelect("business")}
               >
                 <Icon icon="famicons:business-outline" width="28" height="28" />
@@ -112,7 +116,7 @@ function SignUp() {
               >
                 {isIndividual ? (
                   <>
-                    <span className="flex items-center gap-x-12">
+                    <span className="flex items-center gap-x-2 md:gap-x-12">
                       <Icon
                         onClick={() => setStep("selection")}
                         icon="material-symbols:arrow-back-rounded"
@@ -120,7 +124,8 @@ function SignUp() {
                         height="24"
                         style={{ color: "#000" }}
                       />
-                      <h1 className="text-3xl font-normal text-center madimi-one-regular text-gray-800">
+                      <p className="block md:hidden">Back to Selection</p>
+                      <h1 className=" hidden md:block text-3xl font-normal text-center madimi-one-regular text-gray-800">
                         Create your Account
                       </h1>
                     </span>
@@ -164,7 +169,7 @@ function SignUp() {
                   </>
                 ) : (
                   <>
-                    <span className="flex items-center gap-x-12">
+                    <span className="flex items-center gap-x-2 md:gap-x-12">
                       <Icon
                         onClick={() => setStep("selection")}
                         icon="material-symbols:arrow-back-rounded"
@@ -172,7 +177,8 @@ function SignUp() {
                         height="24"
                         style={{ color: "#000" }}
                       />
-                      <h1 className="text-3xl font-normal text-center madimi-one-regular text-gray-800">
+                      <p className="block md:hidden">Back to Selection</p>
+                      <h1 className="hidden md:block  lg:hiddentext-3xl font-normal text-center madimi-one-regular text-gray-800">
                         Create Business Account
                       </h1>
                     </span>

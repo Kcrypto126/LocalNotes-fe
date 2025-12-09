@@ -22,7 +22,7 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, openModal }) 
       <p className="mb-10">
         Your experience could be just what someone else needs—let’s hear it!
       </p>
-      <UiButton onClick={openModal} children={"Create New List"}  frontIcon={<Icon icon="mdi:plus" width="24" height="24"  style={{color: "#fff"}} />} className='bg-primary text-white font-semibold' />
+      <UiButton onClick={openModal} children={"Create New List"}  frontIcon={<Icon icon="mdi:plus" width="24" height="24"  style={{color: "#fff"}} />} className='bg-primary text-white font-semibold inline-flex' />
       <img src={bg} alt="" className='absolute -top-16 right-0 z-[1]'/>
     </div>
   );
