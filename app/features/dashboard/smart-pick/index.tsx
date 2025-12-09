@@ -3,12 +3,16 @@ import { Icon } from "@iconify/react";
 import illustration from "~/assets/illustrations/chat-bgsvg.svg"
 import ColorPersonalityQuiz from "~/Components/chunks/personality-picker/ColorPersonalityQuiz";
 import { usePersonalityStore } from "~/stores/personalityStore";
+import { useGetPreviousConversations } from "../../../Components/chunks/smart-pick-chunk/useSmartPicks";
+import PreviousConversationsSection from "~/Components/chunks/smart-pick-chunk/PreviousConversation";
+import OptionMode from "~/Components/chunks/smart-pick-chunk/OptionMode";
 
 const index = () => {
   const [personalityPick, setPersonalityPick] = useState(false)
   const [chatMode, setChatMode] = useState<"options" | "conversation">(
     "options"
   );
+  const h = useGetPreviousConversations()
   const [selectedOccasion, setSelectedOccasion] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [selectedMode, setSelectedMode] = useState<"Personality" | "Vibes">(
@@ -29,58 +33,6 @@ const index = () => {
     const gradientStyle = {
       background: `linear-gradient(135deg, ${topColors[0]} 0%, ${topColors[1] || topColors[0]} 50%, ${topColors[2] || topColors[1] || topColors[0]} 100%)`
     };
-
-  const occasions = [
-    "Date",
-    "Hangout",
-    "Adventure",
-    "Solo",
-    "Tourist",
-    "Just Curious",
-  ];
-  const times = ["Morning", "Afternoon", "Evening"];
-  const personalityOptions = [
-    "My Personality Match",
-    "Try Something Opposite",
-    "Local Vibes",
-  ];
-  const vibeOptions = [
-    "Chill",
-    "Romantic",
-    "Social",
-    "Adventorous",
-    "Creative",
-    "Peaceful",
-    "chill",
-    "Trendy",
-    "Hidden",
-    "Wild",
-  ];
-  const previousPicks = [
-    {
-      time: "YESTERDAY",
-      picks: [
-        "Solo, Afternoon, Personality, Hid...",
-        "Date, Afternoon, Vibes, Hidden",
-      ],
-    },
-    {
-      time: "LAST 7 DAYS",
-      picks: [
-        "Hangout, Afternoon, Personality, H...",
-        "Solo, Morning, Personality, local vi...",
-        "Solo, Afternoon, Personality, Hidden",
-      ],
-    },
-    {
-      time: "LAST 30 DAYS",
-      picks: [
-        "Date, Afternoon, Vibes, Hidden",
-        "Hangout, Afternoon, Personality, H...",
-        "Solo, Afternoon, Personality, Hidden",
-      ],
-    },
-  ];
 
   const handleStartChat = () => {
     setChatMode("conversation");
@@ -129,31 +81,11 @@ const index = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          <div className="p-4">
-            <h3 className="text-xs font-semibold text-gray-500 uppercase mb-3">
-              PREVIOUS PICKS
-            </h3>
-
-            {previousPicks.map((group, idx) => (
-              <div key={idx} className="mb-6">
-                <h4 className="text-xs font-semibold text-gray-400 mb-2">
-                  {group.time}
-                </h4>
-                {group.picks.map((pick, pickIdx) => (
-                  <button
-                    key={pickIdx}
-                    className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg mb-1"
-                  >
-                    {pick}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
+          <PreviousConversationsSection />
         </div>
 
        {chatMode !== "conversation" && (
-         <div className="bottom-0 px-4">
+         <div className="bottom-0 flex-0 px-4">
           <div className="bg-orange-50 rounded-lg p-4 mb-4 relative overflow-hidden">
             <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
               <span>✨</span>
@@ -175,150 +107,7 @@ const index = () => {
       <div className="flex-1 flex flex-col bg-white">
         {chatMode === "options" ? (
           /* Options Mode */
-          <div className="flex-1 overflow-y-auto p-8">
-            <div className="max-w-3xl">
-              {/* Welcome Banner */}
-              <div className="bg-primary text-white rounded-2xl p-8 mb-8">
-                <div className="flex items-start gap-3 mb-4">
-                  <Icon icon="ph:sparkle" className="w-8 h-8" />
-                  <h1 className="text-3xl font-bold">Welcome to Smart pick</h1>
-                </div>
-                <p className="text-orange-50">
-                  Discover personalised recommendations just for you, your
-                  friends, or your group. Smart Pick uses your lists,
-                  preferences and shared connections to find the perfect spots
-                  you'll love.
-                </p>
-              </div>
-
-              {/* What's the occasion */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  What's the occasion?
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {occasions.map((occasion) => (
-                    <button
-                      key={occasion}
-                      onClick={() => setSelectedOccasion(occasion)}
-                      className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                        selectedOccasion === occasion
-                          ? "bg-orange-500 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {occasion}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* What time of day */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  What time of the day?
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {times.map((time) => (
-                    <button
-                      key={time}
-                      onClick={() => setSelectedTime(time)}
-                      className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                        selectedTime === time
-                          ? "bg-orange-500 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {time}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Personality vs Vibes */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  Want smarter results? Use personality. Want fast picks? Choose
-                  a vibe.
-                </h3>
-                <div className="flex gap-3 mb-4">
-                  <button
-                    onClick={() => setSelectedMode("Personality")}
-                    className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                      selectedMode === "Personality"
-                        ? "bg-orange-500 text-white"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    }`}
-                  >
-                    Personality
-                  </button>
-                  <button
-                    onClick={() => setSelectedMode("Vibes")}
-                    className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                      selectedMode === "Vibes"
-                        ? "bg-orange-500 text-white"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    }`}
-                  >
-                    Vibes
-                  </button>
-                </div>
-                {selectedMode === "Personality" ? (
-                  <div className="flex flex-wrap gap-3">
-                    {personalityOptions.map((option) => (
-                      <button
-                        key={option}
-                        onClick={() => setSelectedPersonalityOption(option)}
-                        className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                          selectedPersonalityOption === option
-                            ? "bg-orange-500 text-white"
-                            : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
-                        }`}
-                      >
-                        {option}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap gap-3">
-                    {vibeOptions.map((option) => (
-                      <button
-                        key={option}
-                        onClick={() => setSelectedVibeOption(option)}
-                        className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                          selectedVibeOption === option
-                            ? "bg-orange-500 text-white"
-                            : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
-                        }`}
-                      >
-                        {option}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Link Profile */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-gray-900 mb-3">
-                  Link profile
-                </h3>
-                <div className="flex gap-3">
-                  <input
-                    type="text"
-                    placeholder="Enter a username, or multiples with commas"
-                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                  />
-                  <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium">
-                    Link
-                  </button>
-                  <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-2 rounded-lg font-medium">
-                    Skip
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <OptionMode />
         ) : (
           /* Conversation Mode */
           <div className="flex-1 flex flex-col relative h-full">

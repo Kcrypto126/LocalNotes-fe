@@ -49,12 +49,12 @@ function FormInput<TFieldValues extends FieldValues>({
             defaultValue={defaultValue}
             rows={5}
             disabled={disabled}
-            className={`w-full rounded-[4px] border-[1px] border-[#EFEFEF] outline-none py-1 mt-2 pr-[40px] pl-5 bg-gray-100`}
+            className={`w-full rounded-sm border border-[#EFEFEF] outline-none py-1 mt-2 pr-[40px] pl-5 bg-gray-100`}
           />
         ) : (
           <div className="relative">
             <input
-              className={`h-10 w-full rounded-[8px] border-[1px] border-[#E5E7E8] outline-none py-1 mt-2 pr-[40px] pl-5`}
+              className={`h-10 w-full rounded-lg border border-[#E5E7E8] outline-none py-1 mt-2 pr-[40px] pl-5`}
               type={type === "password" && showPassword ? "text" : type}
               placeholder={placeholder}
               defaultValue={defaultValue}

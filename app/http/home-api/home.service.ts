@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { activitiesDTO, ActivitiesDAO,  categoriesItemDAO } from "./type";
+import type { activitiesDTO, ActivitiesDAO, ActivityItemDAO,  categoriesItemDAO } from "./type";
 
 class HomeService extends AppHttpService{
     constructor() {
@@ -8,7 +8,7 @@ class HomeService extends AppHttpService{
     });
     }
     async fetchActivities(){
-      return await this.SendRequest<ActivitiesDAO>({
+      return await this.SendRequest<ActivityItemDAO[]>({
         method:"get",
         path:"/activity-feed",
       })

@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import ListCard from '~/Components/UI/ListCard';
 import CardGrid from '~/Components/UI/CardGrid';
-import useProfile from './useProfileList';
+import {useProfile} from './useProfileList';
 import ProfileActivityItem from './ProfileActivity';
 import UserCard from './UserCard';
+import { useSimilarUsers } from './useProfileList';
+import { useUserStore } from '~/stores/UserStore';
 
 // Dropdown Component
 interface DropdownProps {
@@ -95,9 +97,28 @@ const ProfileList: React.FC = () => {
       likes: 201,
       saves: 99,
       shared_with: ['user1', 'user2'],
-      items: ['item1', 'item2'],
+      items: [
+                {
+                    id: "5e18e02e-1360-4261-8366-2f9bf304d0a6",
+                    business: "0d1e9ad4-4e24-431f-834d-e075b0d2b0fb",
+                    tags: [
+                        {
+                            name: "Fun",
+                            id: "57578c78-3518-4c73-b959-ab53cc358ac5"
+                        }
+                    ],
+                    description: "Just checking",
+                    account: "418fdf04-1d5c-44a5-8cdb-39ef8a1da899"
+                }
+            ],
       isPinned: true,
-      location: 'Paris',
+      location: {
+                city: "Norwich",
+                region: "England",
+                country: "United Kingdom",
+                latitude: 52.628606,
+                longitude: 1.29227
+            },
       category: 'Coffee',
       published_at: '2024-01-15',
     },
@@ -108,9 +129,28 @@ const ProfileList: React.FC = () => {
       likes: 201,
       saves: 99,
       shared_with: ['user3'],
-      items: ['item1', 'item2', 'item3'],
+      items: [
+                {
+                    id: "5e18e02e-1360-4261-8366-2f9bf304d0a6",
+                    business: "0d1e9ad4-4e24-431f-834d-e075b0d2b0fb",
+                    tags: [
+                        {
+                            name: "Fun",
+                            id: "57578c78-3518-4c73-b959-ab53cc358ac5"
+                        }
+                    ],
+                    description: "Just checking",
+                    account: "418fdf04-1d5c-44a5-8cdb-39ef8a1da899"
+                }
+            ],
       isPinned: false,
-      location: 'Paris',
+      location: {
+                city: "Norwich",
+                region: "England",
+                country: "United Kingdom",
+                latitude: 52.628606,
+                longitude: 1.29227
+            },
       category: 'Travel',
       published_at: '2024-01-14',
     }
@@ -163,20 +203,14 @@ const ProfileList: React.FC = () => {
     setActiveTab(tabId);
     console.log('Active tab:', tabId);
   };
-
+  const {user} = useUserStore()
   const { list, isLoading, error } = useProfile({ category: activeTab });
+  const id = user?.id
+  const {similarUsers}= useSimilarUsers(id || "") 
 
   console.log('list data:', list);
   console.log('list length:', list?.length);
   console.log('list type:', typeof list);
-
-  const toggleFavorite = (id: string) => {
-    setFavorites(prev =>
-      prev.includes(id)
-        ? prev.filter(fav => fav !== id)
-        : [...prev, id]
-    );
-  };
 
   const isActivityFeed = activeTab === 'recent';
 
@@ -286,9 +320,7 @@ const ProfileList: React.FC = () => {
                       reactions={list.likes}
                       saves={list.saves}
                       shares={list.shared_with.length}
-                      items={list.items}
                       is_pinned={list.isPinned}
-                      onToggleFavorite={toggleFavorite}
                       location={list.location}
                       category={list.category}
                     />
@@ -305,8 +337,16 @@ const ProfileList: React.FC = () => {
                   </div>
                 </div>
                 <div className="space-y-2 max-h-[600px] overflow-y-auto">
-                  {similarUsersData.map((user, index) => (
-                    <UserCard key={user.name} user={user} />
+                  {similarUsers?.map((similarUser, index) => (
+                    <UserCard key={similarUser.id}
+                    name={similarUser.name} 
+                    avatar=''
+                    followers={similarUser.followers_count}
+                    interactions={similarUser.follows_summary}
+                    listCount={similarUser.num_lists}
+                    is_followed={similarUser.is_followed}
+                    id={similarUser.id}
+                    />
                   ))}
                 </div>
               </div>
@@ -357,7 +397,7 @@ const ProfileList: React.FC = () => {
 
             {/* Cards Grid - Only show when there are lists */}
             {!isLoading && !error && list && list.length > 0 && (
-              <CardGrid columns={3} gap={6}>
+              <CardGrid columns={3} gap={6} viewMode={viewMode}>
                 {list.map((card) => (
                   <ListCard
                     key={card.id}
@@ -368,9 +408,7 @@ const ProfileList: React.FC = () => {
                     reactions={card.likes}
                     saves={card.saves}
                     shares={card.shared_with.length}
-                    items={card.items}
                     is_pinned={card.isPinned}
-                    onToggleFavorite={toggleFavorite}
                     location={card.location}
                     category={card.category}
                   />

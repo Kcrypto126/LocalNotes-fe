@@ -3,11 +3,12 @@ import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
 import type { ActivitiesDAO } from "~/http/home-api/type";
+import accountServices from "~/http/account-api/account.services";
 
 
 const useCommunityPicks = () => {         
   const {data, isLoading, error} = useSWR(
-    "hlistService.fetchActivites" + 1,
+    "listService.fetchCommunityPicks" + 1,
     SWRFetcher(()=>
     listService.fetchCommunityPicks())
   )
@@ -18,11 +19,11 @@ const useCommunityPicks = () => {
   return { community:data?.data, isLoading, error, };
 };
 
-const useGetCreators = () => {         
+const useGetCreators = (account_type:string) => {         
   const {data, isLoading, error} = useSWR(
-    "listService.fetchActivites" + 1,
+    " accountServices.fetchTopCreators" + 1,
     SWRFetcher(()=>
-    listService.fetchLists())
+    accountServices.fetchTopCreators({account_type}))
   )
   if(data){
     console.log(data)

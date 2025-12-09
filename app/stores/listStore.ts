@@ -28,7 +28,7 @@ interface StepOneData {
   location: Location;
   category: Category;
   items: Tag[];
-  notes: string[];
+  notes: string;
   shareOption: string;
   allowComments: boolean;
   allowShare: boolean;
@@ -39,7 +39,7 @@ interface ListStoreState {
   stepOneData: StepOneData;
   success: boolean;  
   setStepOneData: (data: Partial<StepOneData>) => void;
-  setNotes: (notes: string[]) => void;
+  setNotes: (notes: string) => void;
   setItems: (tags: Tag[]) => void;
   setSuccess: (success: boolean) => void;
   resetStepOneData: () => void;
@@ -58,7 +58,7 @@ const initialStepOneData: StepOneData = {
     latitude: 0,
     longitude: 0
   },
-  notes: [""],
+  notes: "",
   shareOption: "",
   allowComments: false,
   allowShare: false,

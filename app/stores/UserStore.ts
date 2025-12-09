@@ -35,7 +35,6 @@ export const useUserStore = create<UserState>()(
     (set) => ({
       user: null,
       
-      // Set user (merges with existing data if available)
       setUser: (userData) =>
         set((state) => ({
           user: state.user ? { ...state.user, ...userData } : (userData as CombinedUser),

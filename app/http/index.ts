@@ -28,6 +28,11 @@ export type HttpServiceResolverError = {
 export type HttpServiceResolverData<T = null> = {
   data: T;
   message: string;
+  pagination?:{
+    total:number;
+    next:number;
+    page:number;
+  }
 };
 
 export type HttpServiceResolverDTO<T> = Promise<{

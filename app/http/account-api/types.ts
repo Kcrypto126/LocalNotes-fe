@@ -63,3 +63,59 @@ export interface topCreatorDAO{
   message:string;
   data:topCreatorItem[]
 }
+
+export interface newCreatorItem {
+  id: string;
+  name: string;
+  profile_image: string;
+  account_type: string;
+  followers_count: number;
+  is_followed: boolean;
+  num_list:number;
+  follows_summary:string;
+}
+
+export interface searchUserDTO{
+  q:string;
+}
+export interface searchUserDAO{
+  id:string;
+  name:string;
+}
+
+export interface notificationDTO{
+  page:number
+} 
+
+type RelatedAccount = {
+  account_is_followed: boolean;
+  id: string;
+  name: string;
+  profile_image: string | null;
+};
+
+type RelatedList = {
+  id: string;
+  name: string;
+};
+
+
+export interface notificationItemDAO{
+    notification_type: string; 
+  related_account: RelatedAccount;
+  related_list: RelatedList;
+  text: string | null;            
+    created_at: string;        
+    id: string;                
+ }
+
+export type notificationDAO = {
+  success: boolean;
+  message: string;
+  data: notificationItemDAO[];
+  pagination: {
+    page: number;  
+    next: number;  
+    total: number; 
+  };
+};

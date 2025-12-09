@@ -1,6 +1,8 @@
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
+import recommendationsService from "~/http/recommendations-api/recommendations.service";
+
 
 interface UseProfileParams {
   category?: string;
@@ -30,4 +32,17 @@ const useProfile = ({ category = "my-lists" }: UseProfileParams = {}) => {
   };
 };
 
-export default useProfile;
+const useSimilarUsers = (userId:string) =>{
+    const {data, isLoading, error} = useSWR(
+    "recommendationsService.fetchSimilarUsers" + 1,
+    SWRFetcher(()=>
+    recommendationsService.fetchSimilarUsers(userId))
+  )
+  if(data){
+    console.log(data)
+    
+  }
+  return { similarUsers:data?.data, isLoading, error, };
+}
+
+export {useProfile, useSimilarUsers};

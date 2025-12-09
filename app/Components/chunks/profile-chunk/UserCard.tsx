@@ -1,45 +1,122 @@
 import { Icon } from "@iconify/react";
 import React from "react";
-
+import { useState } from "react";
+import accountServices from "~/http/account-api/account.services";
+import { Link } from "react-router";
+import { PATHS } from "~/router/path";
 
 interface UserCardProps {
-  user: {
-    name: string;
-    avatar: string;
-    followers: number;
-    interactions: string;
-    listCount: number;
-    color: string;
-  };
+  name: string;
+  avatar: string;
+  followers: number;
+  interactions: string;
+  listCount: number;
+  color?: string;
+  is_followed: boolean;
+  id: string;
+  onFollowChange?: (id: string, newFollowState: boolean) => void; // Optional callback for parent components
 }
 
-const UserCard: React.FC<UserCardProps> = ({ user }) => {
+const UserCard: React.FC<UserCardProps> = ({
+  name,
+  avatar,
+  followers,
+  interactions,
+  is_followed,
+  listCount,
+  color,
+  id,
+  onFollowChange,
+}: UserCardProps) => {
+  const [followLoading, setFollowLoading] = useState<string | null>(null);
+  const [localFollowState, setLocalFollowState] = useState(is_followed);
+  const letter = name.charAt(0)
+  const toggleFollow = async (userId: string) => {
+    if (followLoading) return; // Prevent multiple simultaneous requests
+
+    setFollowLoading(userId);
+
+    try {
+      if (localFollowState) {
+        await accountServices.unfollowUser(userId);
+      } else {
+        await accountServices.followUser(userId);
+      }
+
+      // Update local state
+      const newFollowState = !localFollowState;
+      setLocalFollowState(newFollowState);
+
+      // Notify parent component if callback provided
+      onFollowChange?.(userId, newFollowState);
+    } catch (err) {
+      console.error(`Failed to toggle follow for user ${userId}:`, err);
+      // Revert local state on error
+      setLocalFollowState(localFollowState);
+    } finally {
+      setFollowLoading(null);
+    }
+  };
+
   return (
-    <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+    <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition-colors duration-200">
       <div className="flex items-center gap-3">
-        <div 
-          className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${user.color}`}
+       <Link to={PATHS.DASHBOARD.OTHERPROFILE.url.replace(':id', id)}
+
+       >
+         <div
+          className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${color || "bg-primary"}`}
         >
-          {user.avatar}
+          {letter}
         </div>
+       </Link>
         <div>
-          <div className="font-medium text-gray-900 text-sm">{user.name}</div>
-          <div className="text-xs text-gray-500">{user.followers} followers</div>
+          <div className="font-medium text-gray-900 text-sm">{name}</div>
+          <div className="text-xs text-gray-500">
+            {followers.toLocaleString()} follower{followers !== 1 ? "s" : ""}
+          </div>
           <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
-            <Icon icon="ph:heart-fill" className="w-3 h-3 text-red-500" />
-            <Icon icon="ph:thumbs-up-fill" className="w-3 h-3 text-blue-500" />
-            <span className="font-medium text-gray-700">{user.interactions}</span>
+            <span className="flex items-center">
+              <Icon
+                icon="ph:thumbs-up-fill"
+                className="text-blue-500 w-4 h-4"
+              />
+              <Icon
+                icon="mdi:heart"
+                width="16"
+                height="16"
+                style={{ color: "#FF5454" }}
+                className="-ml-2"
+              />
+            </span>
+            <span className="font-medium text-gray-700">{interactions}</span>
           </div>
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-xs text-gray-500">{user.listCount} List</span>
-        <button className="px-4 py-1.5 border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50">
-          Follow
+        <span className="text-xs text-gray-500">
+          {listCount} List{listCount !== 1 ? "s" : ""}
+        </span>
+        <button
+          onClick={() => toggleFollow(id)}
+          disabled={followLoading === id}
+          className={`px-4 py-1.5 border rounded-lg text-sm transition-colors duration-200 ${
+            localFollowState
+              ? "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              : "border-[#E76E04] text-primary hover:bg-[#E76E04]"
+          } ${followLoading === id ? "opacity-50 cursor-not-allowed" : ""}`}
+        >
+          {followLoading === id ? (
+            <Icon icon="svg-spinners:ring-resize" className="w-4 h-4" />
+          ) : localFollowState ? (
+            "Unfollow"
+          ) : (
+            "Follow"
+          )}
         </button>
       </div>
     </div>
   );
 };
 
-export default UserCard
+export default UserCard;

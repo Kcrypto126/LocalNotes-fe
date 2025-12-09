@@ -184,7 +184,6 @@ const SearchList = () => {
               reactions={card.likes}
               saves={card.saves}
               shares={card.shared_with.length}
-              items={card.items}
               is_pinned={card.isPinned}
             //   onToggleFavorite={toggleFavorite}
               location={card.location}
