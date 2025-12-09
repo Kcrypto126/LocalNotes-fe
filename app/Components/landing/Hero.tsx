@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Icon } from "@iconify/react";
 import useSearch from "../chunks/explore-chunk/search-chunk/useSearch";
 import underline from "~/assets/illustrations/underline.svg"
@@ -28,6 +28,11 @@ function Hero() {
     main: false,
     delayed: false
   });
+  
+  // Add refs for search input and results container
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchResultsRef = useRef<HTMLDivElement>(null);
+  
   let length = 0;
   
   const { searchedList, isLoading, error, hasSearched, search, clearSearch, updateFilters } = useSearch({
@@ -39,51 +44,76 @@ function Hero() {
   } else {
     length = 0
   }
-  const searchLists = async (query:string)=>{
-      if(!query.trim()){
-        setSearchResults([])
-         setShowSearchResults(false);
-        setIsSearching(false);
-        return;
-      }
-      try{
-        setIsSearching(true)
-        const response = await listService.searchLists({query})
-      if (response.data?.data) {
-          setSearchResults(response.data.data);
-          setShowSearchResults(true);
-          console.log("Search results:", response.data.data);
-        } else {
-          setSearchResults([]);
-        }
-      } catch (error) {
-        console.error("Error searching users:", error);
-        setSearchResults([]);
-      } finally {
-        setIsSearching(false);
-      }
-    }
-    useEffect(() => {
-      const handleClickOutside = () => {
-        if (showSearchResults) {
-          setShowSearchResults(false);
-        }
-      };
   
-      document.addEventListener('click', handleClickOutside);
-      return () => {
-        document.removeEventListener('click', handleClickOutside);
-      };
-    }, [showSearchResults]);
+  const searchLists = async (query: string) => {
+    if (!query.trim()) {
+      setSearchResults([]);
+      setShowSearchResults(false);
+      setIsSearching(false);
+      return;
+    }
+    
+    try {
+      setIsSearching(true);
+      setShowSearchResults(true); // Show results container when searching
+      const response = await listService.searchLists({ query });
+      
+      if (response.data?.data) {
+        setSearchResults(response.data.data);
+        console.log("Search results:", response.data.data);
+      } else {
+        setSearchResults([]);
+      }
+    } catch (error) {
+      console.error("Error searching users:", error);
+      setSearchResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+  
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      // Check if click is outside both search input and results container
+      if (
+        searchInputRef.current && 
+        !searchInputRef.current.contains(event.target as Node) &&
+        searchResultsRef.current && 
+        !searchResultsRef.current.contains(event.target as Node)
+      ) {
+        setShowSearchResults(false);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [showSearchResults]);
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
-      searchLists(searchQuery)
+      searchLists(searchQuery);
+    } else {
+      setShowSearchResults(false);
     }
   };
+  
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    
+    // If input is cleared, hide results
+    if (!value.trim()) {
+      setShowSearchResults(false);
+      setSearchResults([]);
+    }
+  };
+  
   const handleClick = ()=>{
     navigate(`${PATHS.SIGNIN.url}`)
   } 
+  
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleSearch();
@@ -119,23 +149,24 @@ function Hero() {
             </p>
             <div className="w-full xl:max-w-lg 2xl:max-w-xl relative">
               {/* Desktop Search Bar */}
-              <div className=" hidden md:flex items-center gap-3">
-                <div className="flex items-center bg-white rounded-xl shadow-lg px-4 py-3 flex-1">
+              <div className="hidden md:flex items-center gap-3">
+                <div className="flex items-center bg-white rounded-xl shadow-lg px-4 py-3 flex-1" ref={searchInputRef}>
                   <Icon icon="ion:search-outline" width="20.44" height="20.44" />
                   <input
+                    ref={searchInputRef}
                     type="text"
                     placeholder="Explore list"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={handleInputChange}
                     onKeyPress={handleKeyPress}
                     disabled={isSearching}
                     className="w-full text-base text-gray-700 placeholder-gray-400 bg-transparent outline-none font-light"
                   />
                   {isSearching && (
-                <div className="absolute right-32 top-1/2 transform -translate-y-1/2">
-                  <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
-                </div>
-              )}
+                    <div className="ml-2">
+                      <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
+                    </div>
+                  )}
                 </div>
                 <button
                   onClick={handleSearch}
@@ -146,23 +177,24 @@ function Hero() {
               </div>
 
               {/* Mobile Search Bar */}
-              <div className="md:hidden flex items-center bg-white rounded-lg shadow-lg overflow-hidden pr-4">
+              <div className="md:hidden flex items-center bg-white rounded-lg shadow-lg overflow-hidden pr-4" ref={searchInputRef}>
                 <div className="flex items-center pl-4 py-3 flex-1">
                   <Icon icon="ion:search-outline" width="20.44" height="20.44" />
                   <input
+                    ref={searchInputRef}
                     type="text"
                     placeholder="Explore list"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={handleInputChange}
                     onKeyPress={handleKeyPress}
                     disabled={isSearching}
                     className="w-full text-xs text-gray-700 placeholder-gray-400 placeholder:pl-2 bg-transparent outline-none font-light"
                   />
                   {isSearching && (
-                <div className="absolute right-32 top-1/2 transform -translate-y-1/2">
-                  <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
-                </div>
-              )}
+                    <div className="ml-2">
+                      <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
+                    </div>
+                  )}
                 </div>
                 <button
                   onClick={handleSearch}
@@ -171,25 +203,45 @@ function Hero() {
                   Search
                 </button>
               </div>
-              <div className="absolute mt-3 bg-white max-h-[200px] w-full overflow-y-scroll flex flex-col gap-y-3 no-scrollbar">
-                {searchResults.length > 0 ? (
-                  searchResults.map((result)=>(
-                  <div className="flex items-center px-3 py-1 gap-x-4 hover:bg-gray-100 rounded-lg" onClick={handleClick} key={result.id}>
-                    <span className="bg-primary rounded-full px-3 py-1 text-white">{result.name.charAt(0)}</span>
-                    <div className="flex flex-col">
-                      <h1>{result.name}</h1>
-                      <div className="w-full h-fit text-gray-600 text-sm mb-2 max-h-[15px] overflow-hidden text-ellipsis line-clamp-2" dangerouslySetInnerHTML={{ __html: result.notes}}>
-                      </div>
-                      <span>{formatDate(result.created_at)}</span>
+              
+              {/* Conditionally render search results container */}
+              {showSearchResults && (
+                <div 
+                  ref={searchResultsRef}
+                  className="absolute mt-3 bg-white max-h-[200px] w-full overflow-y-auto flex flex-col gap-y-3 no-scrollbar shadow-lg rounded-lg border border-gray-200 z-50"
+                >
+                  {isSearching ? (
+                    <div className="flex items-center justify-center p-4">
+                      <div className="w-6 h-6 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin mr-2"></div>
+                      <span className="text-gray-600">Searching...</span>
                     </div>
-                  </div>
-                ))
-                ) :(
-                  <div className="flex items-center justify-center p-10 rounded-lg">
-                    No Lists found please try searching for another list
-                  </div>
-                )}
-              </div>
+                  ) : searchResults.length > 0 ? (
+                    searchResults.map((result) => (
+                      <div 
+                        className="flex items-center px-3 py-2 gap-x-4 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-150" 
+                        onClick={handleClick} 
+                        key={result.id}
+                      >
+                        <span className="bg-primary rounded-full w-8 h-8 flex items-center justify-center text-white font-medium">
+                          {result.name.charAt(0).toUpperCase()}
+                        </span>
+                        <div className="flex flex-col flex-1 min-w-0">
+                          <h1 className="font-medium text-gray-900 truncate">{result.name}</h1>
+                          <div 
+                            className="text-gray-600 text-sm mb-1 max-h-[40px] overflow-hidden line-clamp-2" 
+                            dangerouslySetInnerHTML={{ __html: result.notes }}
+                          />
+                          <span className="text-xs text-gray-500">{formatDate(result.created_at)}</span>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="flex items-center justify-center p-6 text-gray-500 text-center">
+                      No lists found. Please try searching for another list.
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
           

@@ -17,6 +17,12 @@ token:string;
 new_password:string;
 }
 
+export type resetDAO={
+message:string;
+success:boolean;
+data:null;
+}
+
 export type signInDAO ={
     name:string;
     email:string;

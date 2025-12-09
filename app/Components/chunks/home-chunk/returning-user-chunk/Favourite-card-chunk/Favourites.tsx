@@ -94,16 +94,16 @@ if (isLoading) {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-1">My Favorites</h1>
-            <p className="text-gray-600">All the lists you've created are available here</p>
+            <h1 className="text-lg lg:text-2xl font-bold text-gray-900 mb-1">My Favorites</h1>
+            <p className="text-gray-600 text-sm lg:text-base max-md:w-4/5">All the lists you've created are available here</p>
           </div>
-          <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium">
+          <button className="bg-orange-500 hover:bg-orange-600 text-nowrap text-white text-sm lg:text-base px-3 py-1 lg:px-6 lg:py-2 rounded-lg font-medium">
             View All
           </button>
         </div>
 
         {/* Filters and Controls */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-8 overflow-x-scroll no-scrollbar">
           <div className="flex items-center space-x-4">
             <span className="text-sm text-gray-600">Filter by:</span>
             <Dropdown
