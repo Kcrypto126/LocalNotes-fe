@@ -168,6 +168,7 @@ function SignIn() {
                       type="password"
                       register={register}
                       formState={formState}
+                       subLabel="Forgot Password"
                       rules={{ required: "Password is required" }}
                       placeholder="Enter your password"
                     />
