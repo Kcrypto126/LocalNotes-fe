@@ -6,12 +6,14 @@ import { usePersonalityStore } from "~/stores/personalityStore";
 import { useGetPreviousConversations } from "../../../Components/chunks/smart-pick-chunk/useSmartPicks";
 import PreviousConversationsSection from "~/Components/chunks/smart-pick-chunk/PreviousConversation";
 import OptionMode from "~/Components/chunks/smart-pick-chunk/OptionMode";
+import { useParams } from "react-router";
+import { useSmartPickStore } from "~/stores/smartPickStore";
 
 const index = () => {
+  const {chatMode} = useSmartPickStore()
   const [personalityPick, setPersonalityPick] = useState(false)
-  const [chatMode, setChatMode] = useState<"options" | "conversation">(
-    "options"
-  );
+  const [localChatMode, setChatMode] = useState<"options" | "conversation">(chatMode);
+  
   const h = useGetPreviousConversations()
   const [selectedOccasion, setSelectedOccasion] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState<string>("");
@@ -84,7 +86,7 @@ const index = () => {
           <PreviousConversationsSection />
         </div>
 
-       {chatMode !== "conversation" && (
+       {localChatMode !== "conversation" && (
          <div className="bottom-0 flex-0 px-4">
           <div className="bg-orange-50 rounded-lg p-4 mb-4 relative overflow-hidden">
             <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
@@ -105,7 +107,7 @@ const index = () => {
 
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col bg-white">
-        {chatMode === "options" ? (
+        {localChatMode === "options" ? (
           /* Options Mode */
           <OptionMode />
         ) : (
@@ -279,8 +281,11 @@ const index = () => {
               <h3 className="font-bold madimi-one-regular">Your Personality Type</h3>
             </div>
           </div>
+          <p className="text-lg font-bold text-teal-50 mb-4">
+            {profile?.tags}
+          </p>
           <p className="text-sm text-teal-50 mb-4">
-            This is your personality color!
+            {profile?.description}
           </p>
         </div>
         ) : (

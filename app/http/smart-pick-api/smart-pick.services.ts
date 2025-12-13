@@ -20,7 +20,12 @@ async fetchConversations(){
         body:dto
        }) 
     }
-
+    async fetchDetailedConversations(sessionId: string){
+       return await this.SendRequest<DetailedConversation>({
+        method:"get",
+        path:`/sessions/${sessionId}`,
+       }) 
+    }
     
 }
 

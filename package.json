@@ -39,6 +39,7 @@
     "lodash": "^4.17.21",
     "mapbox-gl": "^1.13.3",
     "notistack": "^3.0.2",
+    "quill": "^2.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-haiku": "^2.4.1",

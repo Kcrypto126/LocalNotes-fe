@@ -78,8 +78,11 @@ const TrendingLists = () => {
                   reactions={card.likes}
                   saves={card.saves}
                   shares={card.shared_with.length}
-                  items={card.items}
                   is_pinned={card.isPinned}
+                  is_liked={card.is_liked}
+                  is_saved={card.is_saved}
+                  account={card.account}
+                  is_followed={card.account_is_followed}
                   // onToggleFavorite={toggleFavorite}
                   location={card.location}
                   category={card.category}

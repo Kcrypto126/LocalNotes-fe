@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Icon } from "@iconify/react";
 import accountService from "~/http/account-api/account.services";
 import { usePersonalityStore } from "~/stores/personalityStore";
+import { useUserStore } from "~/stores/UserStore";
 
 interface ColorPersonalityQuizProps {
   open?: boolean;
@@ -10,6 +11,7 @@ interface ColorPersonalityQuizProps {
 
 const ColorPersonalityQuiz = ({ open, onClose }: ColorPersonalityQuizProps) => {
   const [internalOpen, setInternalOpen] = useState(true);
+  const {user} = useUserStore()
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -214,8 +216,8 @@ const ColorPersonalityQuiz = ({ open, onClose }: ColorPersonalityQuizProps) => {
 
     return (
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-2xl w-full max-w-2xl p-12" style={gradientStyle}>
-          <div className="h-1 bg-gradient-to-r from-red-500 via-purple-500 via-blue-500 to-green-500 absolute top-0 left-0 right-0 rounded-t-2xl" />
+        <div className="bg-white rounded-2xl w-full max-w-2xl p-12">
+          <div className="h-1 gradient-to-r from-red-500 via-blue-500 to-green-500 absolute top-0 left-0 right-0 rounded-t-2xl" />
           
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-4">Your Personality</h2>
@@ -230,10 +232,10 @@ const ColorPersonalityQuiz = ({ open, onClose }: ColorPersonalityQuizProps) => {
                 <Icon icon="ph:user-circle" className="w-12 h-12" />
               </div>
               
-              <h3 className="text-2xl font-bold mb-2">Madelyn Torff</h3>
-              <p className="text-white/90 mb-4">The Social Explorer</p>
+              <h3 className="text-2xl font-bold mb-2">{user?.name}</h3>
+              <p className="text-white/90 mb-4 text-center">{profile?.tags}</p>
               
-              <div className="absolute bottom-8 text-white/70 text-sm">
+              <div className="mt-4 text-white/70 text-sm">
                 Tap to flip
               </div>
             </div>

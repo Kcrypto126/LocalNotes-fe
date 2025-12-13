@@ -26,6 +26,8 @@ export interface ColorBreakdown {
 export interface PersonalityProfile {
   color_breakdown: ColorBreakdown;
   trait_scores: TraitScore[];
+  tags:string;
+  description:string;
 }
 
 interface PersonalityState {

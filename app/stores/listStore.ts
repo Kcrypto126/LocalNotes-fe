@@ -4,10 +4,11 @@ import { persist } from "zustand/middleware";
 
 interface Tag {
   id: number;
-  business: string;
+  business?: string;
   tags: [];
   new_tags: string[];
   description: string;
+  unverified_business?:string;
 }
 
 interface Location {

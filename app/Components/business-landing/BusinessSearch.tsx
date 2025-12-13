@@ -6,6 +6,7 @@ import two from "~/assets/images/user-two.png";
 import mapboxgl from "mapbox-gl"
 import three from "~/assets/images/user-three.png";
 import useBusiness from "./useBusiness";
+import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Types
 interface BusinessLocation {
@@ -28,70 +29,11 @@ interface Business {
   saved?: number;
 }
 
-// Declare Mapbox types
 declare global {
   interface Window {
     mapboxgl?: any;
   }
 }
-
-// Mock data for demonstration
-// const mockBusinesses: Business[] = [
-//   {
-//     id: "1",
-//     name: "Bean There Coffee Shop",
-//     location: {
-//       city: "Downtown",
-//       region: "NY",
-//       country: "USA",
-//       latitude: 40.7128,
-//       longitude: -74.006,
-//     },
-//     status: "Claimed",
-//     business_type: "Coffee Shop",
-//     contact_email: "contact@beanthere.com",
-//     phone_number: "(555) 123-4567",
-//     logo: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=100&h=100&fit=crop",
-//     address: "123 Main Street, Downtown, NY 10001",
-//     saved: 99,
-//   },
-//   {
-//     id: "2",
-//     name: "Urban Roast Coffee",
-//     location: {
-//       city: "Midtown",
-//       region: "NY",
-//       country: "USA",
-//       latitude: 40.7228,
-//       longitude: -74.016,
-//     },
-//     status: "Unclaimed",
-//     business_type: "Coffee Shop",
-//     contact_email: "info@urbanroast.com",
-//     phone_number: "(555) 987-6543",
-//     logo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=100&h=100&fit=crop",
-//     address: "456 Park Avenue, Midtown, NY 10022",
-//     saved: 67,
-//   },
-//   {
-//     id: "3",
-//     name: "Morning Brew Cafe",
-//     location: {
-//       city: "Uptown",
-//       region: "NY",
-//       country: "USA",
-//       latitude: 40.7328,
-//       longitude: -74.026,
-//     },
-//     status: "Unclaimed",
-//     business_type: "Coffee Shop",
-//     contact_email: "hello@morningbrew.com",
-//     phone_number: "(555) 456-7890",
-//     logo: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=100&h=100&fit=crop",
-//     address: "789 Broadway, Uptown, NY 10003",
-//     saved: 123,
-//   },
-// ];
 
 const BusinessSearchMap = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -119,86 +61,91 @@ const BusinessSearchMap = () => {
     ) {
       try {
         mapboxgl.accessToken =
-          "REPLACE_WITH_VITE_MAPBOX_TOKEN"; // Replace with your token
+          "REPLACE_WITH_VITE_MAPBOX_TOKEN"; 
 
         mapInstanceRef.current = new window.mapboxgl.Map({
           container: mapRef.current,
-          style: "mapbox://styles/mapbox/streets-v12",
           center: [-74.006, 40.7128],
           zoom: 12,
         });
 
-        // Add navigation controls
-        mapInstanceRef.current.addControl(
-          new window.mapboxgl.NavigationControl()
-        );
+        // // Add navigation controls
+        // mapInstanceRef.current.addControl(
+        //   new window.mapboxgl.NavigationControl()
+        // );
       } catch (error) {
         console.error("Error initializing map:", error);
       }
     }
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+    };
   }, []);
 
-  useEffect(() => {
-    if (mapInstanceRef.current && businesses.length > 0 && window.mapboxgl) {
-      markersRef.current.forEach((marker: any) => {
-        if (marker && marker.remove) {
-          marker.remove();
-        }
-      });
-      markersRef.current = [];
-      businesses.forEach((business: Business, index: number) => {
-        try {
-          const el = document.createElement("div");
-          el.className = "custom-marker";
-          el.style.cssText = `
-            width: 40px;
-            height: 40px;
-            background-color: ${business.status === "Claimed" ? "#14b8a6" : "#f97316"};
-            border: 3px solid white;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 14px;
-            user-select: none;
-          `;
-          el.textContent = (index + 1).toString();
+  // useEffect(() => {
+  //   if (mapInstanceRef.current && businesses.length > 0 ) {
+  //     markersRef.current.forEach((marker: any) => {
+  //       if (marker && marker.remove) {
+  //         marker.remove();
+  //       }
+  //     });
+  //     markersRef.current = [];
+  //     businesses.forEach((business: Business, index: number) => {
+  //       try {
+  //         const el = document.createElement("div");
+  //         el.className = "custom-marker";
+  //         el.style.cssText = `
+  //           width: 40px;
+  //           height: 40px;
+  //           background-color: ${business.status === "Claimed" ? "#14b8a6" : "#f97316"};
+  //           border: 3px solid white;
+  //           border-radius: 50%;
+  //           cursor: pointer;
+  //           box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  //           display: flex;
+  //           align-items: center;
+  //           justify-content: center;
+  //           color: white;
+  //           font-weight: bold;
+  //           font-size: 14px;
+  //           user-select: none;
+  //         `;
+  //         el.textContent = (index + 1).toString();
 
-          const marker = new window.mapboxgl.Marker(el)
-            .setLngLat([
-              business.location.longitude,
-              business.location.latitude,
-            ])
-            .addTo(mapInstanceRef.current);
+  //         const marker = new window.mapboxgl.Marker(el)
+  //           .setLngLat([
+  //             business.location.longitude,
+  //             business.location.latitude,
+  //           ])
+  //           .addTo(mapInstanceRef.current);
 
-          el.addEventListener("click", (e: MouseEvent) => {
-            e.stopPropagation();
-            setSelectedBusiness(business);
-          });
+  //         el.addEventListener("click", (e: MouseEvent) => {
+  //           e.stopPropagation();
+  //           setSelectedBusiness(business);
+  //         });
 
-          markersRef.current.push(marker);
-        } catch (error) {
-          console.error("Error creating marker:", error);
-        }
-      });
-      try {
-        const bounds = new window.mapboxgl.LngLatBounds();
-        businesses.forEach((business: Business) => {
-          bounds.extend([
-            business.location.longitude,
-            business.location.latitude,
-          ]);
-        });
-        mapInstanceRef.current.fitBounds(bounds, { padding: 100, maxZoom: 15 });
-      } catch (error) {
-        console.error("Error fitting bounds:", error);
-      }
-    }
-  }, [businesses]);
+  //         markersRef.current.push(marker);
+  //       } catch (error) {
+  //         console.error("Error creating marker:", error);
+  //       }
+  //     });
+  //     try {
+  //       const bounds = new window.mapboxgl.LngLatBounds();
+  //       businesses.forEach((business: Business) => {
+  //         bounds.extend([
+  //           business.location.longitude,
+  //           business.location.latitude,
+  //         ]);
+  //       });
+  //       mapInstanceRef.current.fitBounds(bounds, { padding: 100, maxZoom: 15 });
+  //     } catch (error) {
+  //       console.error("Error fitting bounds:", error);
+  //     }
+  //   }
+  // }, [businesses]);
 
     const handleSearch = () => {
     if (searchQuery.trim()) {
@@ -287,7 +234,10 @@ const BusinessSearchMap = () => {
                 type="text"
                 placeholder="Explore Businesses"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  console.log(e.target.value)
+                  setSearchQuery(e.target.value)
+                }}
                 onKeyPress={handleKeyPress}
                 className="w-full text-xs text-gray-700 placeholder-gray-400 placeholder:pl-2 bg-transparent outline-none font-light"
               />
@@ -429,7 +379,7 @@ const BusinessSearchMap = () => {
               {/* Map Section */}
               <div className="hidden lg:flex flex-1 relative">
                 <div ref={mapRef} className="w-full h-full bg-gray-200">
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-100 to-green-100">
+                  {/* <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-100 to-green-100">
                     <div className="text-center p-8">
                       <Icon
                         icon="mdi:map-marker"
@@ -451,7 +401,8 @@ const BusinessSearchMap = () => {
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </div> */}
+
                 </div>
 
                 {/* Selected Business Info Overlay */}

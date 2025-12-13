@@ -48,17 +48,3 @@ function PersonalitySection() {
 }
 
 export default PersonalitySection;
-
-{/* <img src={four} alt="" className="absolute top-2 right-0 border-red-500 border-2"/>
-<img src={three} alt="" className="absolute top-[13rem] right-[19%] border-blue-500 border-2"/>
-<img src={userOne} alt="" className="absolute top-[5rem] left-32 border-green-500 border-2"/>
-<img src={seven} alt="" className="absolute top-[27rem] right-[22%] border-amber-300 border-2"/>
-<img src={two} alt="" className="absolute top-[9.5rem] left-[21.5rem] border-cyan-600 border-2 "/>
-<img src={six} alt="" className="absolute top-80 right-[2%] scale-75 border-fuchsia-700 border-2"/>
-<img src={five} alt="" className="absolute top-[22rem] left-[13rem] border-violet-400 border-2"/>
-<img src={eight} alt="" className="absolute top-[30rem] left-24 border-green-500 border-2"/>
-<img src={cutlery} alt="" className="absolute top-[13.5rem] left-60"/>
-<img src={wine} alt="" className="absolute top-[10rem] right-[5%] "/>
-<img src={simple} alt="" className="absolute top-[30rem] -right-10 "/>
-<img src={musicnote} alt="" className="absolute top-[7rem] right-[30%] "/>
-<img src={musicnotes} alt="" className="absolute top-[21.8rem] left-96 "/> */}

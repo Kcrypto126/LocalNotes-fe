@@ -112,6 +112,13 @@ const ProfileList: React.FC = () => {
                 }
             ],
       isPinned: true,
+      is_liked:false,
+      is_saved:false,
+      account:{
+        id:"ew3ffovjconojecwl",
+        name:"Faith Adeyinka",
+        profile_image:null
+      },
       location: {
                 city: "Norwich",
                 region: "England",
@@ -144,6 +151,13 @@ const ProfileList: React.FC = () => {
                 }
             ],
       isPinned: false,
+      is_liked:false,
+      is_saved:false,
+      account:{
+        id:"ew3ffovjconojecwl",
+        name:"Faith Adeyinka",
+        profile_image:null
+      },
       location: {
                 city: "Norwich",
                 region: "England",
@@ -156,48 +170,6 @@ const ProfileList: React.FC = () => {
     }
   ];
 
-  const similarUsersData = [
-    {
-      name: 'Aneurin',
-      avatar: 'A',
-      followers: 378,
-      interactions: 'Zaid, Lynk and 201 others interactions',
-      listCount: 2,
-      color: 'bg-blue-600'
-    },
-    {
-      name: 'Hilary',
-      avatar: 'H',
-      followers: 378,
-      interactions: 'Zaid, Lynk and 201 others interactions',
-      listCount: 2,
-      color: 'bg-red-500'
-    },
-    {
-      name: 'Genevieve',
-      avatar: 'G',
-      followers: 378,
-      interactions: 'Zaid, Lynk and 201 others interactions',
-      listCount: 2,
-      color: 'bg-teal-600'
-    },
-    {
-      name: 'Rowena',
-      avatar: 'R',
-      followers: 378,
-      interactions: 'Zaid, Lynk and 201 others interactions',
-      listCount: 2,
-      color: 'bg-gray-700'
-    },
-    {
-      name: 'Serena',
-      avatar: 'S',
-      followers: 378,
-      interactions: 'Zaid, Lynk and 201 others interactions',
-      listCount: 2,
-      color: 'bg-green-700'
-    }
-  ];
 
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
@@ -321,8 +293,12 @@ const ProfileList: React.FC = () => {
                       saves={list.saves}
                       shares={list.shared_with.length}
                       is_pinned={list.isPinned}
+                      is_liked={list.is_liked}
+                      is_saved={list.is_saved}
                       location={list.location}
+                      account={list.account}
                       category={list.category}
+                      is_followed={false}
                     />
                   ))}
                   </CardGrid>
@@ -408,9 +384,13 @@ const ProfileList: React.FC = () => {
                     reactions={card.likes}
                     saves={card.saves}
                     shares={card.shared_with.length}
+                    is_liked={card.is_liked}
+                    is_saved={card.is_saved}
                     is_pinned={card.isPinned}
                     location={card.location}
+                    account={card.account}
                     category={card.category}
+                    is_followed={card.account_is_followed}
                   />
                 ))}
               </CardGrid>

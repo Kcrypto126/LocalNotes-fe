@@ -47,6 +47,8 @@ interface TraitScore {
 export interface UserProfileData {
   color_breakdown: ColorBreakdown;
   trait_scores: TraitScore[];
+  tags:string;
+  description:string;
 }
 
 export interface topCreatorItem {

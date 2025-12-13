@@ -1,9 +1,10 @@
 export interface Tag {
   id:number;
-  business: string;
+  business?: string;
   tags: string[];
   new_tags?: string[];
   description: string;
+  unverified_business?:string;
 }
 export interface Location {
   city:string;
@@ -40,6 +41,14 @@ export interface ListItemDAO {
   isPinned:boolean;
   created_at:string;
   likes:0;
+  is_saved:boolean;
+  is_liked:boolean;
+  account:{
+    id:string;
+    name:string;
+    profile_image:string | null;
+  }
+  account_is_followed:boolean;
 }
 
 export type ListDAO ={

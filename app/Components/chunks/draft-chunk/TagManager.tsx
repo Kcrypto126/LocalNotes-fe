@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useListStore } from "~/stores/listStore";
 import {
@@ -16,21 +16,26 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useDraft } from "./useDraft";
+import { type BusinessItemDAO } from "~/http/business-api/types";
+
 interface Tag {
-  id:number;
-  business: string;
+  id: number;
+  business?: string;
   tags: [];
   new_tags: string[];
   description: string;
+  unverified_business?: string;
 }
 
 import { useRef } from "react";
+import { debounce } from "lodash";
+import businessService from "~/http/business-api/business.service";
 
 interface SortableTagProps {
   tag: Tag;
   onEdit: (id: number) => void;
   onDelete: (id: number) => void;
-  businessName?:string;
+  businessName?: string;
 }
 
 const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) => {
@@ -47,9 +52,6 @@ const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) 
     transition,
   };
 
-  // 🎨 Color palette
-
-
   return (
     <div
       ref={setNodeRef}
@@ -64,7 +66,9 @@ const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) 
         ))}
       </div>
 
-      <div className="font-medium text-gray-900 w-32">{businessName}</div>
+      <div className="font-medium text-gray-900 w-32">
+        {businessName || tag.unverified_business || "---"}
+      </div>
       <div className="flex items-center gap-2 flex-wrap">
         {tag.new_tags.length > 0 ? (
           tag.new_tags.map((innerTag, index) => (
@@ -110,23 +114,79 @@ export default function TagManager() {
   const { stepOneData, setItems } = useListStore();
   const items = stepOneData?.items ?? [];
 
-  // const [isCreating, setIsCreating] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const [innerTagInput, setInnerTagInput] = useState("");
   const [innerTags, setInnerTags] = useState<string[]>([]);
   const [notesInput, setNotesInput] = useState("");
   const [editingTagId, setEditingTagId] = useState<number | null>(null);
-  const h = useDraft()
-  const selectedBusinessId = h.business?.find(
-      (b: any) => b.name === nameInput
-    );
-const getBusinessName = (businessId?: string) => {
-  if (!businessId || !h.business) return "";
-  const business = h.business?.find((b: any) => b.id === businessId);
-  return business?.name || "";
-};
+  const [searchResults, setSearchResults] = useState<BusinessItemDAO[]>([]);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [showSearchResults, setShowSearchResults] = useState<boolean>(false);
+  const [selectedBusiness, setSelectedBusiness] = useState<BusinessItemDAO | null>(null);
+  
+  const h = useDraft();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
   const sensors = useSensors(useSensor(PointerSensor));
-  console.log(h.business)
+
+  const getBusinessName = (businessId?: string) => {
+    if (!businessId || !h.business) return "";
+    const business = h.business?.find((b: any) => b.id === businessId);
+    return business?.name || "";
+  };
+
+  // Search business function with debounce
+  const searchBusiness = useCallback(
+    debounce(async (query: string) => {
+      if (!query.trim()) {
+        setSearchResults([]);
+        setShowSearchResults(false);
+        setIsSearching(false);
+        setSelectedBusiness(null);
+        return;
+      }
+
+      try {
+        setIsSearching(true);
+        const response = await businessService.searchBusiness({ query });
+
+        if (response?.data?.data) {
+          setSearchResults(response?.data?.data);
+          setShowSearchResults(true);
+        } else {
+          setSearchResults([]);
+          setShowSearchResults(false);
+        }
+      } catch (error) {
+        console.error("Error searching businesses:", error);
+        setSearchResults([]);
+        setShowSearchResults(false);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 300),
+    []
+  );
+
+  useEffect(() => {
+    searchBusiness(nameInput);
+  }, [nameInput, searchBusiness]);
+
+  const handleBusinessSelect = (business: BusinessItemDAO) => {
+    setSelectedBusiness(business);
+    setNameInput(business.name);
+    setShowSearchResults(false);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setNameInput(value);
+    
+    // Clear selected business when user starts typing again
+    if (selectedBusiness && value !== selectedBusiness.name) {
+      setSelectedBusiness(null);
+    }
+  };
 
   const handleAddInnerTag = () => {
     if (innerTagInput.trim() && !innerTags.includes(innerTagInput.trim())) {
@@ -151,10 +211,11 @@ const getBusinessName = (businessId?: string) => {
 
     const newTag: Tag = {
       id: Date.now(),
-      business: selectedBusinessId ? selectedBusinessId.id : "",
+      business: selectedBusiness ? selectedBusiness.id : "",
       new_tags: innerTags,
       description: notesInput.trim(),
-      tags:[]
+      tags: [],
+      ...(!selectedBusiness && { unverified_business: nameInput.trim() })
     };
 
     setItems([...items, newTag]);
@@ -163,7 +224,7 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    // setIsCreating(false);
+    setSelectedBusiness(null);
   };
 
   const handleDeleteTag = (tagId: number) => {
@@ -174,11 +235,22 @@ const getBusinessName = (businessId?: string) => {
   const handleEditTag = (tagId: number) => {
     const tagToEdit = items.find((tag) => tag.id === tagId);
     if (tagToEdit) {
-      setNameInput(tagToEdit.business);
+      // If tag has a verified business
+      if (tagToEdit.business) {
+        const business = h.business?.find((b: any) => b.id === tagToEdit.business);
+        if (business) {
+          setNameInput(business.name);
+          setSelectedBusiness(business as any);
+        }
+      } else if (tagToEdit.unverified_business) {
+        // If tag has an unverified business
+        setNameInput(tagToEdit.unverified_business);
+        setSelectedBusiness(null);
+      }
+      
       setInnerTags(tagToEdit.new_tags);
       setNotesInput(tagToEdit.description);
       setEditingTagId(tagId);
-      // setIsCreating(true);
     }
   };
 
@@ -187,7 +259,14 @@ const getBusinessName = (businessId?: string) => {
 
     const updatedTags = items.map((tag) =>
       tag.id === editingTagId
-        ? { ...tag, name: nameInput.trim(), new_tags: innerTags, description: notesInput.trim() }
+        ? {
+            ...tag,
+            business: selectedBusiness ? selectedBusiness.id : "",
+            new_tags: innerTags,
+            description: notesInput.trim(),
+            ...(!selectedBusiness && { unverified_business: nameInput.trim() }),
+            ...(selectedBusiness && { unverified_business: undefined })
+          }
         : tag
     );
 
@@ -196,7 +275,7 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    // setIsCreating(false);
+    setSelectedBusiness(null);
     setEditingTagId(null);
   };
 
@@ -205,11 +284,12 @@ const getBusinessName = (businessId?: string) => {
     setInnerTags([]);
     setInnerTagInput("");
     setNotesInput("");
-    // setIsCreating(false);
+    setSelectedBusiness(null);
     setEditingTagId(null);
+    setShowSearchResults(false);
   };
 
-  // 🔹 Handle drag end
+  // Handle drag end
   const handleDragEnd = (event: any) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -221,9 +301,23 @@ const getBusinessName = (businessId?: string) => {
     setItems(reordered);
   };
 
+  // Close search results when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchInputRef.current && !searchInputRef.current.contains(event.target as Node)) {
+        setShowSearchResults(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="space-y-4">
-         <DndContext
+      <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
@@ -246,22 +340,46 @@ const getBusinessName = (businessId?: string) => {
           </div>
         </SortableContext>
       </DndContext>
+
+      {/* Create/Edit Form */}
+      <div className="relative">
         <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg border border-gray-200 flex-wrap">
-          {/* <input
-            type="text"
-            placeholder="Name"
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 w-48"
-          /> */}
-          <select value={nameInput} onChange={(e)=> {setNameInput(e.target.value)}} name="" id="" className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 w-48">
-           <option value="">Select a business...</option>
-            {h?.business?.map((business: any) => (
-              <option key={business.id} value={business.name}>
-                {business.name}
-              </option>
-            ))}
-          </select>
+          {/* Business Input with Search */}
+          <div className="relative w-48" ref={searchInputRef}>
+            <input
+              type="text"
+              placeholder="Search business..."
+              value={nameInput}
+              onChange={handleInputChange}
+              onFocus={() => {
+                if (nameInput.trim() && searchResults.length > 0) {
+                  setShowSearchResults(true);
+                }
+              }}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+            
+            {/* Search Results Dropdown */}
+            {showSearchResults && searchResults.length > 0 && (
+              <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                {isSearching ? (
+                  <div className="px-4 py-2 text-sm text-gray-500">Searching...</div>
+                ) : (
+                  searchResults.map((business) => (
+                    <div
+                      key={business.id}
+                      onClick={() => handleBusinessSelect(business)}
+                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer transition-colors"
+                    >
+                      <div className="font-medium">{business.name}</div>
+                      <div className="text-xs text-gray-500">{business.contact_email || "No Contact Info"}</div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+          {/* Inner Tags */}
           <div className="relative flex items-center max-w-[300px] flex-shrink-0">
             <div className="flex items-center gap-2 pr-2 overflow-x-auto">
               {innerTags.map((tag, index) => (
@@ -289,6 +407,7 @@ const getBusinessName = (businessId?: string) => {
             />
           </div>
 
+          {/* Notes */}
           <input
             type="text"
             placeholder="Input quick notes (max 150 chars)"
@@ -298,9 +417,10 @@ const getBusinessName = (businessId?: string) => {
             className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
 
+          {/* Action Buttons */}
           <button
             onClick={editingTagId ? handleUpdateTag : handleCreateTag}
-            className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+            className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={!nameInput.trim()}
           >
             <Icon icon="mdi:check" className="w-5 h-5" />
@@ -312,23 +432,15 @@ const getBusinessName = (businessId?: string) => {
             <Icon icon="mdi:close" className="w-5 h-5" />
           </button>
         </div>
-      {/* 🔹 Sortable List */}
-     
-            {/* {!isCreating && (
-         <button
-              type="button"
-              onClick={() => setIsCreating(true)}
-              className="flex items-center gap-2 text-base font-medium text-[#0A86CD] px-6 bg-white rounded-xl py-3 shadow-xl mt-3"
-            >
-              <Icon icon="mdi:plus" className="w-4 h-4" />
-              Create New Tag
-            </button>
-      )}
-      {items.length === 0 && !isCreating && (
-        <div className="text-center py-8 text-gray-500">
-          No tags created yet. Click "Create Tag" to add one.
-        </div>
-      )} */}
+
+        {/* Selected Business Indicator */}
+        {selectedBusiness && (
+          <div className="mt-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-md text-sm inline-flex items-center gap-2">
+            <Icon icon="mdi:check-circle" className="w-4 h-4" />
+            Verified business: {selectedBusiness.name}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

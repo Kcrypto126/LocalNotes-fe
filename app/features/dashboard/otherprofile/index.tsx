@@ -351,10 +351,14 @@ const ProfilePage: React.FC = () => {
                     description={card.notes}
                     reactions={card.likes}
                     saves={card.saves}
+                    is_liked={card.is_liked}
+                    is_saved={card.is_saved}
                     shares={card.shared_with.length}
                     is_pinned={card.isPinned}
                     location={card.location}
                     category={card.category}
+                    account={card.account}
+                    is_followed={card.account_is_followed}
                   />
                 ))}
 </CardGrid>

@@ -34,6 +34,18 @@ class ListService extends AppHttpService{
         path:`/${listId}/pin`,
       })
     }
+    async saveUnsaveList(listId:string){
+      return await this.SendRequest({
+        method:"post",
+        path:`/${listId}/save`,
+      })
+    }
+        async likeUnlikeList(listId:string){
+      return await this.SendRequest({
+        method:"post",
+        path:`/${listId}/like`,
+      })
+    }
     async fetchTrendingLists(){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",

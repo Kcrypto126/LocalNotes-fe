@@ -30,9 +30,9 @@ const UserCard: React.FC<UserCardProps> = ({
 }: UserCardProps) => {
   const [followLoading, setFollowLoading] = useState<string | null>(null);
   const [localFollowState, setLocalFollowState] = useState(is_followed);
-  const letter = name.charAt(0)
+  const letter = name.charAt(0);
   const toggleFollow = async (userId: string) => {
-    if (followLoading) return; // Prevent multiple simultaneous requests
+    if (followLoading) return;
 
     setFollowLoading(userId);
 
@@ -59,61 +59,60 @@ const UserCard: React.FC<UserCardProps> = ({
   };
 
   return (
-    <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg transition-colors duration-200">
-      <div className="flex items-center gap-3">
-       <Link to={PATHS.DASHBOARD.OTHERPROFILE.url.replace(':id', id)}
-
-       >
-         <div
-          className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${color || "bg-primary"}`}
-        >
-          {letter}
+    <div className="p-3 hover:bg-gray-50 rounded-xl shadow-xl transition-colors duration-200">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link to={PATHS.DASHBOARD.OTHERPROFILE.url.replace(":id", id)}>
+            <div
+              className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${color || "bg-primary"}`}
+            >
+              {letter}
+            </div>
+          </Link>
+          <div>
+            <div className="font-medium text-gray-900 text-sm">{name}</div>
+            <div className="text-xs text-gray-500">
+              {followers.toLocaleString()} follower{followers !== 1 ? "s" : ""}
+            </div>
+          </div>
         </div>
-       </Link>
-        <div>
-          <div className="font-medium text-gray-900 text-sm">{name}</div>
-          <div className="text-xs text-gray-500">
-            {followers.toLocaleString()} follower{followers !== 1 ? "s" : ""}
-          </div>
-          <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
-            <span className="flex items-center">
-              <Icon
-                icon="ph:thumbs-up-fill"
-                className="text-blue-500 w-4 h-4"
-              />
-              <Icon
-                icon="mdi:heart"
-                width="16"
-                height="16"
-                style={{ color: "#FF5454" }}
-                className="-ml-2"
-              />
-            </span>
-            <span className="font-medium text-gray-700">{interactions}</span>
-          </div>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => toggleFollow(id)}
+            disabled={followLoading === id}
+            className={`px-4 py-1.5 border rounded-lg text-sm transition-colors duration-200 ${
+              localFollowState
+                ? "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                : "border-[#E76E04] text-primary hover:bg-[#E76E04]"
+            } ${followLoading === id ? "opacity-50 cursor-not-allowed" : ""}`}
+          >
+            {followLoading === id ? (
+              <Icon icon="svg-spinners:ring-resize" className="w-4 h-4" />
+            ) : localFollowState ? (
+              "Unfollow"
+            ) : (
+              "Follow"
+            )}
+          </button>
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between w-4/5 mx-auto mt-3">
+        <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
+          <span className="flex items-center">
+            <Icon icon="ph:thumbs-up-fill" className="text-blue-500 w-4 h-4" />
+            <Icon
+              icon="mdi:heart"
+              width="16"
+              height="16"
+              style={{ color: "#FF5454" }}
+              className="-ml-2"
+            />
+          </span>
+          <span className="font-medium text-gray-700">{interactions}</span>
+        </div>
         <span className="text-xs text-gray-500">
           {listCount} List{listCount !== 1 ? "s" : ""}
         </span>
-        <button
-          onClick={() => toggleFollow(id)}
-          disabled={followLoading === id}
-          className={`px-4 py-1.5 border rounded-lg text-sm transition-colors duration-200 ${
-            localFollowState
-              ? "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-              : "border-[#E76E04] text-primary hover:bg-[#E76E04]"
-          } ${followLoading === id ? "opacity-50 cursor-not-allowed" : ""}`}
-        >
-          {followLoading === id ? (
-            <Icon icon="svg-spinners:ring-resize" className="w-4 h-4" />
-          ) : localFollowState ? (
-            "Unfollow"
-          ) : (
-            "Follow"
-          )}
-        </button>
       </div>
     </div>
   );

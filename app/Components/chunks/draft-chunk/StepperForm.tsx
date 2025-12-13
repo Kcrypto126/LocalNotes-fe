@@ -1,17 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Icon } from "@iconify/react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import TextEditor from "./TextEditor";
 import FormInput from "~/Components/form/formInput/FormInput";
 import StepIndicator from "./StepIndicator";
-import FormSelect from "~/Components/form/formSelect/FormSelect"; // adjust path
+import FormSelect from "~/Components/form/formSelect/FormSelect";
 import { useListStore } from "~/stores/listStore";
 import TagManager from "./TagManager";
 import Map from "../../UI/Map";
 import { useDraft } from "./useDraft";
 import LoadingOverlay from "./LoadingOverlay";
-// import getColor from "~/utils/helpers/ui-helpers";
 import { useUserStore } from "~/stores/UserStore";
+import { debounce } from "lodash";
+import accountServices from "~/http/account-api/account.services";
+import type { searchUserDAO } from "~/http/account-api/types";
+import UserSearchInput from "./UserSearchInput";
+
 interface Location {
   city: string;
   region: string;
@@ -19,8 +23,6 @@ interface Location {
   latitude: number;
   longitude: number;
 }
-
-
 
 interface FormValues {
   name: string;
@@ -41,23 +43,34 @@ interface StepperFormProps {
 
 const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const { stepOneData, setNotes, setStepOneData } = useListStore();
+  const { stepOneData, setNotes, setStepOneData, resetStepOneData } = useListStore();
   const h = useDraft();
-  if (h.loading) {
-    return (
-      <div>
-        <LoadingOverlay
-          text="Publishing List....."
-          subText="Please wait while we publish your list"
-        />
-      </div>
-    );
-  }
+  
+  // User search state
+  const [usernameInput, setUsernameInput] = useState<string>("");
+  const [searchResults, setSearchResults] = useState<searchUserDAO[]>([]);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [showSearchResults, setShowSearchResults] = useState<boolean>(false);
+  const [selectedUsers, setSelectedUsers] = useState<searchUserDAO[]>([]);
+  const searchInputRef = React.useRef<HTMLDivElement>(null);
+
+  // if (h.loading) {
+  //   return (
+  //     <div>
+  //       <LoadingOverlay
+  //         text="Publishing List....."
+  //         subText="Please wait while we publish your list"
+  //       />
+  //     </div>
+  //   );
+  // }
+
   const getBusinessName = (businessId?: string) => {
     if (!businessId || !h.business) return "";
     const business = h?.business?.find((b: any) => b.id === businessId);
     return business?.name || "";
   };
+
   const { register, formState, control, watch } = useForm<FormValues>({
     defaultValues: {
       name: stepOneData.name,
@@ -70,7 +83,9 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
       specificUsers: stepOneData.specificUsers,
     },
   });
+
   const [notes, setNotesState] = useState(stepOneData.notes);
+
   const formatLocation = (location: any) => {
     const parts = [location.city, location.region, location.country].filter(
       Boolean
@@ -82,6 +97,103 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
     const updated = content;
     setNotesState(updated);
     setNotes(updated);
+  };
+
+  // Debounced search function for users
+  const searchUsers = useCallback(
+    debounce(async (query: string) => {
+      if (!query.trim()) {
+        setSearchResults([]);
+        setShowSearchResults(false);
+        setIsSearching(false);
+        return;
+      }
+
+      try {
+        setIsSearching(true);
+        const response = await accountServices.searchUser({ q: query });
+
+        if (response.data?.data) {
+          setSearchResults(response.data.data);
+          setShowSearchResults(true);
+        } else {
+          setSearchResults([]);
+          setShowSearchResults(false);
+        }
+      } catch (error) {
+        console.error("Error searching users:", error);
+        setSearchResults([]);
+        setShowSearchResults(false);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 300),
+    []
+  );
+
+ 
+  useEffect(() => {
+    searchUsers(usernameInput);
+
+    return () => {
+      searchUsers.cancel();
+    };
+  }, [usernameInput, searchUsers]);
+
+  // Close search results when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchInputRef.current && !searchInputRef.current.contains(event.target as Node)) {
+        setShowSearchResults(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+
+  const handleAddUser = (user: searchUserDAO) => {
+  
+    if (!selectedUsers.some(selectedUser => selectedUser.id === user.id)) {
+      const newSelectedUsers = [...selectedUsers, user];
+      setSelectedUsers(newSelectedUsers);
+      
+     
+      const userIds = newSelectedUsers.map(user => user.id);
+      setStepOneData({ specificUsers: userIds });
+      
+      setUsernameInput("");
+      setShowSearchResults(false);
+    }
+  };
+
+  // Handle user removal
+  const handleRemoveUser = (userId: string) => {
+    const newSelectedUsers = selectedUsers.filter(user => user.id !== userId);
+    setSelectedUsers(newSelectedUsers);
+    
+    // Update stepOneData
+    const userIds = newSelectedUsers.map(user => user.id);
+    setStepOneData({ specificUsers: userIds });
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (searchResults.length > 0 && usernameInput.trim()) {
+        handleAddUser(searchResults[0]);
+      }
+    }
+  };
+
+  const handleSearchInputClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (usernameInput.trim() && searchResults.length > 0) {
+      setShowSearchResults(true);
+    }
   };
 
   const Step1 = () => (
@@ -155,18 +267,13 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
             <label className="block text-sm font-bold text-black mb-2">
               Notes
             </label>
-                <TextEditor
-                  value={notes}
-                  onChange={(content) => updateNote(content)}
-                />
-            {/* <button
-              type="button"
-              onClick={addNote}
-              className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900 mt-3"
-            >
-              <Icon icon="mdi:plus" className="w-4 h-4" />
-              Add Note
-            </button> */}
+            <TextEditor
+              value={notes}
+              onChange={(content) => updateNote(content)}
+            />
+            <label className="block text-sm font-bold text-black mt-5">
+              Add Place
+            </label>
             <TagManager />
           </div>
           <div className="flex justify-between mt-8">
@@ -180,7 +287,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
               type="submit"
               className="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
               onClick={() => {
-                // Get current form values
                 const currentName = watch("name");
                 setStepOneData({ name: currentName });
                 setCurrentStep(2);
@@ -198,21 +304,23 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const Step2 = () => {
     const h = useDraft();
     const { stepOneData } = useListStore();
-    const {user} = useUserStore()
-    function getSharedOption(shareOption:string){
-      switch (shareOption){
+    const { user } = useUserStore();
+
+    function getSharedOption(shareOption: string) {
+      switch (shareOption) {
         case "Public":
           return "Public";
         case "Friends Only":
-          return "Friends"
+          return "Friends";
         case "Private":
-          return "Private"
+          return "Private";
         case "Share with Specific People":
-          return "Specific People"
+          return "Specific People";
         default:
-          return "Public"
+          return "Public";
       }
     }
+
     const payload = {
       items: stepOneData.items,
       name: stepOneData.name,
@@ -224,11 +332,12 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
       others_can_comment: stepOneData.allowComments,
       is_published: true,
       shared_with: stepOneData.specificUsers,
-      account:{
-        name:user?.name,
-        profile_image:""
+      account: {
+        name: user?.name,
+        profile_image: ""
       }
     };
+    const isSpecificPeople = watch("shareOption") === "Share with Specific People";
 
     return (
       <div className="pt-4">
@@ -266,6 +375,10 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                     {...register("shareOption", {
                       onChange: (e) => {
                         setStepOneData({ shareOption: e.target.value });
+                        if (e.target.value !== "Share with Specific People") {
+                          setSelectedUsers([]);
+                          setStepOneData({ specificUsers: [] });
+                        }
                       },
                     })}
                     className="mt-1 text-orange-500 focus:ring-orange-500"
@@ -293,13 +406,13 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                         <div className="text-sm text-gray-500 mb-3">
                           Share with specific people via usernames or email
                         </div>
-                        <button
-                          type="button"
-                          className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900"
-                        >
-                          <Icon icon="mdi:plus" className="w-4 h-4" />
-                          Add User
-                        </button>
+                          {isSpecificPeople && (
+                            <UserSearchInput 
+                          selectedUsers={selectedUsers}
+                          onAddUser={handleAddUser}
+                          onRemoveUser={handleRemoveUser}
+                        />
+                          )}
                       </>
                     )}
                   </div>
@@ -369,44 +482,12 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                   {formatLocation(stepOneData.location)}
                 </div>
 
-                
-                  <div
-                    className="text-sm text-gray-600 mb-1"
-                    dangerouslySetInnerHTML={{ __html: stepOneData.notes }}
-                  />
+                <div
+                  className="text-sm text-gray-600 mb-1 tiptap-editor"
+                  dangerouslySetInnerHTML={{ __html: stepOneData.notes }}
+                />
               </div>
 
-              {/* <div className="space-y-3">
-                {stepOneData?.items?.map((tag) => (
-                  <div
-                    key={tag.id}
-                    className="flex items-start justify-between py-2"
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-1">
-                        <span className="font-medium text-gray-900">
-                          {getBusinessName(tag.business)}
-                        </span>
-                        <div className="flex gap-2">
-                          {tag.new_tags.map((tag, tagIndex) => (
-                            <span
-                              key={tagIndex}
-                              className={`px-2 py-1 rounded-full text-xs font-medium text-nowrap ${
-                                tag === "Chill Spot"
-                                  ? "bg-teal-100 text-teal-800"
-                                  : "bg-blue-100 text-blue-800"
-                              }`}
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <p className="text-sm text-gray-600">{tag.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div> */}
               <div className="space-y-4 mb-6">
                 {stepOneData.items.map((tag) => (
                   <div
@@ -415,13 +496,13 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                   >
                     <div className="flex items-center gap-4 mb-2">
                       <span className="font-medium text-gray-900 mr-4">
-                        {getBusinessName(tag.business)}
+                        {getBusinessName(tag.business) || tag.unverified_business}
                       </span>
                       <div className="flex gap-2">
                         {tag.new_tags.map((tag, i) => (
                           <span
                             key={i}
-                            className={`px-3 py-1 rounded-md text-sm font-medium `}
+                            className={`px-3 py-1 rounded-md text-sm font-medium`}
                           >
                             {tag}
                           </span>
@@ -435,7 +516,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                     </div>
                   </div>
                 ))}
-                {/* <TagManager /> */}
               </div>
             </div>
           </div>
@@ -492,7 +572,10 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
         {!isNew && (
           <div
             className="text-black font-bold text-xl absolute right-2 top-2 pointer"
-            onClick={close}
+            onClick={()=>{
+              close?.()
+              resetStepOneData()
+            }}
           >
             X
           </div>
@@ -506,12 +589,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
           {currentStep === 1 ? <Step1 /> : <Step2 />}
         </div>
       </div>
-      {/* {h.success && showPublishedModal && (
-        <PublishedModal
-          isOpen={showPublishedModal}
-          onClose={() => setShowPublishedModal(false)}
-        />
-      )} */}
     </>
   );
 };
