@@ -13,6 +13,15 @@ export interface Location {
   latitude:number;
   longitude:number;
 }
+export interface Category {
+  name: string;
+  metadata: {
+    list_count: number;
+    updated_at: string; 
+    pin_text: string;
+  };
+  id: string;
+}
 export interface CreateListDTO {
   name: string;
   location: Location;

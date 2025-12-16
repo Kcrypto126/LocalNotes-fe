@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem } from "./types";
+import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem, Category } from "./types";
 
 class ListService extends AppHttpService{
     constructor() {
@@ -28,7 +28,7 @@ class ListService extends AppHttpService{
       })
     }
     async fethSimilarList(){
-      return await this.SendRequest({
+      return await this.SendRequest<Category[]>({
         method:"get",
         path: "/aggregated-categories"
       })
