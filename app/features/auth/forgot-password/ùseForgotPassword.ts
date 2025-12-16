@@ -30,7 +30,6 @@ export function useForgotPassword() {
         variant:"success",
         message:data?.message
       })
-      navigate(PATHS.RESETPASSWORD.url)
     }
 
     setSuccess(true);

@@ -70,7 +70,7 @@ export default function Reset() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-between p-10">
+    <div className="min-h-screen flex flex-col items-center justify-between h-10/12 p-10">
         <img src={Logo} alt="" />
       <div className="max-w-md mx-auto p-6 bg-white shadow rounded-lg">
         <div className="mx-auto w-fit my-3 bg-light rounded-full p-3">
