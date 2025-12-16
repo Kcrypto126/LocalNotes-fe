@@ -71,7 +71,13 @@ export default function Reset() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-between h-10/12 p-10">
-        <img src={Logo} alt="" />
+        
+        <Link
+          to={PATHS.HOME.url}
+         
+        >
+          <img src={Logo} alt="" />
+        </Link>
       <div className="max-w-md mx-auto p-6 bg-white shadow rounded-lg">
         <div className="mx-auto w-fit my-3 bg-light rounded-full p-3">
             <Icon icon="ph:key-fill" width="32" height="32"  style={{color: "#E76E04"}} />

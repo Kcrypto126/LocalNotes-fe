@@ -8,7 +8,7 @@ class SignUpService extends PublicHttpService{
     });
   }
     async SignUp(dto: signUpDTO) {
-    return await this.SendRequest({
+    return await this.SendRequest<signInDAO>({
       method: "post",
       path: "/register",
       body: dto,

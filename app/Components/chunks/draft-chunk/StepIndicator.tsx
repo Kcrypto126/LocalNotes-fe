@@ -67,7 +67,7 @@ const StepIndicator: React.FC<StepIndicatorProps> = ({
         </div>
         <div>
           <h3 className="font-semibold">Start a list</h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 ">
             You can quickly create your list here
           </p>
         </div>
@@ -93,7 +93,7 @@ const StepIndicator: React.FC<StepIndicatorProps> = ({
         </div>
         <div>
           <h3 className="font-semibold">Socialize your notes</h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 w-9/12">
             Share your notes with your friends or the world.
           </p>
         </div>

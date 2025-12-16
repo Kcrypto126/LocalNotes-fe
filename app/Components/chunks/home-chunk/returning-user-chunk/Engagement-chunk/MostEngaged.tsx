@@ -126,7 +126,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
         >
           Creators {isLoading && activeTab === 'creators' && '...'}
         </button>
-        <button
+        {/* <button
           className={`px-4 py-2 rounded-lg font-medium transition-colors ${
             activeTab === 'lists'
               ? 'bg-primary text-white'
@@ -147,7 +147,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
           disabled={isLoading}
         >
           Businesses
-        </button>
+        </button> */}
       </div>
 
       {renderContent()}

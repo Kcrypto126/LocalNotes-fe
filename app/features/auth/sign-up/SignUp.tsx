@@ -37,18 +37,7 @@ function SignUp() {
       website: isIndividual ? undefined : data.businessWebsite,
     };
 
-    const { data: result, error } = await h.signUp(dto);
-
-    if (error) {
-      console.error("Sign up failed:", error);
-      // show snackbar, alert, etc.
-    } else {
-      enqueueSnackbar({
-        variant: "success",
-        message: result?.message,
-      });
-      navigate(`${PATHS.SIGNIN.url}`);
-    }
+     h.signUp(dto);
   };
   const handleSelect = (type: React.SetStateAction<string>) => {
     setFormType(type);
