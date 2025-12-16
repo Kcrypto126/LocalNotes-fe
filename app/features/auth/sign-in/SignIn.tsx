@@ -200,7 +200,7 @@ function SignIn() {
                   </span>
                   <div className="border border-gray-200 w-full"></div>
                 </div>
-                <div className="flex items-center gap-x-24 w-11/12 lg:w-3/5 mx-auto h-fit lg:h-full">
+                <div className="flex items-center gap-x-24 w-11/12 lg:w-3/5 mx-auto h-fit">
                   <div className="flex items-center gap-x-1" onClick={()=> googleLogin()}>
                     <Icon
                       icon="flat-color-icons:google"

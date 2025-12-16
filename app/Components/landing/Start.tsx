@@ -1,6 +1,8 @@
 import React from 'react';
 import bgOne from "~/assets/illustrations/BG 4.svg"
 import bgTwo from "~/assets/illustrations/BG 3.svg"
+import { Link } from 'react-router';
+import { PATHS } from '~/router/path';
 export default function Start() {
   return (
     <div className="relative min-h-[80vh] lg:min-h-[70vh] bg-footer overflow-hidden flex flex-col justify-center bg-light">
@@ -16,9 +18,9 @@ export default function Start() {
             Everyone's list started with one spot. Add yours ,whether it's the best jollof joint, rooftop view, or date night secret.
           </p>
           
-          <button className="bg-primary text-white max-md:w-full font-regular px-8 py-4 rounded-xl transform hover:scale-105 transition-all duration-200 text-lg">
+          <Link to={PATHS.SIGNUP.url} className="bg-primary text-white max-md:w-full font-regular px-8 py-4 rounded-xl transform hover:scale-105 transition-all duration-200 text-lg">
             Create Your First List
-          </button>
+          </Link>
         </div>
       </div>
     </div>

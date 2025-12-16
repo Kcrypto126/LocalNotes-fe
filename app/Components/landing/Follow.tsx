@@ -1,6 +1,8 @@
 import React, { useState, useRef } from "react";
+import { Link } from "react-router";
 import ImageGridAnimation from "~/assets/animations/FollowAnimation";
 import col from "~/assets/images/Col.png"
+import { PATHS } from "~/router/path";
 
 const Follow: React.FC = () => {
   const [hasMouseEntered, setHasMouseEntered] = useState(false);
@@ -48,25 +50,11 @@ const Follow: React.FC = () => {
           hangout.
         </p>
 
-        <button className="bg-primary hover:bg-orange-600 text-white px-8 py-3 max-md:w-full rounded-lg font-medium transition-colors duration-200">
+        <Link to={PATHS.SIGNUP.url} className="bg-primary hover:bg-orange-600 text-white px-8 py-3 max-md:w-full rounded-lg font-medium transition-colors duration-200">
           Get Started
-        </button>
+        </Link>
       </div>
-
-      
-      {/* <div className="hidden lg:block absolute -top-24 right-0 w-11/12 mx-auto aspect-[3/2]">
-        {" "}
-        <video
-          ref={videoRef}
-          className="w-full h-full object-contain"
-          muted
-          playsInline
-          onEnded={handleVideoEnded}
-        >
-          <source src={places} type="video/mp4" />
-        </video>
-      </div> */}
-      <div className="w-full z-[1] absolute top-2">
+      <div className="w-full z-1 absolute top-2">
         <ImageGridAnimation />
       </div>
     </div>
