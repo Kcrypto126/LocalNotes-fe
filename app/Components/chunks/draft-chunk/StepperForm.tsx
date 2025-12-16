@@ -54,16 +54,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [selectedUsers, setSelectedUsers] = useState<searchUserDAO[]>([]);
   const searchInputRef = React.useRef<HTMLDivElement>(null);
 
-  // if (h.loading) {
-  //   return (
-  //     <div>
-  //       <LoadingOverlay
-  //         text="Publishing List....."
-  //         subText="Please wait while we publish your list"
-  //       />
-  //     </div>
-  //   );
-  // }
 
   const getBusinessName = (businessId?: string) => {
     if (!businessId || !h.business) return "";
@@ -200,7 +190,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
     <div className="">
       {title && <h2 className={`mb-6 madimi-one-regular text-4xl`}>{title}</h2>}
 
-      <div className={`grid ${isNew ? "grid-cols-1 lg:grid-cols-3" : ""}`}>
+      <div className={`grid ${isNew ? "grid-cols-1 lg:grid-cols-4" : ""}`}>
         {isNew && (
           <div className="lg:col-span-1">
             <StepIndicator currentStep={currentStep} direction="vertical" />
@@ -208,7 +198,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
         )}
 
         {/* Right Column */}
-        <div className={`${isNew ? "lg:col-span-2" : ""}`}>
+        <div className={`${isNew ? "lg:col-span-3" : ""}`}>
           {/* Name */}
           <FormInput
             name="name"
@@ -245,8 +235,8 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
             </div>
 
             {/* Location */}
-            <div className="flex-1">
-              <label className="block text-sm font-bold text-black mb-2">
+            <div className="flex-[2.5]">
+              <label className="block text-sm font-semibold text-black mt-5">
                 Location <span className="text-red-500">*</span>
               </label>
               <Map

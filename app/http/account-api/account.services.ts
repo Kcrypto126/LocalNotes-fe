@@ -37,6 +37,13 @@ class AccountService extends AppHttpService {
       body: dto,
     });
   }
+  async getPersonalityProfile() {
+    return await this.SendRequest<UserProfileData>({
+      method: "get",
+      path: `/personality-profile`,
+      
+    });
+  }
   async fetchTopCreators(dto: { account_type: string }) {
     return await this.SendRequest<topCreatorItem[]>({
       method: "get",

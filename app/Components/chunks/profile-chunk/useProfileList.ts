@@ -55,7 +55,7 @@ const useFollowingLists = ()=>{
 }
 const useSimilarLists = ()=>{
   const {data, isLoading, error} = useSWR(
-    "listService.fetchFollowingList" + 1,
+    "listService.fetchSimilarList" + 1,
     SWRFetcher(()=>
     listService.fethSimilarList())
   )

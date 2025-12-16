@@ -139,7 +139,7 @@ const Map: React.FC<MapProps> = ({
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
           placeholder={placeholder}
-          className="w-full px-4 py-2 pr-20 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none"
+          className="w-full px-4 py-3 pr-20 border border-gray-200 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none"
         />
         
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">

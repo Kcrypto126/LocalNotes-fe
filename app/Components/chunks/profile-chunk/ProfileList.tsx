@@ -7,10 +7,12 @@ import {
   useProfile,
   useSimilarLists,
 } from "./useProfileList";
-import ProfileActivityItem from "./ProfileActivity";
+import { PATHS } from "~/router/path";
+import { useNavigate } from "react-router";
 import UserCard from "./UserCard";
 import { useSimilarUsers } from "./useProfileList";
 import { useUserStore } from "~/stores/UserStore";
+import SimilarListCard from "~/Components/UI/SimilarListCard";
 
 // Dropdown Component
 interface DropdownProps {
@@ -52,6 +54,7 @@ const ProfileList: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>("my-lists");
   const { followingList, followingListLoading, followingError } =
     useFollowingLists();
+  const navigate = useNavigate()
   const { similarList, similarListLoading } = useSimilarLists();
 
   const tabs: Tab[] = [
@@ -425,10 +428,6 @@ const ProfileList: React.FC = () => {
                 <h3 className="font-semibold text-gray-900">
                   Similar Users You May like
                 </h3>
-                <div className="flex items-center gap-1 text-blue-600 text-sm">
-                  <Icon icon="ph:magic-wand-fill" className="w-4 h-4" />
-                  <span>Smart Pick</span>
-                </div>
               </div>
               <div className="space-y-2 max-h-[600px] overflow-y-auto">
                 {similarUsers?.map((similarUser, index) => (
@@ -448,30 +447,18 @@ const ProfileList: React.FC = () => {
                 <h3 className="font-semibold text-gray-900">
                   Similar Lists You May like
                 </h3>
-                <div className="flex items-center gap-1 text-blue-600 text-sm">
+                <div className="flex items-center gap-1 text-blue-600 text-sm" onClick={()=> navigate(PATHS.DASHBOARD.SMARTPICKS.url)}>
                   <Icon icon="ph:magic-wand-fill" className="w-4 h-4" />
                   <span>Smart Pick</span>
                 </div>
               </div>
               <div className="space-y-4 max-h-[500px] overflow-y-auto">
                 <CardGrid columns={1} gap={6}>
-                  {similarListsData.map((list) => (
-                    <ListCard
-                      key={list.id}
-                      title={list.name}
+                  {similarList?.map((list) => (
+                    <SimilarListCard 
                       id={list.id}
-                      published_at={list.published_at}
-                      description={list.notes}
-                      reactions={list.likes}
-                      saves={list.saves}
-                      shares={list.shared_with.length}
-                      is_pinned={list.isPinned}
-                      is_liked={list.is_liked}
-                      is_saved={list.is_saved}
-                      location={list.location}
-                      account={list.account}
-                      category={list.category}
-                      is_followed={false}
+                      name={list.name}
+                      metadata={list.metadata}
                     />
                   ))}
                 </CardGrid>
