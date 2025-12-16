@@ -10,6 +10,8 @@ import { useState, useEffect } from "react";
 import type { Route } from "./+types/root";
 import { SnackbarProvider } from "notistack";
 import "./app.css";
+import { GoogleOAuthProvider } from '@react-oauth/google';
+import { Environment } from "~/utils/config/environment.config";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -50,12 +52,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-       <SnackbarProvider
+       <GoogleOAuthProvider clientId={"37012528428-qpn0b0bbrup6jvkkmk7s2sa9ffq6vjeh.apps.googleusercontent.com"}>
+        <SnackbarProvider
           dense
           anchorOrigin={{ horizontal: "center", vertical: "top" }}
         >
           {children}
         </SnackbarProvider>
+       </GoogleOAuthProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

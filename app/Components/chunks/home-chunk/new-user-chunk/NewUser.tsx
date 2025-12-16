@@ -12,7 +12,9 @@ function NewUser() {
     <div className='pt-6'>
         <WelcomeSection userName={firstName ? firstName : ""} />
         <StepperForm title='How it Works' isNew={true}/>
-        <ColorPersonalityQuiz />
+        {user?.has_completed_walkthrough === false && 
+          <ColorPersonalityQuiz />
+        }
     </div>
   )
 }

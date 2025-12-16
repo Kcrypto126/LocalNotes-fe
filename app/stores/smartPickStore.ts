@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { createUserSessionStorage } from "~/utils/helpers/userStorage";
 
 export interface Location {
   city: string;
@@ -74,7 +75,7 @@ interface ConversationStoreState {
   previousConversations: PreviousConversation[];
   currentConversation: DetailedConversation | null;
   detailedConversation: DetailedConversation | null;
-
+  chatMode: "options" | "conversation";
   loading: boolean;
   error: string | null;
   success: boolean;
@@ -83,6 +84,7 @@ interface ConversationStoreState {
 
     setCurrentConversation: (conversation: DetailedConversation | null) => void;
   setDetailedConversation: (conversation: DetailedConversation | null) => void;
+   setChatMode: (mode: "options" | "conversation") => void;
     
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
@@ -97,6 +99,7 @@ export const useSmartPickStore = create<ConversationStoreState>()(
       previousConversations: [],
       currentConversation: null,
       detailedConversation: null,
+      chatMode:"options",
 
       loading: false,
       error: null,
@@ -107,11 +110,12 @@ export const useSmartPickStore = create<ConversationStoreState>()(
       setCurrentConversation: (conversation) =>
         set({ currentConversation: conversation }),
       setDetailedConversation: (conversation) =>
-        set({ currentConversation: conversation }),
+        set({ detailedConversation: conversation }),
 
       setLoading: (loading) => set({ loading }),
       setError: (error) => set({ error }),
       setSuccess: (success) => set({ success }),
+      setChatMode:(mode)=>set({chatMode: mode}),
 
       resetCurrentConversation: () =>
         set({ currentConversation: null }),
@@ -128,7 +132,7 @@ export const useSmartPickStore = create<ConversationStoreState>()(
     }),
     {
       name: "smartPick-store",
-      // Only persist these states
+      storage: createUserSessionStorage("smartPick-store"),
       partialize: (state) => ({
         previousConversations: state.previousConversations,
         detailedConversation: state.detailedConversation,

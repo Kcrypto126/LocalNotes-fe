@@ -8,7 +8,8 @@ import type {
   searchUserDTO,
   searchUserDAO,
   notificationDTO,
-  notificationDAO
+  notificationDAO,
+  updateAccountDTO
 } from "./types";
 
 class AccountService extends AppHttpService {
@@ -72,6 +73,13 @@ class AccountService extends AppHttpService {
     return await this.SendRequest({
       method: "post",
       path: "/notifications",
+    });
+  }
+    async updateAccount(dto:updateAccountDTO) {
+    return await this.SendRequest({
+      method: "patch",
+      path: "/profile",
+      body:dto
     });
   }
   async searchUser(dto: searchUserDTO) {

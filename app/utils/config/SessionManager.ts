@@ -10,14 +10,14 @@ type SessionManagerParams = {
 
 export default class SessionManager {
   public static Eject(key: SessionManagerKeys) {
-    return localStorage.removeItem(key);
+    return sessionStorage.removeItem(key);
   }
 
   public static Store(params: SessionManagerParams) {
-    return localStorage.setItem(params.key, params.value);
+    return sessionStorage.setItem(params.key, params.value);
   }
 
   public static Get(key: SessionManagerKeys) {
-    return localStorage.getItem(key);
+    return sessionStorage.getItem(key);
   }
 }

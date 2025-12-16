@@ -1,5 +1,4 @@
-// import Footer from "~/Components/layout/Footer";
-// import Navbar from "~/Components/landing/Navbar";
+
 import Navbar from "~/Components/layout/Navbar"
 import React, {useState, useEffect} from "react";
 import Footer from "~/Components/layout/Footer";

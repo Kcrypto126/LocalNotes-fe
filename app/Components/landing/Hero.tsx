@@ -28,8 +28,6 @@ function Hero() {
     main: false,
     delayed: false
   });
-  
-  // Add refs for search input and results container
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchResultsRef = useRef<HTMLDivElement>(null);
   

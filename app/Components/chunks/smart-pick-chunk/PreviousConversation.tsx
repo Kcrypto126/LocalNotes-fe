@@ -1,5 +1,7 @@
 import { useGetPreviousConversations } from "./useSmartPicks";
 import { formatDate } from "~/utils/helpers/ui-helpers";
+import {Link} from "react-router"
+import { PATHS } from "~/router/path";
 
 const PreviousConversationsSection = () => {
   const h= useGetPreviousConversations();
@@ -85,11 +87,11 @@ const PreviousConversationsSection = () => {
             {formatDate(group.created_at)}
           </h4>
           <div className="space-y-1 mx-2">
-            <button
+            <Link to={PATHS.DASHBOARD.SMARTPICK.url.replace(":id", group.id)}
               className="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50  hover:rounded-lg transition-all duration-200 flex items-center justify-between group"
             >
               <span className="truncate">{group.label}</span>
-            </button>
+            </Link>
           </div>
         </div>
       ))}

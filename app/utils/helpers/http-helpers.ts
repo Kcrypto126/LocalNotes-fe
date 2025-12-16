@@ -16,7 +16,7 @@ export function SWRFetcher<
 
     if (error) {
       if (options?.emitError) {
-        enqueueSnackbar({ message: error.messsage, variant: "error" });
+        enqueueSnackbar({ message: error.message, variant: "error" });
       }
       throw error;
     }

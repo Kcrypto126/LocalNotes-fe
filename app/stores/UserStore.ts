@@ -2,7 +2,8 @@
 import { create } from "zustand";
 import type { signInDAO } from "~/http/auth-api/types";
 import type { profileItemDAO } from "~/http/account-api/types";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { createUserSessionStorage, clearAllUserStores } from "~/utils/helpers/userStorage";
 
 // Combined user type
 export type CombinedUser = {
@@ -16,8 +17,6 @@ export type CombinedUser = {
   total_likes: number;
   token: string;
   has_completed_walkthrough: boolean;
-  
-  // From profileItemDAO (getUserAPI)
   id?: string;
   bio?: string;
   list_count?: string;
@@ -32,13 +31,25 @@ interface UserState {
 
 export const useUserStore = create<UserState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       
-      setUser: (userData) =>
+      setUser: (userData) => {
+        const previousUserId = get().user?.id;
+        const newUserId = (userData as CombinedUser)?.id;
+        
         set((state) => ({
           user: state.user ? { ...state.user, ...userData } : (userData as CombinedUser),
-        })),
+        }));
+
+        if (newUserId && newUserId !== previousUserId && previousUserId) {
+          const oldUserKey = `user-store-${previousUserId}`;
+          if (sessionStorage.getItem(oldUserKey)) {
+            sessionStorage.removeItem(oldUserKey);
+          }
+        }
+      },
+
       
       // Update specific user fields
       updateUser: (updates) =>
@@ -47,10 +58,15 @@ export const useUserStore = create<UserState>()(
         })),
       
       // Clear user
-      clearUser: () => set({ user: null }),
+      clearUser: () => {
+        clearAllUserStores(); 
+        set({ user: null })
+
+      },
     }),
     {
-      name: "user-storage", // key in localStorage
+      name: "user-storage",
+     storage: createUserSessionStorage<UserState>("user"),
     }
   )
 );

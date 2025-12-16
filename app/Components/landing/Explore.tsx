@@ -1,17 +1,27 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import Right from "~/assets/icons/icon Right.svg";
 import bg from "~/assets/illustrations/bg-illustration.svg";
 import ContentList from "./ContentList";
+import { useNavigate } from "react-router";
+import { PATHS } from "~/router/path";
+import listService from "~/http/list-api/list.service";
+import type { ListItemDAO } from "~/http/list-api/types";
+import { formatDate } from "~/utils/helpers/ui-helpers";
 
 function Explore() {
   const [triggerAnimation, setTriggerAnimation] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchBy, setSearchBy] = useState("All");
-
-  // Track animation state
   const [isAnimating, setIsAnimating] = useState(false);
+  const [searchResults, setSearchResults] = useState<ListItemDAO[]>([]);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [showSearchResults, setShowSearchResults] = useState<boolean>(false);
+  
+  const navigate = useNavigate();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchResultsRef = useRef<HTMLDivElement>(null);
 
   const contentItems = [
     {
@@ -46,16 +56,14 @@ function Explore() {
     },
   ];
 
-  // Container animation with stagger
   const containerVariants = {
-    hidden: { opacity: 1 }, // always visible container
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.5 }, // delay between cards
+      transition: { staggerChildren: 0.5 },
     },
   };
 
-  // Each card’s animation
   const cardVariants = {
     hidden: { opacity: 0, y: 0 },
     visible: {
@@ -63,6 +71,79 @@ function Explore() {
       y: 0,
       transition: { duration: 1.5, ease: "easeOut" as const },
     },
+  };
+
+  const searchLists = async (query: string) => {
+    if (!query.trim()) {
+      setSearchResults([]);
+      setShowSearchResults(false);
+      setIsSearching(false);
+      return;
+    }
+
+    try {
+      setIsSearching(true);
+      setShowSearchResults(true);
+      const response = await listService.searchLists({ query });
+      
+      if (response.data?.data) {
+        setSearchResults(response.data.data);
+      } else {
+        setSearchResults([]);
+      }
+    } catch (error) {
+      console.error("Error searching lists:", error);
+      setSearchResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchInputRef.current && 
+        !searchInputRef.current.contains(event.target as Node) &&
+        searchResultsRef.current && 
+        !searchResultsRef.current.contains(event.target as Node)
+      ) {
+        setShowSearchResults(false);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [showSearchResults]);
+
+  const handleSearch = () => {
+    if (searchQuery.trim()) {
+      searchLists(searchQuery);
+    } else {
+      setShowSearchResults(false);
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    
+    if (!value.trim()) {
+      setShowSearchResults(false);
+      setSearchResults([]);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
+  const handleResultClick = () => {
+    // Navigate to signin or appropriate page
+    navigate(`${PATHS.SIGNIN.url}`);
   };
 
   return (
@@ -74,9 +155,6 @@ function Explore() {
           setTriggerAnimation(true);
         }
       }}
-      // onMouseLeave={() => {
-      //   setTriggerAnimation(false); // reset when leaving
-      // }}
     >
       <div className="w-11/12 mx-auto">
         <div className="px-4 pt-16 pb-36">
@@ -91,10 +169,10 @@ function Explore() {
                 hiding. The best picks are just a scroll away
               </p>
             </div>
-
-            {/* Searchbar */}
-            <div className="bg-white hidden md:flex rounded-2xl shadow-lg p-2 mb-12 items-center mx-auto">
-              <div className="flex items-center flex-1 px-4">
+            
+            {/* Desktop Search Bar */}
+            <div className="bg-white hidden md:flex rounded-2xl shadow-lg p-2 mb-12 items-center mx-auto relative">
+              <div className="flex items-center flex-1 px-4" ref={searchInputRef}>
                 <Icon
                   icon="material-symbols:search"
                   className="w-5 h-5 text-gray-400 mr-3"
@@ -103,16 +181,23 @@ function Explore() {
                   type="text"
                   placeholder="Search for lists, users, businesses ..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={handleInputChange}
+                  onKeyPress={handleKeyPress}
+                  disabled={isSearching}
                   className="flex-1 py-3 text-gray-700 placeholder-gray-400 bg-transparent outline-none"
                 />
+                {isSearching && (
+                  <div className="ml-2">
+                    <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center border-l border-gray-200 px-4">
                 <select
                   value={searchBy}
                   onChange={(e) => setSearchBy(e.target.value)}
-                  className="py-3 px-2 text-gray-700 bg-transparent outline-none cursor-pointer"
+                  className="py-3 px-2 text-gray-700 bg-white rounded-md outline-none cursor-pointer"
                 >
                   <option value="All">Search By</option>
                   <option value="Lists">Lists</option>
@@ -120,30 +205,120 @@ function Explore() {
                   <option value="Businesses">Businesses</option>
                 </select>
               </div>
-              <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl transition-colors duration-200 flex items-center gap-2 ml-2">
+              <button 
+                onClick={handleSearch}
+                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl transition-colors duration-200 flex items-center gap-2 ml-2"
+              >
                 <span>Search</span>
                 <Icon icon="material-symbols:search" className="w-4 h-4" />
               </button>
+              
+              {/* Search Results Dropdown */}
+              {showSearchResults && (
+                <div 
+                  ref={searchResultsRef}
+                  className="absolute top-full mt-2 bg-white max-h-[250px] w-full overflow-y-auto flex flex-col gap-y-3 no-scrollbar shadow-lg rounded-lg border border-gray-200 z-50 left-0 right-0"
+                >
+                  {isSearching ? (
+                    <div className="flex items-center justify-center p-4">
+                      <div className="w-6 h-6 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin mr-2"></div>
+                      <span className="text-gray-600">Searching...</span>
+                    </div>
+                  ) : searchResults.length > 0 ? (
+                    searchResults.map((result) => (
+                      <div 
+                        className="flex items-center px-4 py-3 gap-x-4 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-150" 
+                        onClick={handleResultClick} 
+                        key={result.id}
+                      >
+                        <span className="bg-orange-500 rounded-full w-10 h-10 flex items-center justify-center text-white font-medium text-lg">
+                          {result.name.charAt(0).toUpperCase()}
+                        </span>
+                        <div className="flex flex-col flex-1 min-w-0">
+                          <h1 className="font-medium text-gray-900 text-lg truncate">{result.name}</h1>
+                          <div 
+                            className="text-gray-600 text-sm mb-1 max-h-[40px] overflow-hidden line-clamp-2" 
+                            dangerouslySetInnerHTML={{ __html: result.notes }}
+                          />
+                          <span className="text-xs text-gray-500">{formatDate(result.created_at)}</span>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="flex items-center justify-center p-6 text-gray-500 text-center">
+                      No results found. Please try a different search.
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-            <div className="md:hidden flex items-center bg-white rounded-lg shadow-lg overflow-hidden pr-4 mb-12">
+            
+            {/* Mobile Search Bar */}
+            <div className="md:hidden flex items-center bg-white rounded-lg shadow-lg overflow-hidden pr-4 mb-12 relative" ref={searchInputRef}>
               <div className="flex items-center pl-4 py-3 flex-1">
                 <Icon icon="ion:search-outline" width="20.44" height="20.44" />
                 <input
                   type="text"
                   placeholder="Explore list"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  // onKeyPress={handleKeyPress}
+                  onChange={handleInputChange}
+                  onKeyPress={handleKeyPress}
+                  disabled={isSearching}
                   className="w-full text-xs text-gray-700 placeholder-gray-400 placeholder:pl-2 bg-transparent outline-none font-light"
                 />
+                {isSearching && (
+                  <div className="ml-2">
+                    <div className="w-5 h-5 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin"></div>
+                  </div>
+                )}
               </div>
               <button
-                // onClick={handleSearch}
+                onClick={handleSearch}
                 className="bg-orange-500 hover:bg-orange-600 text-white px-7 py-2 rounded-lg text-[9px] font-medium transition-colors duration-200"
               >
                 Search
               </button>
+              
+              {/* Mobile Search Results Dropdown */}
+              {showSearchResults && (
+                <div 
+                  ref={searchResultsRef}
+                  className="absolute top-full mt-2 bg-white max-h-[200px] w-full overflow-y-auto flex flex-col gap-y-3 no-scrollbar shadow-lg rounded-lg border border-gray-200 z-50 left-0 right-0"
+                >
+                  {isSearching ? (
+                    <div className="flex items-center justify-center p-4">
+                      <div className="w-6 h-6 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin mr-2"></div>
+                      <span className="text-gray-600">Searching...</span>
+                    </div>
+                  ) : searchResults.length > 0 ? (
+                    searchResults.map((result) => (
+                      <div 
+                        className="flex items-center px-3 py-2 gap-x-3 hover:bg-gray-100 rounded-lg cursor-pointer transition-colors duration-150" 
+                        onClick={handleResultClick} 
+                        key={result.id}
+                      >
+                        <span className="bg-orange-500 rounded-full w-8 h-8 flex items-center justify-center text-white font-medium text-sm">
+                          {result.name.charAt(0).toUpperCase()}
+                        </span>
+                        <div className="flex flex-col flex-1 min-w-0">
+                          <h1 className="font-medium text-gray-900 text-sm truncate">{result.name}</h1>
+                          <div 
+                            className="text-gray-600 text-xs mb-1 max-h-[30px] overflow-hidden line-clamp-2" 
+                            dangerouslySetInnerHTML={{ __html: result.notes }}
+                          />
+                          <span className="text-xs text-gray-500">{formatDate(result.created_at)}</span>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="flex items-center justify-center p-4 text-gray-500 text-sm text-center">
+                      No results found
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
+            
             {/* Cards */}
             <motion.div
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"

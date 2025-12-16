@@ -40,13 +40,17 @@ export const PATHS = {
             url:"/dashboard/explore",
             path:"./features/dashboard/explore/index.tsx"
         },
-        SMARTPICK:{
+        SMARTPICKS:{
             url:"/dashboard/smart-pick",
             path:"./features/dashboard/smart-pick/index.tsx"
         },
         OTHERPROFILE:{
             url:"/dashboard/user/:id",
             path:"./features/dashboard/otherprofile/index.tsx"
+        },
+        SMARTPICK:{
+            url:"/dashboard/smart-pick/:id",
+            path:"./features/dashboard/smart-pick/DetailedView.tsx"
         }
     }
 }

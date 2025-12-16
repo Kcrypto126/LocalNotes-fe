@@ -28,7 +28,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     // ...
   ];
 
-  // Loading component
+
   const renderLoading = () => (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2">
       {[...Array(4)].map((_, index) => (
@@ -39,7 +39,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     </div>
   );
 
-  // Error component
+
   const renderError = () => (
     <div className="text-center py-8">
       <div className="text-red-500 text-lg mb-2">⚠️ Failed to load data</div>
@@ -55,7 +55,6 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     </div>
   );
 
-  // Empty state component
   const renderEmptyState = () => (
     <div className="text-center py-8">
       <div className="text-gray-400 text-lg mb-2">📭 No data available</div>
