@@ -63,49 +63,6 @@ const ProfilePage: React.FC = () => {
     fetchProfileData();
   }, [id]);
 
-
-  // Helper function to get icon based on category
-  const getIconForCategory = (category: string) => {
-    const iconMap: { [key: string]: string } = {
-      food: "mdi:silverware-fork-knife",
-      travel: "mdi:ferris-wheel",
-      entertainment: "mdi:movie-open",
-      shopping: "mdi:shopping",
-      nature: "mdi:tree",
-      default: "mdi:view-list",
-    };
-    return iconMap[category?.toLowerCase()] || iconMap.default;
-  };
-
-  // Helper function to get icon background color based on category
-  const getIconBgForCategory = (category: string) => {
-    const bgMap: { [key: string]: string } = {
-      food: "bg-pink-100",
-      travel: "bg-blue-100",
-      entertainment: "bg-purple-100",
-      shopping: "bg-green-100",
-      nature: "bg-emerald-100",
-      default: "bg-gray-100",
-    };
-    return bgMap[category?.toLowerCase()] || bgMap.default;
-  };
-
-  // Helper function to format timestamp
-  const formatTimestamp = (timestamp: string) => {
-    if (!timestamp) return "Recently";
-
-    const date = new Date(timestamp);
-    const now = new Date();
-    const diffInHours = Math.floor(
-      (now.getTime() - date.getTime()) / (1000 * 60 * 60)
-    );
-
-    if (diffInHours < 1) return "Just now";
-    if (diffInHours < 24) return `${diffInHours} hours ago`;
-    if (diffInHours < 168) return `${Math.floor(diffInHours / 24)} days ago`;
-    return date.toLocaleDateString();
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 flex items-center justify-center">

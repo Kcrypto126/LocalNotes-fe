@@ -1,5 +1,6 @@
-import React from "react";
+import React, {useState} from "react";
 import { Icon } from "@iconify/react";
+import EditProfileModal from "./ProfileModal";
 
 interface ProfileHeaderProps {
   name: string;
@@ -22,6 +23,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   externalLinks = [],
   isView
 }) => {
+  const [openModal, setOpenModal] = useState(false);
   return (
     <div className="bg-white rounded-xl p-6 md:p-10 border border-gray-200 shadow-sm">
       {/* Top Section */}
@@ -43,7 +45,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 width={20}
                 height={20}
               />
-              <button className="hover:text-gray-700">
+              <button className="hover:text-gray-700" onClick={()=> setOpenModal(true)}>
                 <Icon icon="mdi:pencil-outline" width={18} height={18} />
               </button>
             </div>
@@ -121,6 +123,14 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
       {/* Bio */}
       <p className="mt-6 text-gray-700 leading-relaxed text-[15px]">{bio}</p>
+      {openModal &&
+        <EditProfileModal 
+        isOpen={openModal}
+        onClose={()=> setOpenModal(false)}
+        currentBio={bio}
+        currentName={name}
+        />
+      }
     </div>
   );
 };

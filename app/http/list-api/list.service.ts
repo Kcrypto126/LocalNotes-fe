@@ -21,6 +21,18 @@ class ListService extends AppHttpService{
       
       })
     }
+    async fethFollowingList(){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path: "/following-lists"
+      })
+    }
+    async fethSimilarList(){
+      return await this.SendRequest({
+        method:"get",
+        path: "/aggregated-categories"
+      })
+    }
     async pinLists(listId:string){
       return await this.SendRequest<ListItemDAO[]>({
         method:"post",

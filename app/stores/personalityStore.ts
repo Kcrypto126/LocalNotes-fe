@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { createUserSessionStorage } from "~/utils/helpers/userStorage";
 
 export interface TraitSide {
   label: string;
@@ -53,7 +54,8 @@ export const usePersonalityStore = create<PersonalityState>()(
     
     }),
     {
-      name: "personality-storage", // key in localStorage
+      name: "personality-store", 
+      storage: createUserSessionStorage("personality-store"),
     }
   )
 );

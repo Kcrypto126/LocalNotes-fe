@@ -6,15 +6,18 @@ import { Icon } from "@iconify/react";
 import { individualSchema, businessSchema } from "./schema";
 import { type z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSignIn } from "./useSignIn";
+import { useSignIn, useSignInWithGoogle } from "./useSignIn";
 import { type signInDTO } from "~/http/auth-api/types";
 import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 import Logo from "~/assets/Logo.png"
 
+
+
 function SignIn() {
   const navigate = useNavigate();
   const h = useSignIn();
+  const {googleLogin} = useSignInWithGoogle()
   const [formType, setFormType] = useState("individual");
   const [step, setStep] = useState("selection"); // New state for the stepper
 
@@ -38,9 +41,8 @@ function SignIn() {
     setFormType(type);
     setStep("form");
   };
-
   return (
-    <div className="min-h-screen flex justify-between bg-gray-100">
+      <div className="min-h-screen flex justify-between bg-gray-100">
       <div className="relative hidden lg:block w-full lg:w-[45%] max-w-[800px] p-10 text-white rounded-r-[60px] overflow-clip">
         <div className="absolute z-[1] top-0 left-0 w-full h-full bg-linear-to-b from-black/20 from-0% via-[#E76E04]/20 via-60% to-[#E76E04]/80 to-80% rounded-r-[60px]"></div>
         <img
@@ -199,7 +201,7 @@ function SignIn() {
                   <div className="border border-gray-200 w-full"></div>
                 </div>
                 <div className="flex items-center gap-x-24 w-11/12 lg:w-3/5 mx-auto h-fit lg:h-full">
-                  <div className="flex items-center gap-x-1">
+                  <div className="flex items-center gap-x-1" onClick={()=> googleLogin()}>
                     <Icon
                       icon="flat-color-icons:google"
                       width="24"

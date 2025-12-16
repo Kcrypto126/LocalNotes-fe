@@ -1,6 +1,7 @@
 // src/stores/listStore.ts
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { createUserSessionStorage } from "~/utils/helpers/userStorage";
 
 interface Tag {
   id: number;
@@ -101,7 +102,7 @@ export const useListStore = create<ListStoreState>()(
     }),
     { 
       name: "list-store",
-      // Don't persist loading, success, and error states
+      storage: createUserSessionStorage("list-store"),
       partialize: (state) => ({ 
         stepOneData: state.stepOneData 
       }),

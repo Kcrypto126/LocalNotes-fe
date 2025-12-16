@@ -45,4 +45,25 @@ const useSimilarUsers = (userId:string) =>{
   return { similarUsers:data?.data, isLoading, error, };
 }
 
-export {useProfile, useSimilarUsers};
+const useFollowingLists = ()=>{
+  const {data, isLoading, error} = useSWR(
+    "listService.fetchFollowingList" + 1,
+    SWRFetcher(()=>
+    listService.fethFollowingList())
+  )
+  return{followingList:data?.data, followingListLoading:isLoading, followingError:error}
+}
+const useSimilarLists = ()=>{
+  const {data, isLoading, error} = useSWR(
+    "listService.fetchFollowingList" + 1,
+    SWRFetcher(()=>
+    listService.fethSimilarList())
+  )
+    if(data){
+    console.log(data)
+    
+  }
+  return{similarList:data?.data, similarListLoading:isLoading, similarError:error}
+}
+
+export {useProfile, useSimilarUsers, useFollowingLists, useSimilarLists};

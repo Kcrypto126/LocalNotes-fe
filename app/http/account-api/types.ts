@@ -50,7 +50,10 @@ export interface UserProfileData {
   tags:string;
   description:string;
 }
-
+export interface updateAccountDTO{
+  bio:string;
+  name:string;
+}
 export interface topCreatorItem {
   id: string;
   name: string;

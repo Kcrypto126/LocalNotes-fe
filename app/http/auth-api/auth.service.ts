@@ -23,6 +23,13 @@ class SignUpService extends PublicHttpService{
       body: dto,
     });
   }
+  async SignInWithGoogle(dto: {id_token:string}) {
+    return await this.SendRequest<signInDAO>({
+      method: "post",
+      path: "/social-auth/google",
+      body: dto,
+    });
+  }
   async ForgotPassword(dto:{email:string}) {
     return await this.SendRequest<resetDAO>({
       method: "post",

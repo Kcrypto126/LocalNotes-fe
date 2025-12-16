@@ -7,6 +7,7 @@ import mapboxgl from "mapbox-gl"
 import three from "~/assets/images/user-three.png";
 import useBusiness from "./useBusiness";
 import 'mapbox-gl/dist/mapbox-gl.css';
+import {Environment} from "~/utils/config/environment.config"
 
 // Types
 interface BusinessLocation {
@@ -48,104 +49,190 @@ const BusinessSearchMap = () => {
       const { searchedBusiness, isLoading, error, hasSearched, search, clearSearch, updateFilters } = useBusiness({
     searchBy,
   });
-  const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<any>(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<any[]>([]);
+const mapboxToken =Environment.MAP_BOX_TOKEN;
 
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      mapboxgl &&
-      mapRef.current &&
-      !mapInstanceRef.current
-    ) {
-      try {
-        mapboxgl.accessToken =
-          "REPLACE_WITH_VITE_MAPBOX_TOKEN"; 
+useEffect(() => {
+  console.log("=== MAP INITIALIZATION START ===");
+  if (!hasSearched) return;
+  
+  if (!mapRef.current) {
+    console.error("mapRef.current is null!");
+    return;
+  }
+  console.log("✓ mapRef exists");
+  
+  if (mapInstanceRef.current) {
+    console.log("Map already initialized, skipping");
+    return;
+  }
 
-        mapInstanceRef.current = new window.mapboxgl.Map({
-          container: mapRef.current,
-          center: [-74.006, 40.7128],
-          zoom: 12,
-        });
+  // Get a public token from: https://account.mapbox.com/access-tokens/
+  // IMPORTANT: Use pk. token, NOT sk. token
+  const publicToken = mapboxToken;
+  
+  if (!publicToken) {
+    console.error("❌ Please set a valid Mapbox public token!");
+    return;
+  }
 
-        // // Add navigation controls
-        // mapInstanceRef.current.addControl(
-        //   new window.mapboxgl.NavigationControl()
-        // );
-      } catch (error) {
-        console.error("Error initializing map:", error);
-      }
+  mapboxgl.accessToken = publicToken;
+  console.log("✓ Token set");
+
+  try {
+    console.log("Creating map instance...");
+    console.log("Container dimensions:", {
+      width: mapRef.current.offsetWidth,
+      height: mapRef.current.offsetHeight
+    });
+
+    mapInstanceRef.current = new mapboxgl.Map({
+      container: mapRef.current,
+      style: 'mapbox://styles/mapbox/streets-v12',
+      center: [-74.006, 40.7128],
+      zoom: 12,
+    });
+
+    console.log("✓ Map instance created");
+
+    mapInstanceRef.current.on('load', () => {
+      console.log("✓✓✓ MAP FULLY LOADED!");
+    });
+
+    mapInstanceRef.current.on('error', (e) => {
+      console.error("Map error:", e);
+    });
+
+    // Add controls
+    mapInstanceRef.current.addControl(new mapboxgl.NavigationControl());
+    console.log("✓ Controls added");
+
+  } catch (error) {
+    console.error("Error initializing map:", error);
+  }
+
+  return () => {
+    console.log("Cleanup: Removing map");
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.remove();
+      mapInstanceRef.current = null;
     }
-    return () => {
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
-        mapInstanceRef.current = null;
-      }
-    };
-  }, []);
+  };
+}, [hasSearched]);
 
-  // useEffect(() => {
-  //   if (mapInstanceRef.current && businesses.length > 0 ) {
-  //     markersRef.current.forEach((marker: any) => {
-  //       if (marker && marker.remove) {
-  //         marker.remove();
-  //       }
-  //     });
-  //     markersRef.current = [];
-  //     businesses.forEach((business: Business, index: number) => {
-  //       try {
-  //         const el = document.createElement("div");
-  //         el.className = "custom-marker";
-  //         el.style.cssText = `
-  //           width: 40px;
-  //           height: 40px;
-  //           background-color: ${business.status === "Claimed" ? "#14b8a6" : "#f97316"};
-  //           border: 3px solid white;
-  //           border-radius: 50%;
-  //           cursor: pointer;
-  //           box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  //           display: flex;
-  //           align-items: center;
-  //           justify-content: center;
-  //           color: white;
-  //           font-weight: bold;
-  //           font-size: 14px;
-  //           user-select: none;
-  //         `;
-  //         el.textContent = (index + 1).toString();
+useEffect(() => {
+  console.log("=== MARKERS UPDATE ===");
+  console.log("Map instance:", mapInstanceRef.current);
+  console.log("searchedBusiness:", searchedBusiness);
+  
+  if (!mapInstanceRef.current) {
+    console.log("Map not initialized yet");
+    return;
+  }
+  
+  if (!searchedBusiness || searchedBusiness.length === 0) {
+    console.log("No businesses to display");
+    return;
+  }
 
-  //         const marker = new window.mapboxgl.Marker(el)
-  //           .setLngLat([
-  //             business.location.longitude,
-  //             business.location.latitude,
-  //           ])
-  //           .addTo(mapInstanceRef.current);
+  // Clear existing markers
+  console.log("Clearing existing markers:", markersRef.current.length);
+  markersRef.current.forEach((marker) => {
+    if (marker && marker.remove) {
+      marker.remove();
+    }
+  });
+  markersRef.current = [];
 
-  //         el.addEventListener("click", (e: MouseEvent) => {
-  //           e.stopPropagation();
-  //           setSelectedBusiness(business);
-  //         });
+  // Add new markers
+  console.log("Adding", searchedBusiness.length, "new markers");
+  searchedBusiness.forEach((business: Business, index: number) => {
+    try {
+      console.log(`Creating marker ${index + 1} for ${business.name}`, {
+        lng: business?.location?.longitude ,
+        lat: business?.location?.latitude ,
+      });
 
-  //         markersRef.current.push(marker);
-  //       } catch (error) {
-  //         console.error("Error creating marker:", error);
-  //       }
-  //     });
-  //     try {
-  //       const bounds = new window.mapboxgl.LngLatBounds();
-  //       businesses.forEach((business: Business) => {
-  //         bounds.extend([
-  //           business.location.longitude,
-  //           business.location.latitude,
-  //         ]);
-  //       });
-  //       mapInstanceRef.current.fitBounds(bounds, { padding: 100, maxZoom: 15 });
-  //     } catch (error) {
-  //       console.error("Error fitting bounds:", error);
-  //     }
-  //   }
-  // }, [businesses]);
+      // Create custom marker element
+      const el = document.createElement("div");
+      el.className = "custom-marker";
+      el.style.cssText = `
+        width: 40px;
+        height: 40px;
+        background-color: ${business.status === "Claimed" ? "#14b8a6" : "#f97316"};
+        border: 3px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        user-select: none;
+        transition: transform 0.2s;
+      `;
+      el.textContent = (index + 1).toString();
+
+      // Add hover effect
+      el.addEventListener('mouseenter', () => {
+        el.style.transform = 'scale(1.1)';
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'scale(1)';
+      });
+
+      // Create marker - USE IMPORTED mapboxgl, NOT window.mapboxgl
+      const marker = new mapboxgl.Marker(el)
+        .setLngLat([
+          business?.location?.longitude,
+          business?.location?.latitude,
+        ])
+        .addTo(mapInstanceRef.current!);
+
+      console.log(`✓ Marker ${index + 1} created successfully`);
+
+      // Add click handler
+      el.addEventListener("click", (e: MouseEvent) => {
+        e.stopPropagation();
+        setSelectedBusiness(business);
+        console.log("Marker clicked:", business.name);
+      });
+
+      markersRef.current.push(marker);
+    } catch (error) {
+      console.error(`Error creating marker ${index + 1}:`, error);
+    }
+  });
+
+  // Fit map to show all markers
+  if (searchedBusiness.length > 0 && mapInstanceRef.current) {
+    try {
+      console.log("Fitting bounds to show all markers");
+      const bounds = new mapboxgl.LngLatBounds();
+      
+      searchedBusiness.forEach((business: Business) => {
+        bounds.extend([
+          business?.location?.longitude,
+          business?.location?.latitude ,
+        ]);
+      });
+      
+      mapInstanceRef.current.fitBounds(bounds, { 
+        padding: 100, 
+        maxZoom: 15,
+        duration: 1000 // Smooth animation
+      });
+      
+      console.log("✓ Bounds fitted successfully");
+    } catch (error) {
+      console.error("Error fitting bounds:", error);
+    }
+  }
+}, [searchedBusiness]);
 
     const handleSearch = () => {
     if (searchQuery.trim()) {
@@ -375,33 +462,9 @@ const BusinessSearchMap = () => {
               </p>
             </div>
 
-            <div className="flex gap-x-12 h-fit lg:h-[calc(100vh-120px)]">
-              {/* Map Section */}
+            <div className="flex gap-x-12 lg:h-[calc(100vh-120px)]">
               <div className="hidden lg:flex flex-1 relative">
-                <div ref={mapRef} className="w-full h-full bg-gray-200">
-                  {/* <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-100 to-green-100">
-                    <div className="text-center p-8">
-                      <Icon
-                        icon="mdi:map-marker"
-                        width={48}
-                        height={48}
-                        className="mx-auto mb-4 text-gray-400"
-                      />
-                      <p className="text-gray-600">
-                        Interactive map will load here with Mapbox GL JS
-                      </p>
-                      <p className="text-sm text-gray-500 mt-2">
-                        Add your Mapbox token to see the live map
-                      </p>
-                      <div className="mt-4 p-4 bg-white rounded-lg shadow-sm max-w-md mx-auto">
-                        <p className="text-sm text-gray-700">
-                          For now, you can see the business locations in the
-                          sidebar. Each marker shows a number corresponding to
-                          the business card.
-                        </p>
-                      </div>
-                    </div>
-                  </div> */}
+                <div ref={mapRef} className="w-full h-full bg-gray-200 map-container" id="map-container">
 
                 </div>
 

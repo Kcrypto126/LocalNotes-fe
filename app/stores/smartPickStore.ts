@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { createUserSessionStorage } from "~/utils/helpers/userStorage";
 
 export interface Location {
   city: string;
@@ -109,7 +110,7 @@ export const useSmartPickStore = create<ConversationStoreState>()(
       setCurrentConversation: (conversation) =>
         set({ currentConversation: conversation }),
       setDetailedConversation: (conversation) =>
-        set({ currentConversation: conversation }),
+        set({ detailedConversation: conversation }),
 
       setLoading: (loading) => set({ loading }),
       setError: (error) => set({ error }),
@@ -131,7 +132,7 @@ export const useSmartPickStore = create<ConversationStoreState>()(
     }),
     {
       name: "smartPick-store",
-      // Only persist these states
+      storage: createUserSessionStorage("smartPick-store"),
       partialize: (state) => ({
         previousConversations: state.previousConversations,
         detailedConversation: state.detailedConversation,
