@@ -280,7 +280,7 @@ function Hero() {
           <img 
             src={five} 
             alt="" 
-            className={`absolute z-20 right-[32%] lg:right-[36%] 2xl:right-[40%] top-[18%] hidden lg:block w-[14%] h-auto transition-all duration-1000 ${
+            className={`absolute z-20 right-[32%] lg:right-[36%] 2xl:right-[39.2%] top-[18%] hidden lg:block w-[14%] h-auto transition-all duration-1000 ${
               imagesLoaded.delayed ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
             }`} 
           />
