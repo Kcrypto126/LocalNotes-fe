@@ -54,22 +54,12 @@ const h = useActivityFeed();
      
   return (
     <div className={`bg-white rounded-lg shadow-sm border h-full border-gray-200 max-w-[500px] ${className}`}>
-      {/* Header */}
       <div className="px-6 py-4 border-b border-gray-200">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
             <p className="text-gray-600 mt-1">{subtitle}</p>
           </div>
-          {/* {!h.isLoading && (
-            <button
-              onClick={handleRefresh}
-              className="px-3 py-1.5 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors duration-200"
-              title="Refresh activities"
-            >
-              🔄 Refresh
-            </button>
-          )} */}
         </div>
       </div>
       <div className="px-6 py-4">

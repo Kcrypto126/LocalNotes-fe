@@ -3,7 +3,9 @@ import { Icon } from '@iconify/react';
 import ListCard from '~/Components/UI/ListCard';
 import CardGrid from '~/Components/UI/CardGrid';
 import useEngagement from './useEngagementCard';
-import listService from '~/http/list-api/list.service';
+import { PATHS } from '~/router/path';
+import { useNavigate } from 'react-router';
+import UiButton from '~/Components/UI/UiButton';
 
 // Dropdown Component
 interface DropdownProps {
@@ -15,48 +17,23 @@ interface DropdownProps {
 
 const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
   return (
-    <div className="relative">
-      <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:bg-gray-50">
-        {icon}
+    <div className="flex justify-between items-center space-x-2 px-4 w-40 py-1 bg-white border border-gray-200 rounded-lg text-sm text-gray-700">
+        <div className='flex items-center gap-x-2'>
+          {icon}
         <span>{value}</span>
-        <Icon icon="lucide:chevron-down" className="w-4 h-4" /> {/* Replaced ChevronDown */}
-      </button>
+        </div>
+        <Icon icon="lucide:chevron-down" className="w-4 h-4" /> 
     </div>
   );
 };
 
 
 const MyFavoritesDashboard: React.FC = () => {
-
+  const navigate = useNavigate()
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [pinnedLoading, setPinnedLoading] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(['1', '2', '3']);
   const {list, isLoading, error} = useEngagement()
-    console.log('list data:', list);
-  console.log('list length:', list?.length);
-  console.log('list type:', typeof list);
-const toggleFavorite = async (card: any) => {
-  const { id, isPinned } = card;
-  setPinnedLoading(id); 
-
-  try {
-    if (isPinned) {
-      await listService.unpinLists(id);
-    } else {
-      await listService.pinLists(id);
-    }
-
-    setFavorites(prev =>
-      prev.includes(id)
-        ? prev.filter(fav => fav !== id)
-        : [...prev, id]
-    );
-  } catch (err) {
-    console.error(`Failed to toggle pin for list ${id}:`, err);
-  } finally {
-    setPinnedLoading(null); // End loading
-  }
-};
 
 if (isLoading) {
     return (
@@ -68,7 +45,6 @@ if (isLoading) {
     );
   }
 
-  // Add error state
   if (error) {
     return (
       <div className="bg-white p-4 pb-8 rounded-xl mt-6">
@@ -91,25 +67,23 @@ if (isLoading) {
   return (
     <div className="bg-white p-4 pb-8 rounded-xl mt-6">
       <div className="">
-        {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-lg lg:text-2xl font-bold text-gray-900 mb-1">My Favorites</h1>
+            <h1 className="text-lg lg:text-[32px]  font-bold text-gray-900 mb-1 madimi-one-regular">My Favorites</h1>
             <p className="text-gray-600 text-sm lg:text-base max-md:w-4/5">All the lists you've created are available here</p>
           </div>
-          <button className="bg-orange-500 hover:bg-orange-600 text-nowrap text-white text-sm lg:text-base px-3 py-1 lg:px-6 lg:py-2 rounded-lg font-medium">
+          <UiButton onClick={()=>navigate(PATHS.DASHBOARD.PROFILE.url)} className="bg-orange-500 hover:bg-orange-600 text-nowrap text-white text-sm lg:text-base px-3 py-1 lg:px-6 lg:py-2 rounded-lg font-medium">
             View All
-          </button>
+          </UiButton>
         </div>
 
-        {/* Filters and Controls */}
         <div className="flex items-center justify-between mb-8 overflow-x-scroll no-scrollbar">
           <div className="flex items-center space-x-4">
             <span className="text-sm text-gray-600">Filter by:</span>
             <Dropdown
               label="Category"
               value="Category"
-              icon={<Icon icon="ph:grid-three" className="w-4 h-4" />} 
+              icon={<Icon icon="ph:squares-four" className="w-4 h-4" />} 
             />
             <Dropdown
               label="Location"
@@ -170,6 +144,7 @@ if (isLoading) {
               category={card.category}
               isLoading={pinnedLoading === card.id}
               is_followed={card.account_is_followed}
+              personality_color={card.personality_color}
             />
           ))}
         </CardGrid>

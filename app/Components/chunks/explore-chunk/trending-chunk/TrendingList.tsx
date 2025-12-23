@@ -13,7 +13,7 @@ const TrendingLists = () => {
     length = 0
   }
   return (
-    <div className="px-[3%]">
+    <div className="">
       <div className="flex items-center gap-2 bg-white py-2 pl-1 rounded-md madimi-one-regular">
         <h2 className="text-2xl text-gray-900">Trending Lists</h2>
         <span className="px-2 py-1 bg-gray-200 rounded-full text-sm text-gray-600">
@@ -59,7 +59,7 @@ const TrendingLists = () => {
         )}
 
       {!isLoading && !error && trendingLists && trendingLists.length > 0 && (
-        <section>
+        <section className="w-full">
           <div className="flex items-center justify-between mb-6">
             <button className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
               <span>All List ({trendingLists.length})</span>
@@ -67,7 +67,7 @@ const TrendingLists = () => {
             </button>
           </div>
           <div className="">
-            <CardGrid columns={3} gap={6}>
+            <CardGrid columns={3} gap={4}>
               {trendingLists.map((card) => (
                 <ListCard
                   key={card.id}
@@ -86,6 +86,7 @@ const TrendingLists = () => {
                   // onToggleFavorite={toggleFavorite}
                   location={card.location}
                   category={card.category}
+                  personality_color={card.personality_color}
                 />
               ))}
             </CardGrid>

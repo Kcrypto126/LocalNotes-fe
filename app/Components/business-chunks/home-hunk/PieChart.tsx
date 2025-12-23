@@ -39,7 +39,7 @@ const PersonalityPieChart = ({
                         outerRadius={80}
                         paddingAngle={2}
                         dataKey="value"
-                        label={({ name, value }) => `${name}: ${(value * 100).toFixed(0)}%`}
+                        // label={({ name, value }) => `${name}: ${(value * 100).toFixed(0)}%`}
                         labelLine={false}
                     >
                         {data.map((entry, index) => (

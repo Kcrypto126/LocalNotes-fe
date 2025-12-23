@@ -416,6 +416,7 @@ const ProfileList: React.FC = () => {
                         account={card.account}
                         category={card.category}
                         is_followed={card.account_is_followed}
+                        personality_color={card.personality_color}
                       />
                     ))}
                   </CardGrid>
@@ -534,6 +535,7 @@ const ProfileList: React.FC = () => {
                     account={card.account}
                     category={card.category}
                     is_followed={card.account_is_followed}
+                    personality_color={card.personality_color}
                   />
                 ))}
               </CardGrid>

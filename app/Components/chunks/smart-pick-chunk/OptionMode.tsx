@@ -207,10 +207,10 @@ const OptionMode = () => {
         {/* Welcome Banner */}
         { currentMode === "input" &&
             <div>
-                <div className="bg-primary text-white rounded-2xl p-8 mb-8">
+                <div className="bg-primary text-white rounded-2xl p-8 mb-7">
           <div className="flex items-start gap-3 mb-4">
             <Icon icon="ph:sparkle" className="w-8 h-8" />
-            <h1 className="text-3xl font-bold">Welcome to Smart pick</h1>
+            <h1 className="text-3xl madimi-one-regular">Welcome to Smart pick</h1>
           </div>
           <p className="text-orange-50">
             Discover personalised recommendations just for you, your friends, or
@@ -229,7 +229,7 @@ const OptionMode = () => {
               <button
                 key={occasion}
                 onClick={() => setSelectedOccasion(occasion)}
-                className={`px-6 py-2 rounded-full font-medium transition-colors ${
+                className={`px-6 py-1.5 rounded-md text-base font-medium transition-colors ${
                   selectedOccasion === occasion
                     ? "bg-orange-500 text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -251,7 +251,7 @@ const OptionMode = () => {
               <button
                 key={time}
                 onClick={() => setSelectedTime(time)}
-                className={`px-6 py-2 rounded-full font-medium transition-colors ${
+                className={`px-6 py-1.5 rounded-md font-medium transition-colors ${
                   selectedTime === time
                     ? "bg-orange-500 text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -272,7 +272,7 @@ const OptionMode = () => {
           <div className="flex gap-3 mb-4">
             <button
               onClick={() => setSelectedMode("Personality")}
-              className={`px-6 py-2 rounded-full font-medium transition-colors ${
+              className={`px-6 py-2 rounded-md font-medium transition-colors ${
                 selectedMode === "Personality"
                   ? "bg-orange-500 text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -341,7 +341,7 @@ const OptionMode = () => {
                 onChange={(e) => setUsernameInput(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Search usernames"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
               />
               
               {/* Search loading indicator */}

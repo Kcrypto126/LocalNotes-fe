@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback} from "react";
 import { Icon } from "@iconify/react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import TextEditor from "./TextEditor";
@@ -15,6 +15,8 @@ import { debounce } from "lodash";
 import accountServices from "~/http/account-api/account.services";
 import type { searchUserDAO } from "~/http/account-api/types";
 import UserSearchInput from "./UserSearchInput";
+import { enqueueSnackbar } from "notistack";
+
 
 interface Location {
   city: string;
@@ -45,8 +47,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const { stepOneData, setNotes, setStepOneData, resetStepOneData } = useListStore();
   const h = useDraft();
-  
-  // User search state
   const [usernameInput, setUsernameInput] = useState<string>("");
   const [searchResults, setSearchResults] = useState<searchUserDAO[]>([]);
   const [isSearching, setIsSearching] = useState<boolean>(false);
@@ -279,6 +279,27 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
               onClick={() => {
                 const currentName = watch("name");
                 setStepOneData({ name: currentName });
+                if(stepOneData.items.length === 0){
+                  enqueueSnackbar({
+                    variant:"error",
+                    message:"Please add Place before proceeding"
+                  })
+                  return
+                }
+                if(!stepOneData.category.id){
+                  enqueueSnackbar({
+                    variant:"error",
+                    message:"Please Select a Category"
+                  })
+                  return
+                }
+                if(!stepOneData.location){
+                  enqueueSnackbar({
+                    variant:"error",
+                    message:"Please Select a Location"
+                  })
+                  return
+                }
                 setCurrentStep(2);
               }}
             >
@@ -322,10 +343,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
       others_can_comment: stepOneData.allowComments,
       is_published: true,
       shared_with: stepOneData.specificUsers,
-      account: {
-        name: user?.name,
-        profile_image: ""
-      }
     };
     const isSpecificPeople = watch("shareOption") === "Share with Specific People";
 
@@ -335,7 +352,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
           <h2 className={`mb-6 madimi-one-regular text-4xl`}>{title}</h2>
         )}
         <div
-          className={`grid gap-10 ${isNew ? "grid-cols-1 lg:grid-cols-3 " : "lg:grid-cols-[1fr_1.7fr]"}`}
+          className={`grid gap-10 ${isNew ? "grid-cols-1 lg:grid-cols-3 " : "lg:grid-cols-[1fr_1.5fr]"}`}
         >
           {isNew && (
             <div className="lg:col-span-1">
@@ -482,25 +499,25 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                 {stepOneData.items.map((tag) => (
                   <div
                     key={tag.id}
-                    className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg"
+                    className="grid grid-cols-[1fr_1.2fr] items-center justify-between overflow-clip p-4 bg-gray-50 border border-gray-200 rounded-lg"
                   >
-                    <div className="flex items-center gap-4 mb-2">
-                      <span className="font-medium text-gray-900 mr-4">
+                    <div className="flex col-span-1 items-center gap-4 mb-2">
+                      <span className="font-medium text-gray-900 mr-4 text-nowrap">
                         {getBusinessName(tag.business) || tag.unverified_business}
                       </span>
-                      <div className="flex gap-2">
+                      <div className="flex gap-2 flex-wrap">
                         {tag.new_tags.map((tag, i) => (
                           <span
                             key={i}
-                            className={`px-3 py-1 rounded-md text-sm font-medium`}
+                            className={`px-3 py-1 rounded-md text-sm font-medium text-nowrap`}
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm text-gray-600 text-ellipsis text-left">
+                    <div className="col-span-1 items-center">
+                      <p className="text-sm text-gray-600 text-ellipsis text-wrap text-left w-11/12">
                         {tag.description}
                       </p>
                     </div>

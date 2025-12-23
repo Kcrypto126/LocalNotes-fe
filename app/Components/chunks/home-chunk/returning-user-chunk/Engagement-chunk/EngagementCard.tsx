@@ -24,11 +24,11 @@ const EngagementCard: React.FC<EngagementCardProps> = ({
         <div
           className="rounded-2xl flex justify-center items-center initial"
           style={{
-            width:"108px",
-            height:"108px",
+            width:"72px",
+            height:"72px",
             backgroundColor: bgColor,
             color: '#1e3a8a',
-            fontSize: '3rem',
+            fontSize: '1.8rem',
             fontWeight: 'bolder',
           }}
         >

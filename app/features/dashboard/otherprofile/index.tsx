@@ -316,6 +316,7 @@ const ProfilePage: React.FC = () => {
                     category={card.category}
                     account={card.account}
                     is_followed={card.account_is_followed}
+                    personality_color={card.personality_color}
                   />
                 ))}
 </CardGrid>

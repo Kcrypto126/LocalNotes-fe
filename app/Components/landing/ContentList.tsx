@@ -44,16 +44,14 @@ const ContentList = () => {
     },
   ];
 
-  // Container animation with stagger
   const containerVariants = {
-    hidden: { opacity: 1 }, // always visible container
+    hidden: { opacity: 1 }, 
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.5 }, // delay between cards
+      transition: { staggerChildren: 0.5 }, 
     },
   };
 
-  // Each card’s animation
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: {

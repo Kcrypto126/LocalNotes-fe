@@ -16,7 +16,6 @@ import Image from "@tiptap/extension-image";
 import TextAlign from "@tiptap/extension-text-align";
 import { Icon } from "@iconify/react";
 import AlignDropdown from "./AlignDropdown";
-import { debounce } from "lodash";
 
 interface Props {
   value: string;
@@ -260,22 +259,12 @@ const cleanHTML = (html: string) => {
     .replace(/<p>\s*(<ol[\s\S]*?>[\s\S]*?<\/ol>)\s*<\/p>/g, '$1');
 };
 
-const debouncedOnChange = React.useMemo(
-  () => debounce((html: string) => onChange?.(html), 10000),
-  [onChange]
-);
-useEffect(()=>{
-  return () => {
-    debouncedOnChange.cancel();
-  };
-}, [debouncedOnChange]);
-
   const editor = useEditor({
     extensions,
     content: value,
-    onUpdate: ({ editor }) => {
+    onBlur:({editor})=>{
       const html = cleanHTML(editor.getHTML());
-      debouncedOnChange(html)
+      onChange?.(html)
     },
     shouldRerenderOnTransaction:false,
     editorProps: {

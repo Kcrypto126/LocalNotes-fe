@@ -564,6 +564,7 @@ const SearchList = () => {
                     is_saved={card.is_saved}
                     account={card.account}
                     category={card.category}
+                    personality_color={card.personality_color}
                   />
                 ))}
               </div>
@@ -587,6 +588,7 @@ const SearchList = () => {
                   is_saved={card.is_saved}
                   account={card.account}
                   category={card.category}
+                  personality_color={card.personality_color}
                 />
               ))}
             </CardGrid>

@@ -119,7 +119,6 @@ const Navbar: React.FC<HeaderProps> = ({
 			setNotifications(prev => 
 				prev.map(notification => ({ ...notification, read: true }))
 			);
-			// Also update store notifications
 			if (notification) {
 				setNotification(notification.map(n => ({ ...n, read: true })));
 			}
@@ -193,25 +192,6 @@ const Navbar: React.FC<HeaderProps> = ({
 				return 'ph:bell';
 		}
 	};
-
-	// // Helper function to get icon color based on type
-	// const getNotificationIconColor = (type: string) => {
-	// 	switch(type) {
-	// 		case 'list_shared':
-	// 			return 'text-blue-500 bg-blue-50';
-	// 		case 'new_follower':
-	// 			return 'text-green-500 bg-green-50';
-	// 		case 'list_update':
-	// 			return 'text-purple-500 bg-purple-50';
-	// 		case 'comment':
-	// 			return 'text-yellow-500 bg-yellow-50';
-	// 		case 'like':
-	// 			return 'text-red-500 bg-red-50';
-	// 		default:
-	// 			return 'text-orange-500 bg-orange-50';
-	// 	}
-	// };
-
 	const handleNotificationItemClick = (item: notificationItemDAO) => {
 		if (item.related_list?.id) {
 			navigate(`/list/${item.related_list.id}`);
@@ -229,8 +209,7 @@ const Navbar: React.FC<HeaderProps> = ({
 			) {
 				setDropdownOpen(false);
 			}
-			
-			// Handle notification modal
+
 			if (
 				notificationRef.current &&
 				!notificationRef.current.contains(event.target as Node)
@@ -245,7 +224,6 @@ const Navbar: React.FC<HeaderProps> = ({
 		};
 	}, []);
 
-	// Fetch initial notifications count
 	useEffect(() => {
 		fetchNotifications(1);
 	}, []);
@@ -332,10 +310,9 @@ const Navbar: React.FC<HeaderProps> = ({
 								aria-label="Notifications"
 							>
 								<Icon
-									icon="bxs:bell"
+									icon="ph:bell-simple-light"
 									width="24"
 									height="24"
-									style={{ color: "#000" }}
 								/>
 								{unreadCount > 0 && (
 									<span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
@@ -343,8 +320,6 @@ const Navbar: React.FC<HeaderProps> = ({
 									</span>
 								)}
 							</button>
-
-							{/* Notification Modal */}
 							{notificationModalOpen && (
 								<div className="absolute -right-16 md:right-0 mt-2 w-96 bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-[500px] flex flex-col">
 									{/* Header */}

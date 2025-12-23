@@ -134,14 +134,14 @@ function Hero() {
 
   return (
     <div>
-      <div className="bg-light relative 2xl:pb-12">
-        <div className="flex items-center w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl">
-          <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[55%] 2xl:w-[55%] pt-20 lg:pt-32 2xl:pt-[187px] text-black pb-28 lg:pb-40 xl:pb-[290px]">
+      <div className="bg-light max-3xl:relative 2xl:pb-12">
+        <div className="flex items-center w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl 3xl:relative">
+          <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[50%] 2xl:w-[55%] pt-20 lg:pt-32 2xl:pt-[187px] text-black pb-28 lg:pb-40 xl:pb-[290px]">
             <h1 className="text-[40px] lg:text-[56px] xl:text-6xl 2xl:text-7xl font-semibold lg:leading-20 2xl:leading-[90px]">
               <span className="relative">Discover <img src={underline} alt="" className="w-[90px] lg:w-[190px] absolute -bottom-2" /></span> 
               Places <br /> Through People, Not <br className="max-md:hidden"/> Just Reviews
             </h1>
-            <p className="mt-6 mb-6 lg:mb-14 text-base xl:text-lg 2xl:text-2xl font-normal lg:w-11/12">
+            <p className="mt-6 mb-6 lg:mb-14 text-base xl:text-lg 2xl:text-2xl font-normal lg:w-11/12 3xl:w-4/5">
               Build your own local lists, follow like-minded explorers, and get
               personalized picks with SmartPick
             </p>
@@ -242,8 +242,6 @@ function Hero() {
               )}
             </div>
           </div>
-          
-          {/* Main Images (1, 2, 3, 4) */}
           <img 
             src={one} 
             alt="" 
@@ -263,7 +261,7 @@ function Hero() {
           <img 
             src={three} 
             alt="" 
-            className={`absolute z-10 right-3 lg:right-12 2xl:right-24 top-[51%] xl:top-1/2 2xl:top-[54%] hidden lg:block md:w-[19%] lg:w-1/5 h-auto transition-all duration-1000 ${
+            className={`absolute z-10 right-3 lg:right-12 2xl:right-24 top-[51%] xl:top-1/2 2xl:top-[57%] hidden lg:block md:w-[19%] lg:w-1/5 h-auto transition-all duration-1000 ${
               imagesLoaded.main ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
             }`} 
           />
@@ -276,7 +274,6 @@ function Hero() {
             }`} 
           />
           
-          {/* Delayed Images (5 and 6) */}
           <img 
             src={five} 
             alt="" 
@@ -288,7 +285,7 @@ function Hero() {
           <img 
             src={six} 
             alt="" 
-            className={`absolute z-20 right-[22%] lg:right-[25%] top-4/5 2xl:right-[22%] hidden lg:block w-[7%] h-auto transition-all duration-1000 ${
+            className={`absolute z-20 right-[22%] lg:right-[25%] xl:right-[20%] top-4/5 2xl:right-[22%] xl:top-[70%] 2xl:top-4/5 hidden lg:block w-[7%] h-auto transition-all duration-1000 ${
               imagesLoaded.delayed ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
             }`} 
           />

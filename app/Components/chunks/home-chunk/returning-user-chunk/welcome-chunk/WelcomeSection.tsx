@@ -14,16 +14,16 @@ const WelcomeSection: React.FC<WelcomeSectionProps> = ({ userName, openModal }) 
       className="bg-[#E76E04]/10 p-6 rounded-xl relative overflow-clip"
     >
       <div className="flex align-items-center mb-3">
-        <h1 className="madimi-one-regular text-5xl">Welcome {userName}</h1>
+        <h1 className="madimi-one-regular text-[40px]">Welcome {userName}</h1>
         <Icon icon="ph:sparkle" width="24" height="24"  style={{color: "#000"}} />
       </div>
       
-      <p className="lead">Ready to discover new spots?</p>
-      <p className="mb-10">
+      <p className="lead text-xl text-black/66">Ready to discover new spots?</p>
+      <p className="mb-9 text-xl text-black/66">
         Your experience could be just what someone else needs—let’s hear it!
       </p>
       <UiButton onClick={openModal} children={"Create New List"}  frontIcon={<Icon icon="mdi:plus" width="24" height="24"  style={{color: "#fff"}} />} className='bg-primary text-white font-semibold inline-flex' />
-      <img src={bg} alt="" className='absolute -top-16 right-0 z-[1]'/>
+      <img src={bg} alt="" className='absolute -top-10 right-0 z-1'/>
     </div>
   );
 };
