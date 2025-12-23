@@ -30,10 +30,17 @@ const index = () => {
 
     const colorBreakdown = profile ? profile.color_breakdown : {};
     const sortedColors = Object.entries(colorBreakdown).sort((a: any, b: any) => b[1] - a[1]);
-    const topColors = sortedColors.slice(0, 3).map(([color]) => color);
+
+    let cummulative =0;
+    const gradientStops = Object.entries(colorBreakdown).map(([color, percentage])=>{
+      const start = cummulative;
+      cummulative += percentage;
+      const end = cummulative;
+      return `${color} `
+    }).flat()
     
     const gradientStyle = {
-      background: `linear-gradient(135deg, ${topColors[0]} 0%, ${topColors[1] || topColors[0]} 50%, ${topColors[2] || topColors[1] || topColors[0]} 100%)`
+      background: `linear-gradient(90deg, ${gradientStops.join(", ")})`
     };
 
   const handleStartChat = () => {
@@ -72,8 +79,7 @@ const index = () => {
   };
 
   return (
-    <div className="flex h-screen gap-x-8">
-      {/* Left Sidebar */}
+    <div className="flex h-fit gap-x-8 pr-[3%]">
       <div className="w-64 bg-white border-r border-gray-200 flex flex-col relative">
         <div className="p-4 border-b border-gray-200">
           <button className="flex items-center gap-2 text-gray-700 hover:text-gray-900">
@@ -287,6 +293,9 @@ const index = () => {
           <p className="text-sm text-teal-50 mb-4">
             {profile?.description}
           </p>
+          <button className="w-full bg-white text-teal-600 py-2 px-4 rounded-lg font-medium hover:bg-teal-50" onClick={()=> setPersonalityPick(true)}>
+            Take personality test
+          </button>
         </div>
         ) : (
           <div className="bg-teal-500 text-white rounded-2xl p-6 mb-6">
@@ -317,7 +326,7 @@ const index = () => {
               Map placeholder
             </div>
           </div>
-          <div className="space-y-3">
+          {/* <div className="space-y-3">
             {[1, 2].map((i) => (
               <div
                 key={i}
@@ -344,7 +353,7 @@ const index = () => {
                 />
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
       {personalityPick && (

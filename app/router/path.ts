@@ -1,3 +1,5 @@
+
+
 export const PATHS = {
     HOME:{
         url:"/",
@@ -51,6 +53,12 @@ export const PATHS = {
         SMARTPICK:{
             url:"/dashboard/smart-pick/:id",
             path:"./features/dashboard/smart-pick/DetailedView.tsx"
+        }
+    },
+    BUSINESSDASHBOARD:{
+        INDEX:{
+            url:"/business/dashboard/overview",
+            path:"./features/businessDashboard/index.tsx"
         }
     }
 }

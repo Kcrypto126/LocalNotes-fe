@@ -10,25 +10,25 @@ const BusinessDashboardLayout = () => {
       id: 'overview',
       label: 'Overview',
       icon: 'ph:chart-line-up',
-      path: '/dashboard/overview'
+      path: '/business/dashboard/overview'
     },
     {
       id: 'notes',
       label: 'Notes',
       icon: 'ph:note',
-      path: '/dashboard/notes'
+      path: '/business/dashboard/notes'
     },
     {
       id: 'advertisements',
       label: 'Advertisements',
       icon: 'ph:trend-up',
-      path: '/dashboard/advertisements'
+      path: '/business/dashboard/advertisements'
     },
     {
       id: 'settings',
       label: 'Settings',
       icon: 'ph:gear',
-      path: '/dashboard/settings'
+      path: '/business/dashboard/settings'
     }
   ];
 
@@ -42,7 +42,6 @@ const BusinessDashboardLayout = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
       <div className="w-48 bg-white border-r border-gray-200 flex flex-col">
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center gap-2">

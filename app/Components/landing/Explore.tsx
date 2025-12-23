@@ -148,7 +148,7 @@ function Explore() {
 
   return (
     <div
-      className="min-h-[70vh] bg-cover bg-center bg-no-repeat"
+      className="min-h-fit pb-12 bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${bg})` }}
       onMouseEnter={() => {
         if (!isAnimating) {
@@ -334,8 +334,8 @@ function Explore() {
                   className="bg-white rounded-2xl p-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer max-h-[210px] lg:max-h-[183px]"
                   variants={cardVariants}
                 >
-                  {/* Card Header */}
-                  <div className="flex items-start justify-between mb-4">
+                
+                  <div className="flex items-start justify-between mb-1 2xl:mb-4">
                     <div className="flex items-start gap-3">
                       <div
                         className={`w-12 h-12 ${item.iconBg} rounded-xl flex items-center justify-center`}
@@ -348,17 +348,16 @@ function Explore() {
                         />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900 text-lg leading-tight">
+                        <h3 className="font-semibold text-gray-900 text-base 2xl:text-lg leading-tight">
                           {item.title}
                         </h3>
                         <div className="flex items-center gap-2 mb-2 mt-1">
                           <Icon
                             icon="ph:globe-hemisphere-west-fill"
-                            width="16"
-                            height="16"
+                            className="w-3 h-3 2xl:w-4 2xl:h-4 "
                             style={{ color: "rgba(0, 0, 0, 0.56)" }}
                           />
-                          <span className="text-gray-500 text-sm">
+                          <span className="text-gray-500 text-xs 2xl:text-sm">
                             {item.timeAgo}
                           </span>
                         </div>
@@ -368,7 +367,7 @@ function Explore() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 leading-[18px] text-sm">
+                  <p className="text-gray-600 leading-[18px] text-xs 2xl:text-sm">
                     {item.description}
                     <span className="text-blue-300 hover:text-orange-600 font-medium text-sm transition-colors duration-200 pl-1">
                       See more...

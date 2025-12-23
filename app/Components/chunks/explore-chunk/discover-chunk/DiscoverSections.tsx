@@ -63,7 +63,7 @@ const DiscoverySections = () => {
 
   return (
     <div className="bg-gray-50 min-h-screen p-6">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="mx-auto px-[3%] space-y-8">
         <TrendingLists />
         
         {/* Community Pick and Discover New Creators */}

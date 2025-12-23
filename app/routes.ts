@@ -16,5 +16,8 @@ export default [
         route(PATHS.DASHBOARD.SMARTPICKS.url, PATHS.DASHBOARD.SMARTPICKS.path),
         route(PATHS.DASHBOARD.SMARTPICK.url, PATHS.DASHBOARD.SMARTPICK.path),
         route(PATHS.DASHBOARD.OTHERPROFILE.url, PATHS.DASHBOARD.OTHERPROFILE.path),
+    ]),
+    layout("./features/businessDashboard/_businessLayout.tsx", [
+        route(PATHS.BUSINESSDASHBOARD.INDEX.url, PATHS.BUSINESSDASHBOARD.INDEX.path)
     ])
 ] satisfies RouteConfig;

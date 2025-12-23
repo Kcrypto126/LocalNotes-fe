@@ -27,13 +27,12 @@ export default function Footer() {
       {/* Divider line */}
       <div className="border-t border-gray-700 w-[95%] mx-auto"></div>
 
-      {/* Bottom section */}
-      <div className="flex flex-col-reverse lg:flex-row gap-y-3 lg:items-center justify-between px-6 pt-6 pb-12 text-sm">
+      <div className="flex flex-col-reverse lg:flex-row gap-y-3 lg:items-center justify-between px-6 pt-6 pb-12 text-sm w-full">
         <div className="tex-xs text-white">
           © 2025 All Rights Reserved
         </div>
         
-        <nav className="flex items-center gap-3 lg:gap-6 w-3/5 flex-wrap">
+        <nav className="flex items-center gap-3 lg:gap-6 w-3/5 lg:w-fit flex-wrap">
           <a href="#" className="text-white">For Business</a>
           <a href="#" className="text-white">Privacy Policy</a>
           <a href="#" className="text-white">Terms of Use</a>

@@ -22,6 +22,7 @@ export interface Category {
   };
   id: string;
 }
+
 export interface CreateListDTO {
   name: string;
   location: Location;
@@ -56,6 +57,9 @@ export interface ListItemDAO {
     id:string;
     name:string;
     profile_image:string | null;
+  }
+  personality_color:{
+    [color:string]: number
   }
   account_is_followed:boolean;
 }

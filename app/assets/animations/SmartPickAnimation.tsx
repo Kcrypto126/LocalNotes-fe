@@ -112,7 +112,7 @@ function SmartPickAnimation() {
   }
   return (
     <div
-      className="flex flex-col items-center min-h-fit lg:min-h-[80vh] text-gray-900 p-4"
+      className="flex flex-col items-center min-h-fit  text-gray-900 p-4"
       onMouseEnter={()=>{
         handleHoverStart()
       }}
@@ -142,7 +142,7 @@ function SmartPickAnimation() {
                     {steps[s].options.map((option, index) => (
                       <motion.li
                         key={index}
-                        className={`relative px-4 py-3 rounded-lg transition-colors text-center ${
+                        className={`relative px-4 py-3 rounded-lg transition-colors text-center text-nowrap ${
                           s === step && index === hoverIndex && isAnimating
                             ? "bg-primary text-black"
                             : "bg-[#F5F5F5] text-black/40"
@@ -188,7 +188,7 @@ function SmartPickAnimation() {
             <div className="text-2xl flex items-center gap-x-3 font-medium mb-8">
               <img src={sparkle} alt="" /> Based on your likes and lists....
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-3 gap-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:gap-x-1 2xl:gap-x-3 gap-y-5">
               {getFilteredResult().map((item, i) => (
                 <motion.div
                   key={item.id}
@@ -200,16 +200,16 @@ function SmartPickAnimation() {
                     stiffness: 250,
                     damping: 22,
                   }}
-                  className="lg:pl-3 lg:pr-6 py-3 rounded-3xl bg-white flex shadow-sm items-center gap-4"
+                  className="lg:pl-3 lg:pr-6 py-3 rounded-3xl bg-white flex shadow-sm items-center lg:gap-3 2xl:gap-4"
                 >
                   {item.icon && (
-                    <img src={item.icon} alt="" className="w-32" />
+                    <img src={item.icon} alt="" className="w-20 xl:w-24 2xl:w-32" />
                   )}
                   <div className="font-medium">
-                    <p className="text-xl text-nowrap font-semibold">
+                    <p className="text-xs lg:text-[13px] xl:text-base 2xl:text-xl text-nowrap font-semibold">
                       {item.text}
                     </p>
-                    <span className="flex items-center gap-x-2 text-sm text-gray-500">
+                    <span className="flex items-center gap-x-2 text-xs xl:text-sm text-gray-500">
                       <Icon
                         icon="famicons:location-sharp"
                         width="12"

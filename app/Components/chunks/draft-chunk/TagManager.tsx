@@ -17,6 +17,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { useDraft } from "./useDraft";
 import { type BusinessItemDAO } from "~/http/business-api/types";
+import { enqueueSnackbar } from "notistack";
 
 interface Tag {
   id: number;
@@ -45,7 +46,7 @@ const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) 
     setNodeRef,
     transform,
     transition,
-  } = useSortable({ id: tag.id });
+  } = useSortable({ id: tag.id! });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -92,14 +93,14 @@ const SortableTag = ({ tag, onEdit, onDelete, businessName }: SortableTagProps) 
       {/* Actions */}
       <div className="flex items-center gap-2">
         <button
-          onClick={() => onEdit(tag.id)}
+          onClick={() => onEdit(tag.id!)}
           onPointerDown={(e) => e.stopPropagation()}
           className="p-1.5 text-gray-600 hover:bg-gray-100 rounded transition-colors"
         >
           <Icon icon="mdi:pencil" className="w-4 h-4" />
         </button>
         <button
-          onClick={() => onDelete(tag.id)}
+          onClick={() => onDelete(tag.id!)}
           onPointerDown={(e) => e.stopPropagation()}
           className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
         >
@@ -205,18 +206,46 @@ export default function TagManager() {
   const handleRemoveInnerTag = (tagToRemove: string) => {
     setInnerTags(innerTags.filter((tag) => tag !== tagToRemove));
   };
+  const validateForm = () => {
+  if (!nameInput.trim()) {
+    enqueueSnackbar("Business name is required", { variant: "error" });
+    return false;
+  }
+
+  // if (!selectedBusiness?.id) {
+  //   enqueueSnackbar("Please select a verified business from the list", {
+  //     variant: "error",
+  //   });
+  //   return false;
+  // }
+
+  if (innerTags.length === 0) {
+    enqueueSnackbar("Please add at least one inner tag", {
+      variant: "error",
+    });
+    return false;
+  }
+
+  if (!notesInput.trim()) {
+    enqueueSnackbar("Notes cannot be empty", { variant: "error" });
+    return false;
+  }
+
+  return true;
+};
 
   const handleCreateTag = () => {
-    if (!nameInput.trim()) return;
-
+    if(!validateForm()) return
+    
     const newTag: Tag = {
-      id: Date.now(),
+      id:Date.now(),
       business: selectedBusiness ? selectedBusiness.id : "",
       new_tags: innerTags,
       description: notesInput.trim(),
       tags: [],
       ...(!selectedBusiness && { unverified_business: nameInput.trim() })
     };
+    if(newTag.new_tags.length === 0){}
 
     setItems([...items, newTag]);
 
@@ -233,6 +262,7 @@ export default function TagManager() {
   };
 
   const handleEditTag = (tagId: number) => {
+    if(!validateForm) return
     const tagToEdit = items.find((tag) => tag.id === tagId);
     if (tagToEdit) {
       // If tag has a verified business
@@ -324,7 +354,7 @@ export default function TagManager() {
         autoScroll={false}
       >
         <SortableContext
-          items={items.map((t) => t.id)}
+          items={items.map((t) => t.id!)}
           strategy={verticalListSortingStrategy}
         >
           <div className="space-y-2">
@@ -356,6 +386,7 @@ export default function TagManager() {
                   setShowSearchResults(true);
                 }
               }}
+              required={true}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
             
@@ -403,6 +434,7 @@ export default function TagManager() {
               onChange={(e) => setInnerTagInput(e.target.value)}
               onBlur={handleAddInnerTag}
               onKeyDown={handleInnerTagKeyDown}
+               required={true}
               className="px-4 py-2 border-2 rounded-md min-w-[150px]"
             />
           </div>
@@ -410,10 +442,11 @@ export default function TagManager() {
           {/* Notes */}
           <input
             type="text"
-            placeholder="Input quick notes (max 150 chars)"
+            placeholder="Input quick notes (max 60 chars)"
             value={notesInput}
             onChange={(e) => setNotesInput(e.target.value)}
-            maxLength={150}
+            maxLength={60}
+            required={true}
             className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
 

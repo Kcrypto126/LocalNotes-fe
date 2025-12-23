@@ -8,7 +8,7 @@ interface GridProps {
 const CardGrid: React.FC<GridProps> = ({ 
   children, 
   columns = 3, 
-  gap = 6, 
+  gap = 4, 
   viewMode 
 }) => {
   // Grid classes for different view modes

@@ -137,3 +137,7 @@ font-family: "Satoshi", sans-serif;
   width: 100%;
   height: 100%;
 }
+
+@theme{
+  --breakpoint-3xl : 120rem
+}

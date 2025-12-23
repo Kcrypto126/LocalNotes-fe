@@ -13,17 +13,19 @@ import img10 from "~/assets/images/picture-ten.png";
 import mouse from "~/assets/icons/follow-mouse.svg";
 import activeMouse from "~/assets/icons/follow-mouse-active.svg";
 import Feed from "~/assets/images/Feed.png";
-import "./animation.css"; // your CSS from above
+import "./animation.css";
 
-const ImageGridAnimation: React.FC = () => {
-  //   const containerRef = useRef<HTMLDivElement>(null);
+interface animationProps{
+  animationActive:boolean
+}
+
+const ImageGridAnimation: React.FC<animationProps> = (animationActive: animationProps) => {
   const [active, setActive] = useState(false);
   const containerRef = useRef(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const iconRef = useRef(null);
   const g1Ref = useRef(null);
   const feedRef = useRef(null);
-  const [isAnimated, setIsAnimated] = useState(false);
   const [isMouseActive, setIsMouseActive] = useState(false);
 
   useEffect(() => {
@@ -32,7 +34,7 @@ const ImageGridAnimation: React.FC = () => {
         timelineRef.current.kill();
       }
 
-      if (active) {
+      if (animationActive) {
         // Create timeline for activation
         const tl = gsap.timeline();
         timelineRef.current = tl;
@@ -322,15 +324,11 @@ const ImageGridAnimation: React.FC = () => {
         timelineRef.current.kill();
       }
     };
-  }, [active]);
+  }, [animationActive]);
   return (
     <div
-      className="relative w-full min-h-screen items-center overflow-hidden hidden lg:flex"
-      onMouseEnter={() =>
-        setTimeout(() => {
-          setActive(true);
-        }, 700)
-      }
+      className="relative w-full min-h-screen max-h-[900px] 3xl:min-h-fit items-center overflow-hidden hidden xl:flex"
+
     >
       <div
         ref={iconRef}
@@ -343,17 +341,17 @@ const ImageGridAnimation: React.FC = () => {
       >
         <img src={isMouseActive ? activeMouse : mouse} alt="" />
       </div>
-      <div className={`ml-auto ${active ? "mr-10" : "mr-32"}`}>
+      <div className={`ml-auto ${animationActive ? "mr-10" : "mr-32"}`}>
         <div
           ref={containerRef}
-          className={`${active ? "mansory-active" : "mansory"} transition-all ease-in-out duration-700`}
+          className={`${animationActive ? "mansory-animationActive" : "mansory"} transition-all ease-in-out duration-700`}
           style={{
             opacity: 1,
             display: "grid",
             gridTemplateColumns: "1fr 1fr 1fr 1.5fr",
             gridTemplateRows: "1fr 1fr 1fr",
-            maxHeight: active ? "650px" : "436px",
-            gridTemplateAreas: active
+            maxHeight: animationActive ? "650px" : "436px",
+            gridTemplateAreas: animationActive
               ? `"left-image first-middle-image second-middle-image end-image"
          "left-image first-middle-image second-middle-image end-image"
          "left-image first-middle-image second-middle-image end-image"`
@@ -372,7 +370,7 @@ const ImageGridAnimation: React.FC = () => {
             {/* Overlay */}
             <div
               id="g1-overlay"
-              className="absolute top-[3.5px] left-[4px] w-[120px] h-[178.9px] bg-white/65 flex items-center justify-center rounded-md opacity-0 pointer-events-none"
+              className="absolute top-[3.5px] left- w-[120px] h-[178.9px] bg-white/65 flex items-center justify-center rounded-md opacity-0 pointer-events-none"
             >
               <button className="bg-white text-primary px-4 py-2 rounded-lg shadow-md font-semibold hover:bg-gray-100">
                 Follow
@@ -422,7 +420,7 @@ const ImageGridAnimation: React.FC = () => {
             style={{
               gridArea: "left-image",
               opacity: 0,
-              marginTop: active ? "160%" : "0%",
+              marginTop: animationActive ? "160%" : "0%",
             }}
           />
           <img
@@ -432,10 +430,10 @@ const ImageGridAnimation: React.FC = () => {
             style={{
               gridArea: "second-middle-image",
               opacity: 0,
-              alignSelf: active ? "center" : "normal",
-              marginTop: active ? "195%" : "0%",
-              justifySelf: active ? "start" : "normal",
-              marginLeft: active ? "-20%" : "0%",
+              alignSelf: animationActive ? "center" : "normal",
+              marginTop: animationActive ? "195%" : "0%",
+              justifySelf: animationActive ? "start" : "normal",
+              marginLeft: animationActive ? "-20%" : "0%",
             }}
           />
           <img
@@ -445,7 +443,7 @@ const ImageGridAnimation: React.FC = () => {
             style={{
               gridArea: "first-middle-image",
               opacity: 0,
-              alignSelf: active ? "start" : "normal",
+              alignSelf: animationActive ? "start" : "normal",
             }}
           />
         </div>
