@@ -93,8 +93,8 @@ const ColorPersonalityQuiz = ({ open, onClose }: ColorPersonalityQuizProps) => {
     
     allQuestions.forEach((q) => {
       const value = answers[q.id] ?? 50;
-      const leftPercent = value;
-      const rightPercent = 100 - value;
+      const leftPercent = 100 - value;
+      const rightPercent = value;
       
       colorCounts[q.leftColor] = (colorCounts[q.leftColor] || 0) + leftPercent;
       colorCounts[q.rightColor] = (colorCounts[q.rightColor] || 0) + rightPercent;

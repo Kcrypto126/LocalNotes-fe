@@ -211,26 +211,6 @@ export default function TagManager() {
     enqueueSnackbar("Business name is required", { variant: "error" });
     return false;
   }
-
-  // if (!selectedBusiness?.id) {
-  //   enqueueSnackbar("Please select a verified business from the list", {
-  //     variant: "error",
-  //   });
-  //   return false;
-  // }
-
-  if (innerTags.length === 0) {
-    enqueueSnackbar("Please add at least one inner tag", {
-      variant: "error",
-    });
-    return false;
-  }
-
-  if (!notesInput.trim()) {
-    enqueueSnackbar("Notes cannot be empty", { variant: "error" });
-    return false;
-  }
-
   return true;
 };
 
@@ -378,7 +358,7 @@ export default function TagManager() {
           <div className="relative w-48" ref={searchInputRef}>
             <input
               type="text"
-              placeholder="Search business..."
+              placeholder="Name"
               value={nameInput}
               onChange={handleInputChange}
               onFocus={() => {
@@ -429,7 +409,7 @@ export default function TagManager() {
             </div>
             <input
               type="text"
-              placeholder="Add inner tags..."
+              placeholder="Add tags..."
               value={innerTagInput}
               onChange={(e) => setInnerTagInput(e.target.value)}
               onBlur={handleAddInnerTag}

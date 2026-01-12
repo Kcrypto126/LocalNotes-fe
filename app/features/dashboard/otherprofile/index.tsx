@@ -304,6 +304,7 @@ const ProfilePage: React.FC = () => {
                     key={card.id}
                     title={card.name}
                     id={card.id}
+                    tags={card.items}
                     published_at={card.published_at}
                     description={card.notes}
                     reactions={card.likes}

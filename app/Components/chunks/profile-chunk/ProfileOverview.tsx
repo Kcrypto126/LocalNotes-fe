@@ -59,8 +59,8 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </div>
 
       {/* Stats */}
-      <div className="flex items-center justify-between  mt-6 text-gray-700">
-        <div className="flex items-center, justify-between gap-6">
+      <div className="flex items-center justify-between flex-wrap mt-6 text-gray-700">
+        <div className="flex items-center flex-wrap justify-between gap-6">
         <div className="flex items-center gap-2">
           <Icon icon="mdi:view-list" width={18} height={18} />
           <span className="font-semibold">{lists}</span>

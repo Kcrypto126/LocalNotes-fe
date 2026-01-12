@@ -282,26 +282,23 @@ const SearchList = () => {
 
   return (
     <div className="">
-      <div className="bg-light py-8 px-4 relative flex items-center justify-center h-[196px]">
-        {/* Search Bar */}
+      <div className="bg-light py-8 px-4 relative flex items-center justify-center h-fit lg:h-[196px]">
         <img
           src={bg}
           alt=""
-          height={196}
-          className="absolute top-0 right-0 h-[196px]"
+          className="absolute top-0 right-0 hidden lg:block h-[196px]"
         />
         <img
           src={reversed}
           alt=""
-          height={196}
-          className="absolute top-0 left-0 h-[196px]"
+          className="absolute top-0 left-0 hidden lg:block h-[196px]"
         />
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mx-auto w-full max-w-6xl">
+        <div className="bg-white rounded-md lg:rounded-2xl shadow-sm border border-gray-200 overflow-hidden mx-auto w-full lg:max-w-6xl">
           <div className="flex items-center">
-            <div className="flex items-center flex-1 px-6 py-4">
+            <div className="flex items-center flex-1 px-2 py-2.5 lg:px-6 lg:py-4">
               <Icon
                 icon="ph:magnifying-glass"
-                className="w-6 h-6 text-gray-400 mr-3"
+                className="w-3 h-3 lg:w-6 lg:h-6 text-gray-400 mr-1.5 lg:mr-3"
               />
               <input
                 type="text"
@@ -309,14 +306,14 @@ const SearchList = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Search for lists, lists, users, businesses ..."
-                className="flex-1 outline-none text-gray-700 placeholder-gray-400"
+                className="flex-1 outline-none text-sm lg:text-base text-gray-700 placeholder-gray-400"
               />
               {searchQuery && (
                 <button
                   onClick={handleClearSearch}
-                  className="ml-2 p-1 text-gray-400 hover:text-gray-600"
+                  className="ml-1 lg:ml-2 p-1 text-gray-400 hover:text-gray-600"
                 >
-                  <Icon icon="ph:x" className="w-4 h-4" />
+                  <Icon icon="ph:x" className="w-3 h-3 lg:w-4 lg:h-4" />
                 </button>
               )}
             </div>
@@ -324,10 +321,10 @@ const SearchList = () => {
             <div className="relative border-l border-gray-200">
               <button
                 onClick={() => setShowSearchByDropdown(!showSearchByDropdown)}
-                className="flex items-center gap-2 px-6 py-4 text-gray-700 hover:bg-gray-50"
+                className="flex items-center gap-1 lg:gap-2 px-2 py-2.5 lg:px-6 lg:py-4 text-gray-700 hover:bg-gray-50"
               >
-                <span className="font-medium">Search By</span>
-                <Icon icon="ph:caret-down" className="w-5 h-5" />
+                <span className="font-medium text-xs lg:text-base text-nowrap">Search By</span>
+                <Icon icon="ph:caret-down" className="w-3 lg:w-5 h-3 lg:h-5" />
               </button>
 
               {showSearchByDropdown && (
@@ -358,25 +355,23 @@ const SearchList = () => {
                 isLoading || !searchQuery.trim()
                   ? "bg-orange-300 cursor-not-allowed"
                   : "bg-orange-500 hover:bg-orange-600"
-              } text-white px-8 py-4 flex items-center gap-2 font-medium transition-colors`}
+              } text-white px-2 py-2 lg:px-8 lg:py-4 flex items-center gap-1 lg:gap-2 font-medium transition-colors`}
             >
               {isLoading ? (
                 <>
-                  <Icon icon="ph:spinner" className="w-5 h-5 animate-spin" />
-                  <span>Searching...</span>
+                  <Icon icon="ph:spinner" className="w-3 h-3 lg:w-5 lg:h-5 animate-spin" />
+                  <span className="text-xs lg:text-base">Searching...</span>
                 </>
               ) : (
                 <>
-                  <span>Search</span>
-                  <Icon icon="ph:magnifying-glass-bold" className="w-5 h-5" />
+                  <span className="text-xs lg:text-base">Search</span>
+                  <Icon icon="ph:magnifying-glass-bold" className="w-3 h-3 lg:w-5 lg:h-5" />
                 </>
               )}
             </button>
           </div>
         </div>
       </div>
-
-      {/* Loading State */}
       {isLoading && (
         <div className="flex flex-col items-center justify-center py-20">
           <div className="flex items-center gap-3">
@@ -386,8 +381,6 @@ const SearchList = () => {
           <p className="text-gray-500 mt-2">Please wait while we find your results</p>
         </div>
       )}
-
-      {/* Error State */}
       {error && !isLoading && (
         <div className="flex flex-col items-center justify-center py-20 px-4">
           <Icon icon="ph:warning-circle" className="w-16 h-16 text-red-500 mb-4" />
@@ -407,10 +400,10 @@ const SearchList = () => {
         <div className="px-[3%] mt-10">
           {/* Header with clear search option */}
           <div className="mb-6">
-            <div className="flex items-start justify-between mb-2">
-              <div className="flex items-center gap-4">
+            <div className="flex flex-col lg:flex-row items-start justify-between mb-2">
+              <div className="flex items-start lg:items-center gap-4">
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2 madimi-one-regular">
+                  <h1 className="text-lg lg:text-3xl font-bold text-gray-900 mb-2 madimi-one-regular">
                     RESULTS ({length})
                   </h1>
                   <p className="text-gray-500">
@@ -420,18 +413,18 @@ const SearchList = () => {
                 {hasSearched && (
                   <button
                     onClick={handleClearSearch}
-                    className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 text-sm"
+                    className="flex items-center gap-2 py-2 px-2 lg:px-4  text-xs lg:text-base text-nowrap bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
                   >
                     <Icon icon="ph:x" className="w-4 h-4" />
                     Clear Search
                   </button>
                 )}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-md:mt-3">
                 {showFilters && (
                   <button
                     onClick={() => setShowFilters(false)}
-                    className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                    className="flex items-center gap-2 px-2 lg:px-4 py-2 text-xs lg:text-base bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
                   >
                     <Icon icon="ph:x" className="w-4 h-4" />
                     Clear Filters
@@ -440,7 +433,7 @@ const SearchList = () => {
                 {!showFilters && (
                   <button
                     onClick={() => setShowFilters(true)}
-                    className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                    className="flex items-center gap-2 px-2 lg:px-4 py-2 text-xs lg:text-base bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
                   >
                     <Icon icon="ph:funnel" className="w-4 h-4" />
                     Filter Results
@@ -448,7 +441,7 @@ const SearchList = () => {
                 )}
                 <button
                   onClick={toggleMapView}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
+                  className={`flex items-center gap-2  px-2 lg:px-4 py-2 text-xs lg:text-base rounded-lg font-medium transition-colors ${
                     showMapView
                       ? "bg-orange-600 text-white hover:bg-orange-700"
                       : "bg-orange-500 text-white hover:bg-orange-600"
@@ -460,7 +453,7 @@ const SearchList = () => {
                   />
                   {showMapView ? "List View" : "Map View"}
                 </button>
-                <button className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg" onClick={()=> navigate(PATHS.DASHBOARD.SMARTPICKS.url)}>
+                <button className="flex items-center gap-2  px-2 lg:px-4 py-2 text-xs lg:text-base bg-black text-white rounded-lg" onClick={()=> navigate(PATHS.DASHBOARD.SMARTPICKS.url)}>
                   <Icon icon="ph:sparkle" className="w-4 h-4" />
                   Try Smart Picks
                 </button>
@@ -564,6 +557,7 @@ const SearchList = () => {
                     is_saved={card.is_saved}
                     account={card.account}
                     category={card.category}
+                    tags= {card.items}
                     personality_color={card.personality_color}
                   />
                 ))}
@@ -588,6 +582,7 @@ const SearchList = () => {
                   is_saved={card.is_saved}
                   account={card.account}
                   category={card.category}
+                  tags={card.items}
                   personality_color={card.personality_color}
                 />
               ))}
@@ -595,8 +590,7 @@ const SearchList = () => {
           )}
         </div>
       ) : !isLoading && !error && !hasSearched ? (
-        /* Empty State - Before Search */
-        <div className="flex flex-col items-center justify-center py-20">
+        <div className="flex flex-col items-center justify-center py-10 lg:py-20">
           {/* <Icon icon="ph:magnifying-glass" className="w-24 h-24 text-gray-300 mb-4" />
           <h3 className="text-xl font-semibold text-gray-700 mb-2">Start Your Search</h3>
           <p className="text-gray-500">Enter a search term and click Search to see results</p> */}

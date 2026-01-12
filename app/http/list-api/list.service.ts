@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem, Category } from "./types";
+import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem, Category, userListDTO } from "./types";
 
 class ListService extends AppHttpService{
     constructor() {
@@ -14,10 +14,11 @@ class ListService extends AppHttpService{
       
       })
     }
-     async fetchUserLists(userId:string){
+     async fetchUserLists(dto:userListDTO){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
-        path:`/accounts/${userId}`,
+        path:`/accounts/${dto.userId}`,
+        query:dto,
       
       })
     }
@@ -37,6 +38,27 @@ class ListService extends AppHttpService{
       return await this.SendRequest<ListItemDAO[]>({
         method:"post",
         path:`/${listId}/pin`,
+      
+      })
+    }    
+    async updateLists(listId:string){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"patch",
+        path:`/${listId}`,
+      
+      })
+    } 
+    async retrieveList(listId:string){
+      return await this.SendRequest<ListItemDAO>({
+        method:"get",
+        path:`/${listId}`,
+      
+      })
+    }   
+    async deleteList(listId:string){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"delete",
+        path:`/${listId}`,
       
       })
     }
@@ -62,6 +84,12 @@ class ListService extends AppHttpService{
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
         path:"/trending-lists",
+      })
+    }
+    async fetchTopLists(){
+      return await this.SendRequest<ListItemDAO[]>({
+        method:"get",
+        path:"/top-creators-lists",
       })
     }
     async fetchCommunityPicks(){

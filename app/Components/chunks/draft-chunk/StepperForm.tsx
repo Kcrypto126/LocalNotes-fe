@@ -52,6 +52,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [isSearching, setIsSearching] = useState<boolean>(false);
   const [showSearchResults, setShowSearchResults] = useState<boolean>(false);
   const [selectedUsers, setSelectedUsers] = useState<searchUserDAO[]>([]);
+  const [draftLoading, setDraftLoading] = useState(false);
   const searchInputRef = React.useRef<HTMLDivElement>(null);
 
 
@@ -61,7 +62,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
     return business?.name || "";
   };
 
-  const { register, formState, control, watch } = useForm<FormValues>({
+  const { register, formState, control, watch, getValues } = useForm<FormValues>({
     defaultValues: {
       name: stepOneData.name,
       category: stepOneData.category.name,
@@ -75,7 +76,14 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   });
 
   const [notes, setNotesState] = useState(stepOneData.notes);
-
+    const draftPayload = {
+      items: stepOneData.items,
+      name: stepOneData.name,
+      category: stepOneData.category.id,
+      location: stepOneData.location,
+      notes: stepOneData.notes,
+      status:"Draft",
+    };
   const formatLocation = (location: any) => {
     const parts = [location.city, location.region, location.country].filter(
       Boolean
@@ -270,6 +278,15 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
             <button
               type="button"
               className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+         onClick={() => {
+    const currentValues = getValues(); 
+    setStepOneData({ name: currentValues.name });
+    const updatedPayload = {
+      ...draftPayload,
+      name: currentValues.name
+    };
+    h.publish(updatedPayload);
+  }}
             >
               Save Draft
             </button>
@@ -315,7 +332,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const Step2 = () => {
     const h = useDraft();
     const { stepOneData } = useListStore();
-    const { user } = useUserStore();
+      const [draftLoading, setDraftLoading] = useState(false);
 
     function getSharedOption(shareOption: string) {
       switch (shareOption) {
@@ -341,7 +358,19 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
       privacy: getSharedOption(stepOneData.shareOption),
       others_can_share: stepOneData.allowShare,
       others_can_comment: stepOneData.allowComments,
-      is_published: true,
+      status:"Published",
+      shared_with: stepOneData.specificUsers,
+    };
+    const draftPayload = {
+      items: stepOneData.items,
+      name: stepOneData.name,
+      category: stepOneData.category.id,
+      location: stepOneData.location,
+      notes: stepOneData.notes,
+      privacy: getSharedOption(stepOneData.shareOption),
+      others_can_share: stepOneData.allowShare,
+      others_can_comment: stepOneData.allowComments,
+      status:"Draft",
       shared_with: stepOneData.specificUsers,
     };
     const isSpecificPeople = watch("shareOption") === "Share with Specific People";
@@ -542,8 +571,12 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
             <button
               type="button"
               className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              onClick={() => {
+                setDraftLoading(true)
+                h.publish(draftPayload);
+              }}
             >
-              Save Draft
+               {draftLoading === true ? "Saving Draft" : "Save Draft"}
             </button>
             <button
               type="submit"

@@ -6,8 +6,9 @@ import useEngagement from './useEngagementCard';
 import { PATHS } from '~/router/path';
 import { useNavigate } from 'react-router';
 import UiButton from '~/Components/UI/UiButton';
+import { useUserStore } from '~/stores/UserStore';
 
-// Dropdown Component
+
 interface DropdownProps {
   label: string;
   value: string;
@@ -30,10 +31,15 @@ const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
 
 const MyFavoritesDashboard: React.FC = () => {
   const navigate = useNavigate()
+  const {user} = useUserStore()
+  const id = user?.id
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [pinnedLoading, setPinnedLoading] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(['1', '2', '3']);
-  const {list, isLoading, error} = useEngagement()
+  const {list, isLoading, error} = useEngagement({
+    userId:id || "",
+    status:""
+  })
 
 if (isLoading) {
     return (
@@ -142,6 +148,7 @@ if (isLoading) {
               is_saved={card.is_saved}
               account={card.account}
               category={card.category}
+              tags={card.items}
               isLoading={pinnedLoading === card.id}
               is_followed={card.account_is_followed}
               personality_color={card.personality_color}

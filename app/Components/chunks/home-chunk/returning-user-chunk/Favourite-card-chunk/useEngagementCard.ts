@@ -1,13 +1,15 @@
+import type { userListDTO } from './../../../../../http/list-api/types';
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
 
 
-const useEngagement = () => {         
+
+const useEngagement = (dto:userListDTO) => {         
   const {data:list, isLoading, error} = useSWR(
-    "listService.fetchList" + 1,
+    "listService.fetchUsersLists" + 1,
     SWRFetcher(()=>
-    listService.fetchLists())
+    listService.fetchUserLists(dto))
   )
   if(list){
     console.log(list.data)

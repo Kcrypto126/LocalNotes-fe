@@ -13,6 +13,7 @@ import UserCard from "./UserCard";
 import { useSimilarUsers } from "./useProfileList";
 import { useUserStore } from "~/stores/UserStore";
 import SimilarListCard from "~/Components/UI/SimilarListCard";
+import type { ListItemDAO } from "~/http/list-api/types";
 
 // Dropdown Component
 interface DropdownProps {
@@ -25,10 +26,10 @@ interface DropdownProps {
 const Dropdown: React.FC<DropdownProps> = ({ label, value, icon }) => {
   return (
     <div className="relative">
-      <button className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 hover:bg-gray-50">
+      <button className="flex items-center px-2  lg:space-x-2 lg:px-4 py-2 bg-white border border-gray-200 rounded-lg text-xs lg:text-base text-gray-700 hover:bg-gray-50">
         {icon}
         <span>{value}</span>
-        <Icon icon="lucide:chevron-down" className="w-4 h-4" />
+        <Icon icon="lucide:chevron-down" className="w-3 h-3 lg:w-4 lg:h-4" />
       </button>
     </div>
   );
@@ -40,7 +41,8 @@ type TabType =
   | "collaborative"
   | "contributed"
   | "recent"
-  | "shared-with-me";
+  | "shared-with-me"
+  | "draft";
 
 interface Tab {
   id: TabType;
@@ -54,12 +56,13 @@ const ProfileList: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>("my-lists");
   const { followingList, followingListLoading, followingError } =
     useFollowingLists();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const { similarList, similarListLoading } = useSimilarLists();
 
   const tabs: Tab[] = [
     { id: "my-lists", label: "My Lists", icon: "ph:kanban-fill" },
     { id: "saved", label: "Saved Lists", icon: "ph:list-bullets" },
+    { id: "draft", label: "Drafts", icon: "ph:file-dashed-fill" },
     {
       id: "collaborative",
       label: "Collaborative Lists",
@@ -78,191 +81,40 @@ const ProfileList: React.FC = () => {
     },
   ];
 
-  const mockActivityData = [
-    {
-      user: {
-        name: "Zaid",
-        avatar: "Z",
-        time: "4 hours ago",
-        location: "In Paris",
-      },
-      listTitle: "Best Coffee",
-      items: [
-        {
-          id: "1",
-          title: "Close Friends Cafe",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-        {
-          id: "2",
-          title: "Cafe O2",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-        {
-          id: "3",
-          title: "Cafe O3",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-        {
-          id: "4",
-          title: "Cafe O4",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-      ],
-      likes: 1924,
-      shares: 92,
-      likedBy: ["Zaid", "Lynk"],
-    },
-    {
-      user: {
-        name: "Kaytlyn",
-        avatar: "K",
-        time: "4 hours ago",
-        location: "In Paris",
-      },
-      listTitle: "Best Cinema",
-      items: [
-        {
-          id: "1",
-          title: "Close Friends Cafe",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-        {
-          id: "2",
-          title: "Cafe O2",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-      ],
-      likes: 1924,
-      shares: 92,
-      likedBy: ["Zaid", "Lynk"],
-    },
-    {
-      user: {
-        name: "Kaytlyn",
-        avatar: "K",
-        time: "4 hours ago",
-        location: "In Paris",
-      },
-      listTitle: "Best Cinema",
-      items: [
-        {
-          id: "1",
-          title: "Close Friends Cafe",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-        {
-          id: "2",
-          title: "Cafe O2",
-          description:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae placerat velit, id tempor quam. Integer et condimentum turpis. Fusce iaculis augue quam massa consequat. lobortis malesuada turpis viverra. In maximus velit ac lectus sodales eleifend. Donec eget urna...",
-        },
-      ],
-      likes: 1924,
-      shares: 92,
-      likedBy: ["Zaid", "Lynk"],
-    },
-  ];
-
-  const similarListsData = [
-    {
-      id: "similar-1",
-      name: "List of good cafes in Paris",
-      notes:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl...",
-      likes: 201,
-      saves: 99,
-      shared_with: ["user1", "user2"],
-      items: [
-        {
-          id: "5e18e02e-1360-4261-8366-2f9bf304d0a6",
-          business: "0d1e9ad4-4e24-431f-834d-e075b0d2b0fb",
-          tags: [
-            {
-              name: "Fun",
-              id: "57578c78-3518-4c73-b959-ab53cc358ac5",
-            },
-          ],
-          description: "Just checking",
-          account: "418fdf04-1d5c-44a5-8cdb-39ef8a1da899",
-        },
-      ],
-      isPinned: true,
-      is_liked: false,
-      is_saved: false,
-      account: {
-        id: "ew3ffovjconojecwl",
-        name: "Faith Adeyinka",
-        profile_image: null,
-      },
-      location: {
-        city: "Norwich",
-        region: "England",
-        country: "United Kingdom",
-        latitude: 52.628606,
-        longitude: 1.29227,
-      },
-      category: "Coffee",
-      published_at: "2024-01-15",
-    },
-    {
-      id: "similar-2",
-      name: "Famous tourist attractions",
-      notes:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis nisl...",
-      likes: 201,
-      saves: 99,
-      shared_with: ["user3"],
-      items: [
-        {
-          id: "5e18e02e-1360-4261-8366-2f9bf304d0a6",
-          business: "0d1e9ad4-4e24-431f-834d-e075b0d2b0fb",
-          tags: [
-            {
-              name: "Fun",
-              id: "57578c78-3518-4c73-b959-ab53cc358ac5",
-            },
-          ],
-          description: "Just checking",
-          account: "418fdf04-1d5c-44a5-8cdb-39ef8a1da899",
-        },
-      ],
-      isPinned: false,
-      is_liked: false,
-      is_saved: false,
-      account: {
-        id: "ew3ffovjconojecwl",
-        name: "Faith Adeyinka",
-        profile_image: null,
-      },
-      location: {
-        city: "Norwich",
-        region: "England",
-        country: "United Kingdom",
-        latitude: 52.628606,
-        longitude: 1.29227,
-      },
-      category: "Travel",
-      published_at: "2024-01-14",
-    },
-  ];
-
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
     console.log("Active tab:", tabId);
   };
   const { user } = useUserStore();
-  const { list, isLoading, error } = useProfile({ category: activeTab });
   const id = user?.id;
-  const { similarUsers } = useSimilarUsers(id || "");
 
+  const { list, isLoading, error } = useProfile({
+    category: activeTab === "draft" ? "my-lists" : activeTab,
+    dto: {
+      userId: id || "",
+      status: "Published",
+    },
+  });
+
+  const {
+    list: draftList,
+    isLoading: draftLoading,
+    error: draftError,
+  } = useProfile({
+    category: "my-lists",
+    dto: {
+      userId: id || "",
+      status: "Draft",
+    },
+    enabled: activeTab === "draft",
+  });
+
+  const isLoadingState = activeTab === "draft" ? draftLoading : isLoading;
+  const errorState = activeTab === "draft" ? draftError : error;
+  const { similarUsers } = useSimilarUsers(id || "");
+  // const draftList = list?.filter(
+  //   (l: ListItemDAO) => l.status.toLowerCase() !== "published"
+  // );
   console.log("list data:", list);
   console.log("list length:", list?.length);
   console.log("list type:", typeof list);
@@ -272,7 +124,6 @@ const ProfileList: React.FC = () => {
   return (
     <div className="bg-white p-4 pb-8">
       <div>
-        {/* Tabs Section - Always Visible */}
         <div className="border-b border-gray-200 mb-6">
           <div className="flex items-center gap-6 overflow-x-auto">
             {tabs.map((tab) => (
@@ -295,10 +146,8 @@ const ProfileList: React.FC = () => {
             ))}
           </div>
         </div>
-
-        {/* Filters and Controls - Always Visible for all tabs */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col lg:flex-row gap-y-3 lg:items-center justify-between mb-8">
+          <div className="flex flex-wrap items-center space-x-3 lg:space-x-4">
             <span className="text-sm text-gray-600">Filter by:</span>
             <Dropdown
               label="Category"
@@ -334,13 +183,19 @@ const ProfileList: React.FC = () => {
                 onClick={() => setViewMode("grid")}
                 className={`p-3 ${viewMode === "grid" ? "bg-light" : ""}`}
               >
-                <Icon icon="ph:kanban-light" className="w-5 h-5" />
+                <Icon
+                  icon="ph:kanban-light"
+                  className="w-3 h-3 lg:w-5 lg:h-5"
+                />
               </button>
               <button
                 onClick={() => setViewMode("list")}
                 className={`p-3 ${viewMode === "list" ? "bg-light" : ""}`}
               >
-                <Icon icon="ph:list-bullets" className="w-5 h-5" />
+                <Icon
+                  icon="ph:list-bullets"
+                  className="w-3 h-3 lg:w-5 lg:h-5"
+                />
               </button>
             </div>
           </div>
@@ -415,6 +270,7 @@ const ProfileList: React.FC = () => {
                         location={card.location}
                         account={card.account}
                         category={card.category}
+                        tags={card.items}
                         is_followed={card.account_is_followed}
                         personality_color={card.personality_color}
                       />
@@ -448,7 +304,10 @@ const ProfileList: React.FC = () => {
                 <h3 className="font-semibold text-gray-900">
                   Similar Lists You May like
                 </h3>
-                <div className="flex items-center gap-1 text-blue-600 text-sm" onClick={()=> navigate(PATHS.DASHBOARD.SMARTPICKS.url)}>
+                <div
+                  className="flex items-center gap-1 text-blue-600 text-sm"
+                  onClick={() => navigate(PATHS.DASHBOARD.SMARTPICKS.url)}
+                >
                   <Icon icon="ph:magic-wand-fill" className="w-4 h-4" />
                   <span>Smart Pick</span>
                 </div>
@@ -456,7 +315,7 @@ const ProfileList: React.FC = () => {
               <div className="space-y-4 max-h-[500px] overflow-y-auto">
                 <CardGrid columns={1} gap={6}>
                   {similarList?.map((list) => (
-                    <SimilarListCard 
+                    <SimilarListCard
                       id={list.id}
                       name={list.name}
                       metadata={list.metadata}
@@ -469,7 +328,7 @@ const ProfileList: React.FC = () => {
         ) : (
           <>
             {/* Loading State */}
-            {isLoading && (
+            {isLoadingState && (
               <div className="flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-3">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
@@ -479,7 +338,7 @@ const ProfileList: React.FC = () => {
             )}
 
             {/* Error State */}
-            {error && !isLoading && (
+            {errorState && !isLoadingState && (
               <div className="flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-3">
                   <Icon
@@ -500,45 +359,104 @@ const ProfileList: React.FC = () => {
             )}
 
             {/* Empty State */}
-            {!isLoading && !error && (!list || list.length === 0) && (
-              <div className="flex items-center justify-center py-20">
-                <div className="flex flex-col items-center gap-3">
-                  <Icon
-                    icon="ph:folder-open"
-                    className="w-16 h-16 text-gray-300"
-                  />
-                  <p className="text-gray-500 font-medium">No Lists found</p>
-                  <p className="text-gray-400 text-sm">
-                    {activeTab === "my-lists"
-                      ? "Create your first list to get started"
-                      : `No ${tabs.find((t) => t.id === activeTab)?.label.toLowerCase()} available`}
-                  </p>
-                </div>
-              </div>
+            {!isLoadingState && !errorState && (
+              <>
+                {activeTab === "draft" &&
+                  (!draftList || draftList.length === 0) && (
+                    <div className="flex items-center justify-center py-20">
+                      <div className="flex flex-col items-center gap-3">
+                        <Icon
+                          icon="ph:file-dashed"
+                          className="w-16 h-16 text-gray-300"
+                        />
+                        <p className="text-gray-500 font-medium">
+                          No drafts found
+                        </p>
+                        <p className="text-gray-400 text-sm">
+                          Start creating a list and save it as draft to see it
+                          here
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                {/* Other Tabs Empty State */}
+                {activeTab !== "draft" && (!list || list.length === 0) && (
+                  <div className="flex items-center justify-center py-20">
+                    <div className="flex flex-col items-center gap-3">
+                      <Icon
+                        icon="ph:folder-open"
+                        className="w-16 h-16 text-gray-300"
+                      />
+                      <p className="text-gray-500 font-medium">
+                        No Lists found
+                      </p>
+                      <p className="text-gray-400 text-sm">
+                        {activeTab === "my-lists"
+                          ? "Create your first list to get started"
+                          : `No ${tabs.find((t) => t.id === activeTab)?.label.toLowerCase()} available`}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
-            {!isLoading && !error && list && list.length > 0 && (
-              <CardGrid columns={3} gap={6} viewMode={viewMode}>
-                {list.map((card) => (
-                  <ListCard
-                    key={card.id}
-                    title={card.name}
-                    id={card.id}
-                    published_at={card.published_at}
-                    description={card.notes}
-                    reactions={card.likes}
-                    saves={card.saves}
-                    shares={card.shared_with.length}
-                    is_liked={card.is_liked}
-                    is_saved={card.is_saved}
-                    is_pinned={card.isPinned}
-                    location={card.location}
-                    account={card.account}
-                    category={card.category}
-                    is_followed={card.account_is_followed}
-                    personality_color={card.personality_color}
-                  />
-                ))}
-              </CardGrid>
+
+            {/* Content */}
+            {!isLoadingState && !errorState && (
+              <>
+                {activeTab === "draft" && draftList && draftList.length > 0 && (
+                  <CardGrid columns={3} gap={6} viewMode={viewMode}>
+                    {draftList.map((card) => (
+                      <ListCard
+                        key={card.id}
+                        title={card.name}
+                        tags={card.items}
+                        id={card.id}
+                        published_at={card.published_at}
+                        description={card.notes}
+                        reactions={card.likes}
+                        saves={card.saves}
+                        shares={card.shared_with.length}
+                        is_liked={card.is_liked}
+                        is_saved={card.is_saved}
+                        is_pinned={card.isPinned}
+                        location={card.location}
+                        account={card.account}
+                        category={card.category}
+                        is_followed={card.account_is_followed}
+                        personality_color={card.personality_color}
+                      />
+                    ))}
+                  </CardGrid>
+                )}
+
+                {activeTab !== "draft" && list && list.length > 0 && (
+                  <CardGrid columns={3} gap={6} viewMode={viewMode}>
+                    {list.map((card) => (
+                      <ListCard
+                        key={card.id}
+                        title={card.name}
+                        tags={card.items}
+                        id={card.id}
+                        published_at={card.published_at}
+                        description={card.notes}
+                        reactions={card.likes}
+                        saves={card.saves}
+                        shares={card.shared_with.length}
+                        is_liked={card.is_liked}
+                        is_saved={card.is_saved}
+                        is_pinned={card.isPinned}
+                        location={card.location}
+                        account={card.account}
+                        category={card.category}
+                        is_followed={card.account_is_followed}
+                        personality_color={card.personality_color}
+                      />
+                    ))}
+                  </CardGrid>
+                )}
+              </>
             )}
           </>
         )}
