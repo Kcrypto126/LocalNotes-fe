@@ -36,10 +36,7 @@ const MyFavoritesDashboard: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [pinnedLoading, setPinnedLoading] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(['1', '2', '3']);
-  const {list, isLoading, error} = useEngagement({
-    userId:id || "",
-    status:""
-  })
+  const {list, isLoading, error} = useEngagement({status:""})
 
 if (isLoading) {
     return (
@@ -137,7 +134,7 @@ if (isLoading) {
               key={card.id}
               title={card.name}
               id={card.id}
-              published_at={card.published_at}
+              published_at={card.created_at}
               description={card.notes}
               reactions={card.likes}
               saves={card.saves}

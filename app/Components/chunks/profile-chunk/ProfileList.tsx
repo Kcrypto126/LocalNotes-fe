@@ -91,7 +91,6 @@ const ProfileList: React.FC = () => {
   const { list, isLoading, error } = useProfile({
     category: activeTab === "draft" ? "my-lists" : activeTab,
     dto: {
-      userId: id || "",
       status: "Published",
     },
   });
@@ -103,7 +102,6 @@ const ProfileList: React.FC = () => {
   } = useProfile({
     category: "my-lists",
     dto: {
-      userId: id || "",
       status: "Draft",
     },
     enabled: activeTab === "draft",
@@ -259,7 +257,7 @@ const ProfileList: React.FC = () => {
                         key={card.id}
                         title={card.name}
                         id={card.id}
-                        published_at={card.published_at}
+                        published_at={card.created_at}
                         description={card.notes}
                         reactions={card.likes}
                         saves={card.saves}
@@ -413,7 +411,7 @@ const ProfileList: React.FC = () => {
                         title={card.name}
                         tags={card.items}
                         id={card.id}
-                        published_at={card.published_at}
+                        published_at={card.created_at}
                         description={card.notes}
                         reactions={card.likes}
                         saves={card.saves}
@@ -439,7 +437,7 @@ const ProfileList: React.FC = () => {
                         title={card.name}
                         tags={card.items}
                         id={card.id}
-                        published_at={card.published_at}
+                        published_at={card.created_at}
                         description={card.notes}
                         reactions={card.likes}
                         saves={card.saves}

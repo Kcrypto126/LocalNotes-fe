@@ -12,8 +12,8 @@ export type signInDTO={
 }
 
 export type resetDTO={
-uid: string;
-token:string;
+  email:string;
+  otp_code:string;
 new_password:string;
 }
 
@@ -22,7 +22,10 @@ message:string;
 success:boolean;
 data:null;
 }
-
+export interface verifyDTO{
+  email:string;
+  otp_code:string;
+}
 export type signInDAO ={
     name:string;
     email:string;

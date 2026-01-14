@@ -29,7 +29,6 @@ const ProfilePage: React.FC = () => {
         setLoading(true);
         setError(null);
 
-        // Fetch profile data
         const profileResponse = id
           ? await accountServices.fetchOtherUser(id)
           : await accountServices.fetchUser();
@@ -42,10 +41,9 @@ const ProfilePage: React.FC = () => {
           );
         }
 
-        // Fetch user lists
         const listsResponse = id
-          ? await listService.fetchUserLists(id)
-          : await listService.fetchLists();
+          ? await listService.fetchUserLists({userId:id})
+          : await listService.fetchLists({status:""});
 
         if (Array.isArray(listsResponse.data?.data)) {
           setLists(listsResponse?.data?.data);
@@ -305,7 +303,7 @@ const ProfilePage: React.FC = () => {
                     title={card.name}
                     id={card.id}
                     tags={card.items}
-                    published_at={card.published_at}
+                    published_at={card.created_at}
                     description={card.notes}
                     reactions={card.likes}
                     saves={card.saves}

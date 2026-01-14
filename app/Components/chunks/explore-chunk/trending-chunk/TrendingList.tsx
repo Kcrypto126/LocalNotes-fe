@@ -73,7 +73,7 @@ const TrendingLists = () => {
                   key={card.id}
                   title={card.name}
                   id={card.id}
-                  published_at={card.published_at}
+                  published_at={card.created_at}
                   description={card.notes}
                   reactions={card.likes}
                   saves={card.saves}

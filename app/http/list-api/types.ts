@@ -115,6 +115,9 @@ export interface listDTO{
 }
 export interface userListDTO{
   userId:string;
+}
+
+export interface listedDTO{
   status:string;
 }
 export type communityPickItem = {

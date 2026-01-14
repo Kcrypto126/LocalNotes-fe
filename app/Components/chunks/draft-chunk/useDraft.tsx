@@ -11,6 +11,8 @@ import { useListStore } from "~/stores/listStore";
 export function useDraft() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [draftLoading, setDraftLoading] = useState(false);
+  const [draftSuccess, setDraftSuccess] = useState(false);
   const h = useListStore()
   const publish = async (dto: CreateListDTO) => {
     setLoading(true);
@@ -29,6 +31,29 @@ export function useDraft() {
     if (data) {
       h.setSuccess(true)
       setLoading(false);
+      h.resetStepOneData()
+    }
+    console.log(success, loading, "Second one");
+    setLoading(false);
+    return { data: data?.data ?? null };
+  };
+   const createDraft = async (dto: CreateListDTO) => {
+    setDraftLoading(true);
+    const { data, error } = await listService.createList(dto);
+    if (error) {
+      console.log(error.message);
+      setDraftSuccess(false);
+      setDraftLoading(false);
+      console.log(success, loading);
+      enqueueSnackbar({
+        variant: "error",
+        message: error?.message,
+      });
+      return { error };
+    }
+    if (data) {
+      h.setDraftSuccess(true)
+      setDraftLoading(false);
       h.resetStepOneData()
     }
     console.log(success, loading, "Second one");
@@ -54,6 +79,8 @@ export function useDraft() {
     publish,
     loading,
     success,
+    createDraft,
+    draftLoading,
     business: businesses?.data,
     isLoading,
     categories: categories?.data,

@@ -1,4 +1,4 @@
-import type { userListDTO } from './../../../http/list-api/types';
+import type { listedDTO, userListDTO } from './../../../http/list-api/types';
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
@@ -6,22 +6,21 @@ import recommendationsService from "~/http/recommendations-api/recommendations.s
 
 interface UseProfileParams {
   category?: string;
-  dto: userListDTO;
+  dto: listedDTO;
   enabled?: boolean; // Add enabled flag for conditional fetching
 }
 
 const useProfile = ({ category = "my-lists", dto, enabled = true }: UseProfileParams) => {
   const isDraftsOrMyLists = category === "my-lists" || category === "draft";
   
-  // Fixed: Properly serialize dto object for key
   const key = enabled 
     ? (isDraftsOrMyLists 
-        ? ['listService', 'fetchUserLists', dto.userId, dto.status] 
+        ? ['listService', 'fetchLists', dto] 
         : ['listService', 'otherLists', category])
     : null; // Disable fetching when enabled is false
 
   const fetchFunction = isDraftsOrMyLists
-    ? () => listService.fetchUserLists(dto)
+    ? () => listService.fetchLists(dto)
     : () => listService.fetchOtherLists({ category });
 
   const { data: list, isLoading, error } = useSWR(

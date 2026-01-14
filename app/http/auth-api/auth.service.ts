@@ -1,5 +1,5 @@
 import { PublicHttpService } from "..";
-import type{ signUpDTO, signInDTO, signInDAO, resetDTO, resetDAO } from "./types";
+import type{ signUpDTO, signInDTO, signInDAO, resetDTO, resetDAO, verifyDTO } from "./types";
 
 class SignUpService extends PublicHttpService{
     constructor() {
@@ -8,7 +8,7 @@ class SignUpService extends PublicHttpService{
     });
   }
     async SignUp(dto: signUpDTO) {
-    return await this.SendRequest<signInDAO>({
+    return await this.SendRequest({
       method: "post",
       path: "/register",
       body: dto,
@@ -37,10 +37,30 @@ class SignUpService extends PublicHttpService{
       body: dto,
     });
   }
+  async resentOtp(dto:{email:string}) {
+    return await this.SendRequest<resetDAO>({
+      method: "post",
+      path: "/resend-otp",
+      body: dto,
+    });
+  }
   async ResetPassword(dto: resetDTO) {
   return await this.SendRequest<resetDAO>({
     method: "post",
     path: "/password-reset/confirm",
+    body: dto,
+  }); }
+  async VerifyEmail(dto: verifyDTO) {
+  return await this.SendRequest({
+    method: "post",
+    path: "/password-reset/verify-otp",
+    body: dto,
+  });
+}
+  async VerifyRegistrationEmail(dto: verifyDTO) {
+  return await this.SendRequest<signInDAO>({
+    method: "post",
+    path: "/verify-registration",
     body: dto,
   });
 }

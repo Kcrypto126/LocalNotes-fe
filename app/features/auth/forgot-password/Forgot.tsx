@@ -6,27 +6,71 @@ import { Icon } from "@iconify/react";
 import { Link } from "react-router";
 import { PATHS } from "~/router/path";
 import { useForgotPassword } from "./ùseForgotPassword";
+import OTPInput from "~/Components/form/otp-input/OTPInput";
+import { useUserStore } from "~/stores/UserStore";
+import authService from "~/http/auth-api/auth.service";
+import { enqueueSnackbar } from "notistack";
+import { useNavigate } from "react-router";
 
 function Forgot() {
   const [forgotPasswordStep, setForgotPasswordStep] = useState<"form" | "email-sent">("form");
   const { forgotPassword, loading } = useForgotPassword();
+    const [isVerifying, setIsVerifying] = useState(false);
+  const [verificationError, setVerificationError] = useState("");
+  const {setEmail, setCode} = useUserStore()
+  const navigate = useNavigate()
+  const [resetLoading, setReasendLoading] = useState(false)
 
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, formState, watch } = useForm({
     defaultValues: { email: "" }
   });
-
+  const userEmail = watch("email")
+  
   const handleForgotPasswordSubmit = async (data: any) => {
     try {
       const result = await forgotPassword({ email: data.email });
-      
+      setEmail(userEmail)
       if (!result.error) {
         setForgotPasswordStep("email-sent");
+        
       }
     } catch (error) {
       console.error("Unexpected error:", error);
     }
   };
-
+    const handleResend = async () => {
+      setReasendLoading(true)
+    try {
+      const result = await authService.resentOtp({ email: userEmail });
+      setEmail(userEmail)
+      if (!result.error) {
+        enqueueSnackbar({
+        variant: "success",
+        message: result.data?.message,
+      });
+      setReasendLoading(false)
+      }
+    } catch (error) {
+      console.error("Unexpected error:", error);
+    }
+    setReasendLoading(false)
+  };
+    const handleVerification = async (code: string) => {
+    setIsVerifying(true);
+    setVerificationError("");
+    const response = await authService.VerifyEmail({
+      email:userEmail,
+      otp_code:code
+    })
+    if (response?.data){
+      setIsVerifying(false)
+      setCode(code)
+      navigate(PATHS.RESETPASSWORD.url)
+    } else {
+      setVerificationError("Invalid code. Please try again");
+    }
+    setIsVerifying(false);
+  };
   return (
     <div className="min-h-screen flex justify-between bg-gray-100">
       {/* Left Side: Hero Image */}
@@ -52,11 +96,9 @@ function Forgot() {
         </div>
       </div>
 
-      {/* Right Side: Forgot Password Form */}
       <div className="flex items-center justify-center w-full lg:w-3/5 overflow-hidden">
         <div className="w-full max-w-[506px] flex flex-col justify-center px-4">
-          
-          {/* Forgot Password Form Step */}
+
           {forgotPasswordStep === "form" && (
             <div className="shadow-lg rounded-lg p-10 bg-white">
               <h1 className="text-4xl font-bold text-gray-800 mb-2 madimi-one-regular">Forgot Password?</h1>
@@ -102,25 +144,49 @@ function Forgot() {
             </div>
           )}
 
-          {/* Check Your Email Step */}
           {forgotPasswordStep === "email-sent" && (
-            <div className="shadow-lg rounded-lg p-10 bg-white text-center">
-              <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="shadow-lg rounded-lg p-10 bg-white">
+              <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mb-3">
                 <Icon icon="mdi:email-outline" width="48" height="48" className="text-primary" />
               </div>
-              
-              <h1 className="text-4xl font-bold text-gray-800 mb-4">Check your email</h1>
+              <div>
+              <h1 className="text-4xl font-bold text-gray-800 mb-4">Enter OTP COde</h1>
               <p className="text-gray-500 mb-8">
-                We've sent password reset instructions to your email address.
+                We've sent a 6-digit code to your email <span className="font-bold">{userEmail}</span>.
               </p>
+              <OTPInput
+                value=""
+                onChange={handleVerification}
+                error={!!verificationError}
+              />
 
-              <Link
-                to={PATHS.SIGNIN.url}
-                className="w-full inline-block bg-primary text-white py-3 rounded-md font-semibold hover:bg-green-800 transition-colors mb-6"
+              {verificationError && (
+                <p className="text-sm text-red-600 text-center mb-4">
+                  {verificationError}
+                </p>
+              )}
+
+              <button
+                disabled={isVerifying}
+                className="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mb-4 flex items-center justify-center"
               >
-                Sign In
-              </Link>
+                {isVerifying ? (
+                  <div className="w-6 h-6 border-3 border-white border-t-transparent rounded-full animate-spin"></div>
+                ) : (
+                  "Verify Email"
+                )}
+              </button>
 
+              <p className="text-gray-600 text-sm">
+                Didn't receive code?{" "}
+                <button
+                  onClick={handleResend}
+                  className="text-primary font-medium"
+                >
+                  {resetLoading ? <Icon icon="svg-spinners:ring-resize" className="w-5 h-5 text-orange-300" /> : "Resend"}
+                </button>
+              </p>
+            </div>
               <div className="text-center">
                 <span className="text-gray-600">Back to </span>
                 <Link

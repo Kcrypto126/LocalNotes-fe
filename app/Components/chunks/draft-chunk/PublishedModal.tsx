@@ -2,12 +2,10 @@ import React from "react";
 import published from "~/assets/images/publishedModal.png"
 
 interface PublishedModalProps {
-  isOpen: boolean;
   onClose: () => void;
 }
 
-const PublishedModal: React.FC<PublishedModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+const PublishedModal: React.FC<PublishedModalProps> = ({ onClose }) => {
 
   return (
     <div

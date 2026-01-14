@@ -9,12 +9,14 @@ import { useDraft } from '../../draft-chunk/useDraft'
 import PublishedModal from '../../draft-chunk/PublishedModal'
 import { useUserStore } from '~/stores/UserStore'
 import { useListStore } from '~/stores/listStore'
+import DraftedModal from '../../draft-chunk/DraftModal'
 
 export const ReturningUser = () => {
   const { user } = useUserStore();
-  const { success, setSuccess } = useListStore();
+  const { success, setSuccess, draftSuccess,setDraftSuccess } = useListStore();
   const [openModal, setOpenModal] = useState(false);
   const [showPublishedModal, setShowPublishedModal] = useState(false);
+    const [showDraftedModal, setShowDraftedModal] = useState(false);
 
 
   useEffect(() => {
@@ -30,7 +32,19 @@ export const ReturningUser = () => {
       
       return () => clearTimeout(timer);
     }
-  }, [success, setSuccess]);
+      if (draftSuccess) {
+
+      setOpenModal(false);
+      
+ 
+      setShowDraftedModal(true);
+      const timer = setTimeout(() => {
+        setDraftSuccess(false);
+      }, 3000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [success, setSuccess, draftSuccess, setDraftSuccess]);
 
   const first_name = user?.name.split(" ")[0];
 
@@ -59,10 +73,17 @@ export const ReturningUser = () => {
      
       {showPublishedModal && (
         <PublishedModal
-          isOpen={showPublishedModal}
           onClose={() => {
             setShowPublishedModal(false);
             setSuccess(false); 
+          }}
+        />
+      )}
+      {showDraftedModal && (
+        <DraftedModal
+          onClose={() => {
+            setShowDraftedModal(false);
+            setDraftSuccess(false); 
           }}
         />
       )}
