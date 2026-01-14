@@ -6,6 +6,37 @@ export interface Tag {
   description: string;
   unverified_business?:string;
 }
+
+interface TagDAO {
+  name: string;
+  id: string;
+}
+
+interface UnverifiedBusiness {
+  name: string;
+  id: string;
+}
+export interface BusinessDAO {
+  id: string;
+  name: string;
+  location?: string | null; // Optional
+  status: string;
+  business_type: string;
+  contact_email: string;
+  phone_number?: string; // Optional
+  logo?: string | null; // Optional
+  website?: string;
+  created_at?: string | Date;
+  updated_at?: string | Date;
+}
+export interface Item {
+  id: string;
+  business: BusinessDAO | null;
+  tags: TagDAO[];
+  description: string;
+  account: string;
+  unverified_business: UnverifiedBusiness | null;
+}
 export interface Location {
   city:string;
   region:string;
@@ -24,22 +55,22 @@ export interface Category {
 }
 
 export interface CreateListDTO {
-  name: string;
-  location: Location;
-  category: string;
-  items: Tag[];
-  notes: string;
-  privacy: string;
-  others_can_comment: boolean;
-  others_can_share: boolean;
-  shared_with: string[];
+  name?: string;
+  location?: Location;
+  category?: string;
+  items?: Tag[];
+  notes?: string;
+  privacy?: string;
+  others_can_comment?: boolean;
+  others_can_share?: boolean;
+  shared_with?: string[];
 }
 export interface ListItemDAO {
   id:string;
   name: string;
   location: Location;
   category: string;
-  items: Tag[];
+  items: Item[];
   notes: string;
   privacy: string;
   others_can_comment: boolean;
@@ -61,6 +92,7 @@ export interface ListItemDAO {
   personality_color:{
     [color:string]: number
   }
+  status:string;
   account_is_followed:boolean;
 }
 
@@ -81,7 +113,13 @@ export interface serchDTO{
 export interface listDTO{
   category:string;
 }
+export interface userListDTO{
+  userId:string;
+}
 
+export interface listedDTO{
+  status:string;
+}
 export type communityPickItem = {
   id: string;
   name: string;

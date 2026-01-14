@@ -8,27 +8,34 @@ import { Icon } from "@iconify/react";
 import { Link } from "react-router";
 import { PATHS } from "~/router/path";
 import Logo from "~/assets/Logo.png";
+import { useUserStore } from "~/stores/UserStore";
+import type { resetDTO } from "~/http/auth-api/types";
 
 export default function Reset() {
   const { resetPassword, loading, error, success } = useResetPassword();
-
-  const { register, handleSubmit, setValue, formState } =
+  const {code, email} =useUserStore()
+  const { register, handleSubmit,  formState } =
     useForm<ResetPasswordDto>({
       resolver: zodResolver(ResetPasswordSchema),
     });
 
-  // Extract UID + token
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const uid = params.get("uid") || "";
-    const token = params.get("token") || "";
-
-    setValue("uid", uid);
-    setValue("token", token);
-  }, []);
 
   const onSubmit = (data: ResetPasswordDto) => {
-    resetPassword(data);
+    console.log("Form submitted with data:", data);
+    
+    if (!email || !code) {
+      console.error("Missing email or code");
+      return;
+    }
+
+    const payload: resetDTO = {
+      email: email,
+      otp_code: code,
+      new_password: data.new_password, 
+    };
+    
+    console.log("Payload:", payload);
+     resetPassword(payload);
   };
 
   if (success) {
@@ -132,7 +139,14 @@ export default function Reset() {
             disabled={loading}
             className="w-full bg-orange-500 text-white py-3 rounded-lg"
           >
-            {loading ? "Changing Password..." : "Change Password"}
+            {loading ? (
+              <div className="flex items-center gap-x-3">
+                <Icon icon="eos-icons:loading" width="24" height="24" />
+                Changing Password...
+              </div >
+            ) : (
+              "Change Password"
+            )}
           </button>
         </form>
       </div>

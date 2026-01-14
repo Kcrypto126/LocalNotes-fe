@@ -9,8 +9,6 @@ export const ResetPasswordSchema = z
         message: 'Password should not contain "username"',
       }),
     confirmPassword: z.string(),
-    uid: z.string().min(1, "Invalid reset link"),
-    token: z.string().min(1, "Invalid reset link"),
   })
   .refine((data) => data.new_password === data.confirmPassword, {
     message: "Passwords do not match",

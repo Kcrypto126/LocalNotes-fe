@@ -1,23 +1,31 @@
+import type { listedDTO, userListDTO } from './../../../http/list-api/types';
 import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
 import recommendationsService from "~/http/recommendations-api/recommendations.service";
 
-
 interface UseProfileParams {
   category?: string;
+  dto: listedDTO;
+  enabled?: boolean; // Add enabled flag for conditional fetching
 }
 
-const useProfile = ({ category = "my-lists" }: UseProfileParams = {}) => {
-
-  const fetchFunction = category === "my-lists" 
-    ? () => listService.fetchLists()
-    : () => listService.fetchOtherLists({category}); 
-
+const useProfile = ({ category = "my-lists", dto, enabled = true }: UseProfileParams) => {
+  const isDraftsOrMyLists = category === "my-lists" || category === "draft";
   
+  const key = enabled 
+    ? (isDraftsOrMyLists 
+        ? ['listService', 'fetchLists', dto] 
+        : ['listService', 'otherLists', category])
+    : null; // Disable fetching when enabled is false
+
+  const fetchFunction = isDraftsOrMyLists
+    ? () => listService.fetchLists(dto)
+    : () => listService.fetchOtherLists({ category });
+
   const { data: list, isLoading, error } = useSWR(
-    category ? `listService.${category}` : null, 
-    SWRFetcher(fetchFunction)
+    key,
+    key ? SWRFetcher(fetchFunction) : null
   );
 
   if (list) {
@@ -32,38 +40,54 @@ const useProfile = ({ category = "my-lists" }: UseProfileParams = {}) => {
   };
 };
 
-const useSimilarUsers = (userId:string) =>{
-    const {data, isLoading, error} = useSWR(
-    "recommendationsService.fetchSimilarUsers" + 1,
-    SWRFetcher(()=>
-    recommendationsService.fetchSimilarUsers(userId))
-  )
-  if(data){
-    console.log(data)
-    
+const useSimilarUsers = (userId: string) => {
+  // Fixed: Use userId in key for proper cache management
+  const { data, isLoading, error } = useSWR(
+    userId ? ['recommendationsService', 'fetchSimilarUsers', userId] : null,
+    userId ? SWRFetcher(() => recommendationsService.fetchSimilarUsers(userId)) : null
+  );
+  
+  if (data) {
+    console.log(data);
   }
-  return { similarUsers:data?.data, isLoading, error, };
-}
+  
+  return { 
+    similarUsers: data?.data, 
+    isLoading, 
+    error 
+  };
+};
 
-const useFollowingLists = ()=>{
-  const {data, isLoading, error} = useSWR(
-    "listService.fetchFollowingList" + 1,
-    SWRFetcher(()=>
-    listService.fethFollowingList())
-  )
-  return{followingList:data?.data, followingListLoading:isLoading, followingError:error}
-}
-const useSimilarLists = ()=>{
-  const {data, isLoading, error} = useSWR(
-    "listService.fetchSimilarList" + 1,
-    SWRFetcher(()=>
-    listService.fethSimilarList())
-  )
-    if(data){
-    console.log(data)
-    
+const useFollowingLists = () => {
+  // Fixed: Remove unnecessary " + 1" from key
+  const { data, isLoading, error } = useSWR(
+    ['listService', 'fetchFollowingList'],
+    SWRFetcher(() => listService.fethFollowingList())
+  );
+  
+  return { 
+    followingList: data?.data, 
+    followingListLoading: isLoading, 
+    followingError: error 
+  };
+};
+
+const useSimilarLists = () => {
+  // Fixed: Remove unnecessary " + 1" from key
+  const { data, isLoading, error } = useSWR(
+    ['listService', 'fetchSimilarList'],
+    SWRFetcher(() => listService.fethSimilarList())
+  );
+  
+  if (data) {
+    console.log(data);
   }
-  return{similarList:data?.data, similarListLoading:isLoading, similarError:error}
-}
+  
+  return { 
+    similarList: data?.data, 
+    similarListLoading: isLoading, 
+    similarError: error 
+  };
+};
 
-export {useProfile, useSimilarUsers, useFollowingLists, useSimilarLists};
+export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists };

@@ -1,5 +1,9 @@
 import { Icon } from "@iconify/react";
-import { type Tag, type Location } from "~/http/list-api/types";
+import {
+  type BusinessDAO,
+  type Location,
+  type Item,
+} from "~/http/list-api/types";
 import { useState, useEffect } from "react";
 import listService from "~/http/list-api/list.service";
 import { formatDate } from "~/utils/helpers/ui-helpers";
@@ -31,7 +35,7 @@ interface CardProps {
     [color: string]: number;
   };
   is_followed: boolean;
-  tags?: Tag[];
+  tags?: Item[];
 }
 
 const ListCard: React.FC<CardProps> = ({
@@ -52,7 +56,7 @@ const ListCard: React.FC<CardProps> = ({
   account,
   onPinChange,
   personality_color,
-  tags = [],
+  tags,
 }) => {
   const [pinnedLoading, setPinnedLoading] = useState<string | null>(null);
   const [likeLoading, setLikeLoading] = useState<string | null>(null);
@@ -68,26 +72,21 @@ const ListCard: React.FC<CardProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const isUser = user?.id === account.id;
-  const sortedColors = Object.entries(personality_color).sort(
-    (a: any, b: any) => b[1] - a[1]
-  );
+  // const sortedColors = Object?.entries(personality_color).sort(
+  //   (a: any, b: any) => b[1] - a[1]
+  // );
 
   let cummulative = 0;
-  const gradientStops = Object.entries(personality_color)
-    .map(([color, percentage]) => {
-      const start = cummulative;
-      cummulative += percentage;
-      const end = cummulative;
-      return `${color}`;
-    })
-    .flat();
-  console.log(personality_color);
-  console.log(sortedColors);
-  console.log(gradientStops);
+// line ~80 (where the crash occurs)
+const gradientStops = Object.entries(personality_color || {})   // ← fallback to {}
+  .sort(([, a], [, b]) => b - a)
+  .map(([color]) => color);
 
-  const gradientStyle = {
-    background: `linear-gradient(135deg, ${gradientStops.join(", ")})`,
-  };
+const gradientStyle =
+  gradientStops.length === 0
+    ? { background: '#9ca3af' }               // neutral gray-400
+    : { background: `linear-gradient(135deg, ${gradientStops.join(', ')})` };
+    
   console.log(gradientStyle);
   useEffect(() => {
     setLocalPinnedState(is_pinned);
@@ -188,7 +187,7 @@ const ListCard: React.FC<CardProps> = ({
 
   return (
     <>
-      <div className="bg-white rounded-xl h-fit max-h-[300px] p-6 shadow-sm border border-gray-100 grid grid-rows-[1fr_1.3fr_0.2fr]">
+      <div className="bg-white rounded-xl h-fit max-h-[350px] lg:max-h-[300px] p-6 shadow-sm border border-gray-100 grid grid-rows-[1fr_1.3fr_0.2fr]">
         <div className="flex items-start justify-between mb-2">
           <div className="flex items-start space-x-3">
             <div>
@@ -273,20 +272,20 @@ const ListCard: React.FC<CardProps> = ({
         </div>
 
         <div className="">
-        <div className="mb-2">
-          <div
-            className="w-full h-fit text-gray-600 text-sm mb-2 max-h-[45px] overflow-hidden text-ellipsis line-clamp-1 tiptap-editor"
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
-          <button
-            onClick={openListModal}
-            className="text-blue-500 hover:underline text-sm"
-          >
-            See more...
-          </button>
-        </div>
+          <div className="mb-2">
+            <div
+              className="w-full h-fit text-gray-600 text-sm mb-2 max-h-[45px] overflow-hidden text-ellipsis line-clamp-1 tiptap-editor"
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
+            <button
+              onClick={openListModal}
+              className="text-blue-500 hover:underline text-sm"
+            >
+              See more...
+            </button>
+          </div>
 
-        {/* Stats */}
+          {/* Stats */}
           <div className="border-b border-gray-200 w-full mb-2"></div>
           <div className="flex items-center space-x-6 mb-4 text-sm text-gray-500">
             <div className="flex items-center space-x-2">
@@ -591,20 +590,22 @@ const ListCard: React.FC<CardProps> = ({
                     )}
                   </div>
                 </div>
-
-                {/* Location, Category and Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   <span
-            style={gradientStyle}
-            className="rounded-md py-0.5 text-sm px-3 text-white"
-          >
-            {" "}
-            Personality Color
-          </span>
+                    style={gradientStyle}
+                    className="rounded-md py-0.5 text-sm px-3 text-white"
+                  >
+                    {" "}
+                    Personality Color
+                  </span>
                   <span className="px-3 py0.52 rounded-lg text-sm text-gray-600 bg-gray-100 flex items-center">
                     <Icon icon="ph:map-pin-fill" className="w-4 h-4 mr-2" />
-                    {location.city && `${location.city}, `}
-                    {location.country}
+                    {location !== null && (
+                      <div>
+                        {location?.city && `${location?.city}, `}
+                        {location?.country}
+                      </div>
+                    )}
                   </span>
 
                   {category && (
@@ -616,12 +617,31 @@ const ListCard: React.FC<CardProps> = ({
                   {tags &&
                     tags.length > 0 &&
                     tags.map((tag) => (
-                      <span
+                      <div
                         key={tag.id}
-                        className="px-3 py-0.5 rounded-lg text-sm text-blue-600 bg-blue-50"
+                        className="grid grid-cols-[1fr_1.2fr] items-center justify-between overflow-clip px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg"
                       >
-                        {tag.tags}
-                      </span>
+                        <div className="flex col-span-1 items-center gap-4 mb-2">
+                          <span className="font-medium text-gray-900 mr-4 text-nowrap">
+                            {tag?.business?.name || tag?.unverified_business?.name}
+                          </span>
+                          <div className="flex gap-2 flex-wrap">
+                            {tag?.tags.map((tag) => (
+                              <span
+                                key={tag.id}
+                                className={`px-3 py-1 rounded-md text-sm font-medium text-nowrap`}
+                              >
+                                {tag.name}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="col-span-1 items-center">
+                          <p className="text-sm text-gray-600 text-ellipsis text-wrap text-left w-11/12">
+                            {tag.description}
+                          </p>
+                        </div>
+                      </div>
                     ))}
                 </div>
               </div>

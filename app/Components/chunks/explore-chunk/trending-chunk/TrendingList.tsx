@@ -66,14 +66,14 @@ const TrendingLists = () => {
               <Icon icon="ph:caret-down" className="w-4 h-4" />
             </button>
           </div>
-          <div className="">
+          <div className="w-full">
             <CardGrid columns={3} gap={4}>
               {trendingLists.map((card) => (
                 <ListCard
                   key={card.id}
                   title={card.name}
                   id={card.id}
-                  published_at={card.published_at}
+                  published_at={card.created_at}
                   description={card.notes}
                   reactions={card.likes}
                   saves={card.saves}
@@ -86,6 +86,7 @@ const TrendingLists = () => {
                   // onToggleFavorite={toggleFavorite}
                   location={card.location}
                   category={card.category}
+                  tags={card.items}
                   personality_color={card.personality_color}
                 />
               ))}

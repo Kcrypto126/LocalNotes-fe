@@ -37,5 +37,5 @@ export function useForgotPassword() {
     return {data: data?.data ?? null };
   };
 
-  return { forgotPassword, loading, success,};
+    return { forgotPassword, loading, success};
 }

@@ -62,8 +62,8 @@ const DiscoverySections = () => {
   const displayCreators = creators.length > 0 ? creators : mockCreators;
 
   return (
-    <div className="bg-gray-50 min-h-screen p-6">
-      <div className="mx-auto px-[3%] space-y-8">
+    <div className="bg-gray-50 min-h-screen py-6 px-[3%]">
+      <div className="mx-auto space-y-8">
         <TrendingLists />
         
         {/* Community Pick and Discover New Creators */}
@@ -103,7 +103,7 @@ const DiscoverySections = () => {
                     shares_summary={place.shares_summary}
                     notes={place.notes}
                     name={place.name}
-                    className="w-[49%]" 
+                    className="w-full lg:w-[49%]" 
                   />
                 ))
               ) : (
@@ -147,7 +147,6 @@ const DiscoverySections = () => {
                   <CreatorCardSkeleton />
                 </>
               ) : displayCreators.length > 0 ? (
-                // Actual data or fallback mock data
                 displayCreators.map((creator, index) => (
                   <CreatorCard key={index} {...creator} />
                 ))

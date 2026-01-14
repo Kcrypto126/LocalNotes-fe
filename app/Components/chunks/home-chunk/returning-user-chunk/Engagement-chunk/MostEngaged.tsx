@@ -1,32 +1,27 @@
-import React, { useState } from 'react';
-import EngagementCard from "./EngagementCard"
-import type { EngagementCardProps } from './EngagementCard'; 
-import useEngagement from './useEngagement';
-import { useUserStore } from '~/stores/UserStore';
+import React, { useState } from "react";
+import EngagementCard from "./EngagementCard";
+import type { EngagementCardProps } from "./EngagementCard";
+import { useGetCreators, useTopList, useGetBusiness } from "./useEngagement";
+import { useUserStore } from "~/stores/UserStore";
+import EngagedCreator from "./EngagedCreator";
+import ListCard from "~/Components/UI/ListCard";
 
 interface MostEngagedSectionProps {
   // Props can be added here
 }
 
 const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
-  const [activeTab, setActiveTab] = useState<'creators' | 'lists' | 'businesses'>('creators');
+  const [activeTab, setActiveTab] = useState<
+    "creators" | "lists" | "businesses"
+  >("creators");
   const { user } = useUserStore();
-  const { topCreators, isLoading, error } = useEngagement(
-    user?.account_type ? { account_type: user.account_type } : undefined
-  );
-
-  // Debug log
+  const account_type = user?.account_type;
+  const { topCreators, isLoading, error } = useGetCreators(account_type || "");
+  const {topBusiness, businessLoading, businessError}= useGetBusiness("Business")
+  const { topLists, topLoading, topError } = useTopList();
   if (topCreators) {
-    console.log('Top Creators:', topCreators);
+    console.log("Top Creators:", topCreators);
   }
-
-  const listsData: EngagementCardProps[] = [
-    // ...
-  ];
-  
-  const businessesData: EngagementCardProps[] = [
-    // ...
-  ];
 
 
   const renderLoading = () => (
@@ -39,12 +34,11 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     </div>
   );
 
-
   const renderError = () => (
     <div className="text-center py-8">
       <div className="text-red-500 text-lg mb-2">⚠️ Failed to load data</div>
       <p className="text-gray-600 mb-4">
-        {error?.message || 'Something went wrong while fetching the data.'}
+        {error?.message || "Something went wrong while fetching the data."}
       </p>
       <button
         onClick={() => window.location.reload()}
@@ -58,7 +52,9 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
   const renderEmptyState = () => (
     <div className="text-center py-8">
       <div className="text-gray-400 text-lg mb-2">📭 No data available</div>
-      <p className="text-gray-600">There are no {activeTab} to display at the moment.</p>
+      <p className="text-gray-600">
+        There are no {activeTab} to display at the moment.
+      </p>
     </div>
   );
 
@@ -76,13 +72,82 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     }
 
     return (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-h-[380px] px-3 overflow-y-scroll">
         {topCreators.map((card) => (
-          <EngagementCard 
+          <EngagedCreator
             key={card.id}
+            id={card.id}
             name={card.name}
-            description={''}
             followers={card.followers_count}
+            is_followed={card.is_followed}
+            avatar={card.profile_image}
+          />
+        ))}
+      </div>
+    );
+  };
+  const renderListContent = () => {
+    if (topLoading) {
+      return renderLoading();
+    }
+
+    if (topError) {
+      return renderError();
+    }
+
+    if (!topCreators || topCreators.length === 0) {
+      return renderEmptyState();
+    }
+
+    return (
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 max-h-[380px] px-3 overflow-y-scroll">
+        {topLists?.map((card) => (
+          <ListCard
+            key={card.id}
+            title={card.name}
+            id={card.id}
+            published_at={card.created_at}
+            description={card.notes}
+            reactions={card.likes}
+            saves={card.saves}
+            shares={card.shared_with.length}
+            is_pinned={card.isPinned}
+            is_liked={card.is_liked}
+            is_saved={card.is_saved}
+            account={card.account}
+            is_followed={card.account_is_followed}
+            location={card.location}
+            category={card.category}
+            tags={card.items}
+            personality_color={card.personality_color}
+          />
+        ))}
+      </div>
+    );
+  };
+  const renderBusinessContent = () => {
+    if (businessLoading) {
+      return renderLoading();
+    }
+
+    if (businessError) {
+      return renderError();
+    }
+
+    if (!topBusiness || topBusiness.length === 0) {
+      return renderEmptyState();
+    }
+
+    return (
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-h-[380px] px-3 overflow-y-scroll">
+        {topBusiness.map((card) => (
+          <EngagedCreator
+            key={card.id}
+            id={card.id}
+            name={card.name}
+            followers={card.followers_count}
+            is_followed={card.is_followed}
+            avatar={card.profile_image}
           />
         ))}
       </div>
@@ -91,18 +156,26 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'creators':
+      case "creators":
         return renderCreatorsContent();
-      case 'lists':
+      case "lists":
         return (
           <div>
-            {isLoading ? renderLoading() : <p>Content for Lists goes here...</p>}
+            {isLoading ? (
+              renderLoading()
+            ) : (
+              renderListContent()
+            )}
           </div>
         );
-      case 'businesses':
+      case "businesses":
         return (
           <div>
-            {isLoading ? renderLoading() : <p>Content for Businesses goes here...</p>}
+            {isLoading ? (
+              renderLoading()
+            ) : (
+              renderBusinessContent()
+            )}
           </div>
         );
       default:
@@ -114,40 +187,40 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     <div className="container mx-auto p-8 mt-12 bg-white rounded-2xl">
       <h2 className="font-bold text-2xl mb-4">Most Engaged</h2>
 
-      <div className="flex gap-2 mb-4">
+      <div className="flex gap-2 mb-8">
         <button
           className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-            activeTab === 'creators'
-              ? 'bg-primary text-white'
-              : 'text-gray-400 border border-gray-300 hover:bg-gray-50'
+            activeTab === "creators"
+              ? "bg-primary text-white"
+              : "text-gray-400 border border-gray-300 hover:bg-gray-50"
           }`}
-          onClick={() => setActiveTab('creators')}
+          onClick={() => setActiveTab("creators")}
           disabled={isLoading}
         >
-          Creators {isLoading && activeTab === 'creators' && '...'}
+          Creators {isLoading && activeTab === "creators" && "..."}
         </button>
-        {/* <button
+        <button
           className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-            activeTab === 'lists'
-              ? 'bg-primary text-white'
-              : 'text-gray-400 border border-gray-300 hover:bg-gray-50'
+            activeTab === "lists"
+              ? "bg-primary text-white"
+              : "text-gray-400 border border-gray-300 hover:bg-gray-50"
           }`}
-          onClick={() => setActiveTab('lists')}
+          onClick={() => setActiveTab("lists")}
           disabled={isLoading}
         >
           Lists
         </button>
         <button
           className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-            activeTab === 'businesses'
-              ? 'bg-primary text-white'
-              : 'text-gray-400 border border-gray-300 hover:bg-gray-50'
+            activeTab === "businesses"
+              ? "bg-primary text-white"
+              : "text-gray-400 border border-gray-300 hover:bg-gray-50"
           }`}
-          onClick={() => setActiveTab('businesses')}
+          onClick={() => setActiveTab("businesses")}
           disabled={isLoading}
         >
           Businesses
-        </button> */}
+        </button>
       </div>
 
       {renderContent()}

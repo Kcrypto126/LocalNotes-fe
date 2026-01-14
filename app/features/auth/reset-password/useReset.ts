@@ -8,18 +8,17 @@ export function useResetPassword() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  const resetPassword = async (dto: ResetPasswordDto) => {
+  const resetPassword = async (dto: resetDTO) => {
     setLoading(true);
     setError(null);
 
     try {
-      const { confirmPassword, ...payload } = dto;
 
-    const res = await authService.ResetPassword(payload);
+    const res = await authService.ResetPassword(dto);
 
 
       if (!res.data?.data.data) {
-        setError(res.data?.data.message || "Failed to reset password");
+        setError(res.data?.data?.message || "");
         return;
       }
 

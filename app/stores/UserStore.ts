@@ -27,12 +27,18 @@ interface UserState {
   setUser: (user: Partial<CombinedUser>) => void;
   updateUser: (updates: Partial<CombinedUser>) => void;
   clearUser: () => void;
+  email:string;
+  setEmail:(email:string)=> void;
+    code:string;
+  setCode:(code:string)=> void;
 }
 
 export const useUserStore = create<UserState>()(
   persist(
     (set, get) => ({
       user: null,
+      email:"",
+      code:"",
       
       setUser: (userData) => {
         const previousUserId = get().user?.id;
@@ -63,6 +69,8 @@ export const useUserStore = create<UserState>()(
         set({ user: null })
 
       },
+      setEmail:(email)=> set({email}),
+      setCode:(code)=> set({code})
     }),
     {
       name: "user-storage",

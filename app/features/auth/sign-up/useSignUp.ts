@@ -7,12 +7,11 @@ import { useUserStore } from "~/stores/UserStore";
 import SessionManager, {SessionManagerKeys} from "~/utils/config/SessionManager";
 import { PATHS } from '~/router/path';
 
-
 export function useSignUp() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const {user, setUser} = useUserStore()
+
   const signUp = async (dto: signUpDTO) => {
     setLoading(true);
     const { data, error } = await signUpService.SignUp(dto);
@@ -26,20 +25,13 @@ export function useSignUp() {
       });
       return { error };
     }
-        if (data) {
 
-          setUser(data.data)
-          console.log(user)
-          enqueueSnackbar({
-            variant:"success",
-            message:data?.message
-          })
-          SessionManager.Store({key: SessionManagerKeys.ACCESS_TOKEN,
-            value:data.data.token
-          })
-          if(data !== null && data.data.account_type !== "Business")
-          navigate(PATHS.DASHBOARD.INDEX.url)
-        }
+    if (data) {
+      enqueueSnackbar({
+        variant: "success",
+        message: data?.message || "Sign up successful! Please verify your email.",
+      });
+    }
 
     setSuccess(true);
     setLoading(false);

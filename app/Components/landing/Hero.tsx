@@ -7,8 +7,6 @@ import one from "~/assets/images/hero-one.png"
 import two from "~/assets/images/hero-two.png"
 import three from "~/assets/images/hero-three.png"
 import four from "~/assets/images/hero-four.png"
-import ListCard from "../UI/ListCard";
-import CardGrid from "../UI/CardGrid";
 import five from "~/assets/images/hero-five.png"
 import six from "~/assets/images/hero-six.png"
 import listService from "~/http/list-api/list.service";

@@ -39,11 +39,13 @@ interface StepOneData {
 
 interface ListStoreState {
   stepOneData: StepOneData;
-  success: boolean;  
+  success: boolean; 
+  draftSuccess:boolean; 
   setStepOneData: (data: Partial<StepOneData>) => void;
   setNotes: (notes: string) => void;
   setItems: (tags: Tag[]) => void;
   setSuccess: (success: boolean) => void;
+  setDraftSuccess: (draftSuccess: boolean) => void;
   resetStepOneData: () => void;
 }
 
@@ -75,6 +77,7 @@ export const useListStore = create<ListStoreState>()(
       stepOneData: initialStepOneData,
       loading: false,
       success: false,
+      draftSuccess:false,
       error: null,
 
       // Data setters
@@ -95,6 +98,7 @@ export const useListStore = create<ListStoreState>()(
 
       
       setSuccess: (success) => set({ success }),
+      setDraftSuccess: (draftSuccess) => set({ draftSuccess }),
       resetStepOneData: () =>
         set({
           stepOneData: initialStepOneData,
