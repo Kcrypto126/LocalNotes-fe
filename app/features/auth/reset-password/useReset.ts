@@ -18,7 +18,7 @@ export function useResetPassword() {
 
 
       if (!res.data?.data.data) {
-        setError(res.data?.data.message || "Failed to reset password");
+        setError(res.data?.data?.message || "");
         return;
       }
 
