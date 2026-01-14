@@ -35,7 +35,7 @@ export default function Reset() {
     };
     
     console.log("Payload:", payload);
-    resetPassword(payload);
+     resetPassword(payload);
   };
 
   if (success) {

@@ -145,7 +145,8 @@ function Forgot() {
           )}
 
           {forgotPasswordStep === "email-sent" && (
-            <div className="shadow-lg rounded-lg p-10 bg-white">
+            <div>
+              <div className="shadow-lg rounded-lg p-10 bg-white">
               <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mb-3">
                 <Icon icon="mdi:email-outline" width="48" height="48" className="text-primary" />
               </div>
@@ -186,6 +187,7 @@ function Forgot() {
                   {resetLoading ? <Icon icon="svg-spinners:ring-resize" className="w-5 h-5 text-orange-300" /> : "Resend"}
                 </button>
               </p>
+            </div>
             </div>
               <div className="text-center">
                 <span className="text-gray-600">Back to </span>
