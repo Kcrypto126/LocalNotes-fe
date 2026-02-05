@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 export type UiButtonProps = {
   to?: string; // if provided, renders a react-router <Link>
-  onClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+  onClick?: () => void;
   frontIcon?: React.ReactNode; // icon displayed before the label
   backIcon?: React.ReactNode; // icon displayed after the label
   className?: string; // additional classes
@@ -41,7 +41,7 @@ const UiButton = React.forwardRef<
     return (
       <Link
         to={to}
-        onClick={onClick as any}
+        onClick={onClick}
         ref={ref as React.Ref<HTMLAnchorElement>}
         className={mergedClassName}
         aria-label={ariaLabel}

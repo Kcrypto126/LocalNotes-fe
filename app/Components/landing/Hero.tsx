@@ -88,8 +88,9 @@ export default function Hero() {
                   Create a list
                 </UiButton>
                 <UiButton
+                onClick={() => setOpenWaitlist(true)}
                   className="text-white bg-black flex-center text-base w-1/2 lg:text-xl rounded-xl px-3 lg:px-10 py-3"
-                  backIcon={<Icon icon="mdi:arrow-right" className="" type="button" onClick={() => setOpenWaitlist(true)} />}
+                  backIcon={<Icon icon="mdi:arrow-right" className="" type="button"  />}
                 >
                   Join The Waitlist
                 </UiButton>
