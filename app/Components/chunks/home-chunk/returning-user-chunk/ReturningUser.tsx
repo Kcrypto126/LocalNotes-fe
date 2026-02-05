@@ -50,7 +50,7 @@ export const ReturningUser = () => {
 
   return (
     <div className='pt-6'>
-      <div className='grid grid-cols-1 lg:grid-cols-[2fr_1fr] 3xl:grid-cols-[3fr_1fr] gap-y-8 gap-x-8 w-full'>
+      <div className='grid grid-cols-1 lg:grid-cols-[2fr_1fr] 3xl:grid-cols-[3fr_1fr] gap-y-8 gap-x-8 w-full max-h-[830px]'>
         <div>
           <WelcomeSection userName={first_name || ""} openModal={() => setOpenModal(true)} />
           <MostEngagedSection />

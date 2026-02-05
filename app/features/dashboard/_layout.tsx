@@ -73,7 +73,6 @@ export default function DashboardLayout() {
       <Footer />
       {showPublishedModal && (
         <PublishedModal
-          isOpen={showPublishedModal}
           onClose={() => {
             setShowPublishedModal(false);
             setSuccess(false); // Reset success state when closing

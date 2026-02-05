@@ -1,10 +1,42 @@
-import React from 'react'
+import React, {useState, useEffect} from 'react'
 import ProfileList from '~/Components/chunks/profile-chunk/ProfileList'
 import ProfileHeader from '~/Components/chunks/profile-chunk/ProfileOverview'
 import { useUserStore } from '~/stores/UserStore'
+import StepperForm from '~/Components/chunks/draft-chunk/StepperForm'
+import PublishedModal from '~/Components/chunks/draft-chunk/PublishedModal'
+import DraftedModal from '~/Components/chunks/draft-chunk/DraftModal'
+import { useListStore } from '~/stores/listStore'
 
 const index = () => {
     const {user} = useUserStore()
+    const h= useListStore()
+    const [showPublishedModal, setShowPublishedModal] = useState(false);
+          const [showDraftedModal, setShowDraftedModal] = useState(false);
+        useEffect(() => {
+          if (h.success) {
+      
+            h.closeEditForm();
+            
+            setShowPublishedModal(true);
+            const timer = setTimeout(() => {
+              h.setSuccess(false);
+            }, 3000);
+            
+            return () => clearTimeout(timer);
+          }
+            if (h.draftSuccess) {
+      
+            h.closeEditForm();
+            
+       
+            setShowDraftedModal(true);
+            const timer = setTimeout(() => {
+              h.setDraftSuccess(false);
+            }, 3000);
+            
+            return () => clearTimeout(timer);
+          }
+        }, [h.success, h.setSuccess, h.draftSuccess, h.setDraftSuccess]);
   return (
     <div className='px-[3%]'>
         <div className='my-6'>
@@ -25,6 +57,32 @@ const index = () => {
         <div>
             <ProfileList />
         </div>
+        {h.showEditForm === true &&  (
+      
+      <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
+        <StepperForm
+        id={h.editFormId}
+        isNew={false}
+        close={() => h.closeEditForm()}
+      />
+      </div>
+    )}
+          {showPublishedModal && (
+        <PublishedModal
+          onClose={() => {
+            setShowPublishedModal(false);
+            h.setSuccess(false); 
+          }}
+        />
+      )}
+      {showDraftedModal && (
+        <DraftedModal
+          onClose={() => {
+            setShowDraftedModal(false);
+            h.setDraftSuccess(false); 
+          }}
+        />
+      )}
     </div>
   )
 }

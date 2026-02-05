@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Icon } from "@iconify/react";
 import ListCard from "~/Components/UI/ListCard";
 import CardGrid from "~/Components/UI/CardGrid";
+import DraftCard from "~/Components/UI/DraftCard";
 import {
   useFollowingLists,
   useProfile,
@@ -13,7 +14,12 @@ import UserCard from "./UserCard";
 import { useSimilarUsers } from "./useProfileList";
 import { useUserStore } from "~/stores/UserStore";
 import SimilarListCard from "~/Components/UI/SimilarListCard";
+import { useListStore } from "~/stores/listStore";
+import SelectDropdown from "~/Components/UI/SelectDropdown"
+import { categories } from "./useProfileList";
+import type { categoriesItemDAO } from "~/http/home-api/type";
 import type { ListItemDAO } from "~/http/list-api/types";
+
 
 // Dropdown Component
 interface DropdownProps {
@@ -51,13 +57,18 @@ interface Tab {
 }
 
 const ProfileList: React.FC = () => {
+
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [favorites, setFavorites] = useState<string[]>(["1", "2", "3"]);
   const [activeTab, setActiveTab] = useState<TabType>("my-lists");
-  const { followingList, followingListLoading, followingError } =
+  const { followingList, followingListLoading, followingError, } =
     useFollowingLists();
   const navigate = useNavigate();
-  const { similarList, similarListLoading } = useSimilarLists();
+const categoryNames = categories?.data.map((c:categoriesItemDAO)=> c.name) ?? []
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedLocation,  setSelectedLocation]  = useState<string>('All');
+const [selectedStatus,    setSelectedStatus]    = useState<string>('Published');
+const statusOpts   = ['Published', 'Draft', 'Archived'];
 
   const tabs: Tab[] = [
     { id: "my-lists", label: "My Lists", icon: "ph:kanban-fill" },
@@ -87,14 +98,18 @@ const ProfileList: React.FC = () => {
   };
   const { user } = useUserStore();
   const id = user?.id;
-
+      const { similarList, similarListLoading } = useSimilarLists();
+    
   const { list, isLoading, error } = useProfile({
     category: activeTab === "draft" ? "my-lists" : activeTab,
     dto: {
-      status: "Published",
+      status: selectedStatus,
     },
   });
-
+  const filteredList = list?.filter((card:ListItemDAO) => {
+    console.log(selectedCategory, card.category)
+    return selectedCategory === 'All' || card.category === selectedCategory;
+  });
   const {
     list: draftList,
     isLoading: draftLoading,
@@ -110,13 +125,6 @@ const ProfileList: React.FC = () => {
   const isLoadingState = activeTab === "draft" ? draftLoading : isLoading;
   const errorState = activeTab === "draft" ? draftError : error;
   const { similarUsers } = useSimilarUsers(id || "");
-  // const draftList = list?.filter(
-  //   (l: ListItemDAO) => l.status.toLowerCase() !== "published"
-  // );
-  console.log("list data:", list);
-  console.log("list length:", list?.length);
-  console.log("list type:", typeof list);
-
   const isActivityFeed = activeTab === "recent";
 
   return (
@@ -147,20 +155,28 @@ const ProfileList: React.FC = () => {
         <div className="flex flex-col lg:flex-row gap-y-3 lg:items-center justify-between mb-8">
           <div className="flex flex-wrap items-center space-x-3 lg:space-x-4">
             <span className="text-sm text-gray-600">Filter by:</span>
-            <Dropdown
+            <SelectDropdown
               label="Category"
-              value="Category"
-              icon={<Icon icon="ph:grid-three" className="w-4 h-4" />}
+              value={selectedCategory}
+              onChange={setSelectedCategory}
+              options={["All", ...categoryNames]}
+              icon={<Icon icon="ph:squares-four" className="w-4 h-4" />}
             />
-            <Dropdown
+
+            {/* <SelectDropdown
               label="Location"
-              value="Location"
+              value={selectedLocation}
+              onChange={setSelectedLocation}
+              options={[""]}
               icon={<Icon icon="ph:map-pin-fill" className="w-4 h-4" />}
-            />
-            <Dropdown
+            /> */}
+
+            <SelectDropdown
               label="Status"
-              value="Status"
-              icon={<div className="w-4 h-4 rounded-full bg-gray-300" />}
+              value={selectedStatus}
+              onChange={setSelectedStatus}
+              options={statusOpts}
+              icon={<div className={`w-4 h-4 rounded-full bg-gray-300 ${activeTab === "draft" ? "hidden" : ""}`} />}
             />
           </div>
 
@@ -406,7 +422,7 @@ const ProfileList: React.FC = () => {
                 {activeTab === "draft" && draftList && draftList.length > 0 && (
                   <CardGrid columns={3} gap={6} viewMode={viewMode}>
                     {draftList.map((card) => (
-                      <ListCard
+                      <DraftCard
                         key={card.id}
                         title={card.name}
                         tags={card.items}
@@ -459,6 +475,7 @@ const ProfileList: React.FC = () => {
           </>
         )}
       </div>
+      
     </div>
   );
 };

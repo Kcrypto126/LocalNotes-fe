@@ -3,11 +3,13 @@ import { SWRFetcher } from "~/utils/helpers/http-helpers";
 import useSWR from "swr";
 import listService from "~/http/list-api/list.service";
 import recommendationsService from "~/http/recommendations-api/recommendations.service";
+import homeService from '~/http/home-api/home.service';
+import type { categoriesItemDAO } from '~/http/home-api/type';
 
 interface UseProfileParams {
   category?: string;
   dto: listedDTO;
-  enabled?: boolean; // Add enabled flag for conditional fetching
+  enabled?: boolean; 
 }
 
 const useProfile = ({ category = "my-lists", dto, enabled = true }: UseProfileParams) => {
@@ -17,7 +19,7 @@ const useProfile = ({ category = "my-lists", dto, enabled = true }: UseProfilePa
     ? (isDraftsOrMyLists 
         ? ['listService', 'fetchLists', dto] 
         : ['listService', 'otherLists', category])
-    : null; // Disable fetching when enabled is false
+    : null; 
 
   const fetchFunction = isDraftsOrMyLists
     ? () => listService.fetchLists(dto)
@@ -90,4 +92,14 @@ const useSimilarLists = () => {
   };
 };
 
-export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists };
+    const {
+      data: categories,
+      isLoading:categoriesLoading,
+      error:categoriesError,
+      
+    } = useSWR(
+      "homeSrevice.fetchCategories" + 1,
+      SWRFetcher(() => homeService.fetchCategories())
+    );
+
+export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists, categories,};

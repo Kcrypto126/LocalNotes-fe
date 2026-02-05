@@ -22,7 +22,6 @@ import { enqueueSnackbar } from "notistack";
 interface Tag {
   id: number;
   business?: string;
-  tags: [];
   new_tags: string[];
   description: string;
   unverified_business?: string;
@@ -222,7 +221,6 @@ export default function TagManager() {
       business: selectedBusiness ? selectedBusiness.id : "",
       new_tags: innerTags,
       description: notesInput.trim(),
-      tags: [],
       ...(!selectedBusiness && { unverified_business: nameInput.trim() })
     };
     if(newTag.new_tags.length === 0){}

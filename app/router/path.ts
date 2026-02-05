@@ -9,10 +9,6 @@ export const PATHS = {
         url:"/business",
         path:"./routes/BusinessLanding.tsx"
     },
-    EXPLORE:{
-        url:"#/explore",
-        path:""
-    },
     SIGNIN:{
         url:"/sign-in",
         path:"./routes/SignInPage.tsx"

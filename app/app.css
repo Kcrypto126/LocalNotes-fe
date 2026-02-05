@@ -24,18 +24,14 @@ html,
 body {
 font-family: "Satoshi", sans-serif;
 }
-.text-primary{
-  color: #E76E04;
-}
+
 .initial{
   font-family: "Inter", sans-serif;
 }
 .text-light{
     color: rgba(231, 110, 4, 0.25)
 }
-.bg-primary{
-  background-color: #E76E04;
-}
+
 .bg-light{
   background-color: rgba(231, 110, 4, 0.25)
 }
@@ -136,6 +132,19 @@ font-family: "Satoshi", sans-serif;
 .mapboxgl-map {
   width: 100%;
   height: 100%;
+}
+@utility text-primary {
+  @apply text-[#E76E04]
+}
+@utility bg-primary {
+  @apply bg-[#E76E04]
+}
+@utility flex-center {
+    @apply flex justify-center items-center;
+}
+
+@utility col-center {
+    @apply flex flex-col justify-center items-center;
 }
 
 @theme{

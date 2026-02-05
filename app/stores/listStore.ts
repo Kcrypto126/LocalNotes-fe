@@ -6,10 +6,9 @@ import { createUserSessionStorage } from "~/utils/helpers/userStorage";
 interface Tag {
   id: number;
   business?: string;
-  tags: [];
   new_tags: string[];
   description: string;
-  unverified_business?:string;
+  unverified_business?: string;
 }
 
 interface Location {
@@ -39,28 +38,38 @@ interface StepOneData {
 
 interface ListStoreState {
   stepOneData: StepOneData;
-  success: boolean; 
-  draftSuccess:boolean; 
+  success: boolean;
+  draftSuccess: boolean;
   setStepOneData: (data: Partial<StepOneData>) => void;
   setNotes: (notes: string) => void;
   setItems: (tags: Tag[]) => void;
   setSuccess: (success: boolean) => void;
   setDraftSuccess: (draftSuccess: boolean) => void;
   resetStepOneData: () => void;
+  showPublishedModal: boolean;
+  showDraftModal: boolean;
+  modalListId?: string;
+  showEditForm: boolean;
+  editFormId?: string;
+  openEditForm: (id: string) => void;
+  closeEditForm: () => void;
+  openPublishedModal: (id?: string) => void;
+  openDraftModal: (id?: string) => void;
+  closeModals: () => void;
 }
 
 const initialStepOneData: StepOneData = {
   name: "",
   category: {
     name: "",
-    id: ""
+    id: "",
   },
   location: {
     city: "",
     region: "",
     country: "",
     latitude: 0,
-    longitude: 0
+    longitude: 0,
   },
   notes: "",
   shareOption: "",
@@ -77,8 +86,13 @@ export const useListStore = create<ListStoreState>()(
       stepOneData: initialStepOneData,
       loading: false,
       success: false,
-      draftSuccess:false,
+      draftSuccess: false,
       error: null,
+      showPublishedModal: false,
+      showDraftModal: false,
+      modalListId: undefined,
+      showEditForm: false,
+      editFormId: undefined,
 
       // Data setters
       setStepOneData: (data) =>
@@ -96,20 +110,31 @@ export const useListStore = create<ListStoreState>()(
           stepOneData: { ...state.stepOneData, items },
         })),
 
-      
       setSuccess: (success) => set({ success }),
       setDraftSuccess: (draftSuccess) => set({ draftSuccess }),
       resetStepOneData: () =>
         set({
           stepOneData: initialStepOneData,
         }),
+      openPublishedModal: (id?) =>
+        set({ showPublishedModal: true, modalListId: id }),
+      openDraftModal: (id?) => set({ showDraftModal: true, modalListId: id }),
+      closeModals: () =>
+        set({
+          showPublishedModal: false,
+          showDraftModal: false,
+          modalListId: undefined,
+        }),
+      openEditForm: (id: string) => set({ showEditForm: true, editFormId: id }),
+
+      closeEditForm: () => set({ showEditForm: false, editFormId: undefined }),
     }),
-    { 
+    {
       name: "list-store",
       storage: createUserSessionStorage("list-store"),
-      partialize: (state) => ({ 
-        stepOneData: state.stepOneData 
+      partialize: (state) => ({
+        stepOneData: state.stepOneData,
       }),
-    }
-  )
+    },
+  ),
 );

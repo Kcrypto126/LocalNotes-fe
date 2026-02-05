@@ -42,11 +42,11 @@ class ListService extends AppHttpService{
       
       })
     }    
-    async updateLists(listId:string){
+    async updateList(listId:string, dto:CreateListDTO){
       return await this.SendRequest<ListItemDAO[]>({
         method:"patch",
         path:`/${listId}`,
-      
+        body:dto
       })
     } 
     async retrieveList(listId:string){

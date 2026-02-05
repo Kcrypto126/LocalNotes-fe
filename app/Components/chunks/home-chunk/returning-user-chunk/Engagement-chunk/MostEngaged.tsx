@@ -184,10 +184,10 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
   };
 
   return (
-    <div className="container mx-auto p-8 mt-12 bg-white rounded-2xl">
-      <h2 className="font-bold text-2xl mb-4">Most Engaged</h2>
+    <div className="container mx-auto p-8 mt-5 bg-white rounded-2xl">
+      <h2 className="font-bold text-2xl mb-4 madimi-one-regular">Most Engaged</h2>
 
-      <div className="flex gap-2 mb-8">
+      <div className="flex gap-2 mb-6">
         <button
           className={`px-4 py-2 rounded-lg font-medium transition-colors ${
             activeTab === "creators"

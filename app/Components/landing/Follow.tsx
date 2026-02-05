@@ -1,54 +1,61 @@
-import React, { useState, useRef } from "react";
-import { Link } from "react-router";
-import ImageGridAnimation from "~/assets/animations/FollowAnimation";
-import col from "~/assets/images/Col.png"
-import { PATHS } from "~/router/path";
+import React from 'react';
+import bg from "~/assets/images/iPhone16 Pro.png"
+import { Icon } from '@iconify/react';
+import localNotes from "~/assets/images/LocalNotes.png"
 
-const Follow: React.FC = () => {
-    const [active, setActive] = useState(false);
+export default function MobileAppPromo() {
   return (
-    <div className="flex max-xl:flex-col-reverse min-h-screen 3xl:min-h-fit 3xl:py-12">
-      <div
-      className="relative  flex flex-row items-center bg-transparent overflow-hidden pb-10 w-[85%] lg:w-11/12 lg:mx-auto max-w-screen-2xl 3xl:h-full 3xl:py-36 3xl:max-h-[900px]"
-        onMouseEnter={() =>
-        setTimeout(() => {
-          setActive(true);
-        }, 700)
-      }
-      onMouseLeave={() =>
-        setTimeout(() => {
-          setActive(true);
-        }, 700)
-      }
-    >
-      <div className="relative z-10 p-8 lg:p-16 max-w-2xl">
-        <h1 className="text-4xl lg:text-[40px] font-semibold text-gray-900 mb-6">
-          Follow People. <span className="text-orange-500">Find Places.</span>
-        </h1>
-
-        <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-          Explore lists curated by people who think like you, feel like you, and
-          live like you.
-        </p>
-
-        <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-          It's more than a search - it's a personality match for your next
-          hangout.
-        </p>
-
-        <Link to={PATHS.SIGNUP.url} className="bg-primary hover:bg-orange-600 text-white px-8 py-3 max-md:w-full rounded-lg font-medium transition-colors duration-200">
-          Get Started
-        </Link>
-      </div>
-      <div className="w-full z-1 absolute top-2">
-        <ImageGridAnimation 
-        animationActive={active}
-        />
+   <div className='py-20'>
+     <div className="relative min-h-fit md:w-11/12 md:mx-auto bg-primary lg:rounded-3xl overflow-hidden mt-18">
+      <div className="relative z-10 flex flex-col md:flex-row items-start lg:items-center justify-between px-4 lg:px-8 md:px-16 py-12 max-md:pb-72 md:py-20 gap-8 md:gap-12">
+   
+        <div className="flex-1 text-left">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-6">
+            Share your <br className='md:hidden block' /> perspective.<br className='' />
+            Discover aligned<br />
+            recommendations.
+          </h1>
+          
+          <p className="text-white text-lg md:text-xl mb-8 opacity-90">
+            Available on iOS and Android
+          </p>
+          
+          {/* App Store Buttons */}
+          <div className="flex gap-2 lg:gap-4 justify-start max-md:pb-32">
+            <a
+              href="#"
+              className="bg-black hover:bg-gray-900 text-white px-6 py-3 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl min-w-[160px] lg:min-w-[200px]"
+            >
+              <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              <div className="text-left">
+                <div className="text-xs">Download on the</div>
+                <div className="text-lg font-semibold">App Store</div>
+              </div>
+            </a>
+            <a
+              href="#"
+              className="bg-black hover:bg-gray-900 text-white px-6 py-3 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-xl min-w-[160px] lg:min-w-[200px]"
+            >
+              <Icon icon="logos:google-play-icon" width="24" height="24" />
+              <div className="text-left">
+                <div className="text-xs">GET IT ON</div>
+                <div className="text-lg font-semibold">Google Play</div>
+              </div>
+            </a>
+          </div>
+        </div>
+            <img
+              src={bg}
+              alt="Phone showing LocalRates app"
+              className="w-full lg:w-1/2 h-auto transform scale-[1.5] transition-transform duration-300 absolute bottom-16 lg:bottom-0 right-0"
+            />
       </div>
     </div>
-      <img src={col} alt="" className="xl:hidden"/>
+    <div className='w-11/12 mx-auto mt-8 h-fit'>
+      <img src={localNotes} alt="LocalNotes app screenshot" className="w-full h-full" />
     </div>
+   </div>
   );
-};
-
-export default Follow;
+}

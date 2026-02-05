@@ -287,7 +287,7 @@ const Navbar: React.FC<HeaderProps> = ({
 									style={{ color: "#fff" }}
 								/>
 							}
-							className="bg-primary text-white font-semibold hidden md:inline-flex"
+							className="bg-primary text-white font-semibold hidden md:inline-flex rounded-md"
 							onClick={onCreateList}
 						/>
 

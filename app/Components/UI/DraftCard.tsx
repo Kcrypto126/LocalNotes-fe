@@ -3,15 +3,33 @@ import { type Location, type Item } from "~/http/list-api/types";
 import { useState, useEffect, useRef } from "react";
 import listService from "~/http/list-api/list.service";
 import { formatDate } from "~/utils/helpers/ui-helpers";
+import { useListStore } from "~/stores/listStore";
 
-interface DraftCardProps {
+
+interface  DraftCardProps {
   id: string;
   title: string;
   published_at: string;
   description: string;
+  reactions: number;
+  saves: number;
+  shares: number;
   location: Location;
   category: string;
-  personality_color: { [color: string]: number };
+  is_pinned?: boolean;
+  onPinChange?: (id: string, newPinnedState: boolean) => void;
+  isLoading?: any;
+  is_saved: boolean;
+  is_liked: boolean;
+  account: {
+    id: string;
+    name: string;
+    profile_image: string | null;
+  };
+  personality_color: {
+    [color: string]: number;
+  };
+  is_followed: boolean;
   tags?: Item[];
 }
 
@@ -27,9 +45,9 @@ const DraftCard: React.FC<DraftCardProps> = ({
 }) => {
   const [showOptions, setShowOptions] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -59,10 +77,13 @@ const DraftCard: React.FC<DraftCardProps> = ({
     }
   };
 
-  const handleEdit = () => {
-    console.log("Navigating to edit for ID:", id);
-    setShowOptions(false);
-  };
+const h = useListStore();
+
+const handleEdit = () => {
+  h.openEditForm(id); 
+  console.log("This is the id",id)  
+  setShowOptions(false);
+};
 
   const gradientStops = Object.entries(personality_color).map(([color]) => color);
   const gradientStyle = {
@@ -80,7 +101,6 @@ const DraftCard: React.FC<DraftCardProps> = ({
           <h3 className="font-bold text-gray-900 mt-1 text-xl">{title}</h3>
         </div>
 
-        {/* Vertical Dots & Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setShowOptions(!showOptions)}

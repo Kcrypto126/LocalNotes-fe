@@ -9,6 +9,7 @@ export default [
     route(PATHS.RESETPASSWORD.url, PATHS.RESETPASSWORD.path),
     route(PATHS.BUSINESS.url, PATHS.BUSINESS.path),
 
+
     layout("./features/dashboard/_layout.tsx",[
         route(PATHS.DASHBOARD.INDEX.url, PATHS.DASHBOARD.INDEX.path),
         route(PATHS.DASHBOARD.PROFILE.url, PATHS.DASHBOARD.PROFILE.path),
