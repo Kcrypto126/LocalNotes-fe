@@ -29,7 +29,7 @@ const mappedItems=[
 function SectionOne() {
   return (
     <div className='bg-white'>
-        <div className='w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl py-20  xl:py-28 2xl:py-44 text-black'>
+        <div className='w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl py-12  xl:py-28 2xl:py-44 text-black'>
             <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-y-8'>
                 <h1 className='font-medium text-2xl lg:text-[40px] w-full lg:w-1/2'>Ever thought, "I wish I could just keep track of places <span className='text-primary font-bold'>I actually like</span>"?</h1>
                 <p className='w-full lg:w-[35%] text-base'>Now you can. On Local Notes, you create lists of your favorite spots, follow others with great taste, and use SmartPick to find new places that match your mood and personality.</p>

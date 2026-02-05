@@ -53,7 +53,7 @@ const h = useActivityFeed();
   }
      
   return (
-    <div className={`bg-white rounded-lg shadow-sm border h-full border-gray-200 max-w-[500px] ${className}`}>
+    <div className={`bg-white rounded-lg shadow-sm border h-full border-gray-200 max-w-[500px] max-h-[830px] ${className}`}>
       <div className="px-6 py-4 border-b border-gray-200">
         <div className="flex items-center justify-between">
           <div>

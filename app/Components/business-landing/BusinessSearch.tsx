@@ -3,8 +3,8 @@ import { Icon } from "@iconify/react";
 import Herom from "~/assets/images/BusinessHero.png";
 import one from "~/assets/images/user-one.png";
 import two from "~/assets/images/user-two.png";
-import mapboxgl from "mapbox-gl"
 import three from "~/assets/images/user-three.png";
+import mapboxgl from "mapbox-gl"
 import useBusiness from "./useBusiness";
 import 'mapbox-gl/dist/mapbox-gl.css';
 import {Environment} from "~/utils/config/environment.config"

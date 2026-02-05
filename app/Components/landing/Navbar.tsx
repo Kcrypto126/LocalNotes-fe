@@ -27,16 +27,14 @@ function Navbar() {
           <Link to={"/"}>
             <img src={Logo} alt="" />
           </Link>
-          <ul className="hidden md:flex items-center gap-x-5 font-bold text-black/70 text-nowrap">
-            <li className="cursor-pointer hover:text-black">Features</li>
-            <li className="cursor-pointer hover:text-black">Explore</li>
-            <li className="cursor-pointer hover:text-black">Personality</li>
-            <Link to={PATHS.BUSINESS.url}>
-              <li className="cursor-pointer hover:text-black">For Business</li>
-            </Link>
-          </ul>
         </div>
-        {user !== null ? (
+        <div className="flex items-center gap-x-3">
+          <ul className="hidden md:flex items-center gap-x-5 font-semibold text-nowrap">
+            <Link to={PATHS.BUSINESS.url} className="text-gray-700 flex-center gap-x-1">
+              For Business <Icon icon={"ep:arrow-down"} className="h-4 w-4"></Icon>
+              </Link>
+          </ul>
+          {user !== null ? (
           <div className="hidden md:flex items-center gap-x-5">
           <Link to={PATHS.DASHBOARD.INDEX.url}>
             <div className="bg-primary px-8 py-3 rounded-xl text-nowrap text-white cursor-pointer hover:opacity-90">
@@ -58,26 +56,16 @@ function Navbar() {
           </Link>
         </div>
         )}
-        <div className="md:hidden">
-          <Icon icon="ion:search-outline" width="20.44" height="20.44" />
         </div>
-
-        {/* Mobile Menu */}
+       
         <div
           className={`${active ? "absolute top-12 left-0 right-0 z-10" : "hidden"} md:hidden bg-white`}
         >
           <ul className="flex flex-col py-4 items-center gap-y-3 font-bold text-black/70">
             <li className="cursor-pointer hover:underline hover:underline-offset-8 hover:decoration-[#E76E04] py-2.5">
-              Features
-            </li>
-            <li className="cursor-pointer hover:underline hover:underline-offset-8 hover:decoration-[#E76E04] py-2.5">
-              Explore
-            </li>
-            <li className="cursor-pointer hover:underline hover:underline-offset-8 hover:decoration-[#E76E04] py-2.5">
-              Personality
-            </li>
-            <li className="cursor-pointer hover:underline hover:underline-offset-8 hover:decoration-[#E76E04] py-2.5">
-              For Business
+              <Link to={PATHS.BUSINESS.url} className="text-gray-800 flex-center gap-x-2">
+              For Business <Icon icon={"ep:arrow-down"} className="h-4 w-4"></Icon>
+              </Link>
             </li>
             {user !== null ? (
               <Link to={PATHS.DASHBOARD.INDEX.url}>

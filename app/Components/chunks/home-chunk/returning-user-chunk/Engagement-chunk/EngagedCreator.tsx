@@ -55,7 +55,7 @@ const EngagedCreator: React.FC<UserCardProps> = ({
   };
 
   return (
-    <div className="p-3 hover:bg-gray-50 rounded-xl shadow-lg transition-colors duration-200">
+    <div className="p-3 hover:bg-gray-50 rounded-xl shadow-lg transition-colors duration-200 max-h-[108px]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link to={PATHS.DASHBOARD.OTHERPROFILE.url.replace(":id", id)}>

@@ -1,18 +1,17 @@
 export interface Tag {
   id:number;
   business?: string;
-  tags: string[];
-  new_tags?: string[];
+  new_tags: string[];
   description: string;
   unverified_business?:string;
 }
 
-interface TagDAO {
+export interface TagDAO {
   name: string;
   id: string;
 }
 
-interface UnverifiedBusiness {
+export interface UnverifiedBusiness {
   name: string;
   id: string;
 }

@@ -8,7 +8,6 @@ import listService from "~/http/list-api/list.service";
 interface UseSearchParams {
   searchQuery?: string;
   searchBy?: string;
-  // Add other filter params as needed
   category?: string;
   location?: string;
   engagement?: string;

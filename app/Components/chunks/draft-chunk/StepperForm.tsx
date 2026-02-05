@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Icon } from "@iconify/react";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import TextEditor from "./TextEditor";
+import TextEditor from "./TextEditor/TextEditor";
 import FormInput from "~/Components/form/formInput/FormInput";
 import StepIndicator from "./StepIndicator";
 import FormSelect from "~/Components/form/formSelect/FormSelect";
@@ -16,6 +16,7 @@ import accountServices from "~/http/account-api/account.services";
 import type { searchUserDAO } from "~/http/account-api/types";
 import UserSearchInput from "./UserSearchInput";
 import { enqueueSnackbar } from "notistack";
+import type { Tag, Item, BusinessDAO, TagDAO, UnverifiedBusiness  } from "~/http/list-api/types";
 
 interface Location {
   city: string;
@@ -40,13 +41,14 @@ interface StepperFormProps {
   title?: string;
   isNew?: boolean;
   close?: () => void;
+  id?: string;
 }
 
-const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
+const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close, id }) => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const { stepOneData, setNotes, setStepOneData, resetStepOneData } =
     useListStore();
-  const h = useDraft();
+  const h = useDraft(id);
   const [usernameInput, setUsernameInput] = useState<string>("");
   const [searchResults, setSearchResults] = useState<searchUserDAO[]>([]);
   const [isSearching, setIsSearching] = useState<boolean>(false);
@@ -55,12 +57,37 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
   const [draftLoading, setDraftLoading] = useState(false);
   const searchInputRef = React.useRef<HTMLDivElement>(null);
 
+
   const getBusinessName = (businessId?: string) => {
     if (!businessId || !h.business) return "";
     const business = h?.business?.find((b: any) => b.id === businessId);
     return business?.name || "";
   };
+ const mapApiItemsToStore = (items: Item[]): Tag[] =>
+  items.map((it) => ({
+    id: Number(it.id),              
+    business: it.business?.id,
+    new_tags: it.tags.map((t) => t.name), 
+    description: it.description,
+    unverified_business: it.unverified_business?.name,
+  }));
 
+
+
+useEffect(() => {
+  if (!h.existing?.data || currentStep !== 1) return;
+
+  const d = h.existing.data;
+
+  setStepOneData({
+    name: d.name,
+    category: { id: d.category, name: d.category },
+    location: d.location,
+    notes: d.notes,
+    items: mapApiItemsToStore(d.items),
+  });
+  setNotes(d.notes);
+}, [h.existing, currentStep, setStepOneData, setNotes])
   const { register, formState, control, watch, getValues } =
     useForm<FormValues>({
       defaultValues: {
@@ -295,13 +322,6 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
               onClick={() => {
                 const currentName = watch("name");
                 setStepOneData({ name: currentName });
-                if (stepOneData.items.length === 0) {
-                  enqueueSnackbar({
-                    variant: "error",
-                    message: "Please add Place before proceeding",
-                  });
-                  return;
-                }
                 if (!stepOneData.category.id) {
                   enqueueSnackbar({
                     variant: "error",
@@ -313,6 +333,13 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
                   enqueueSnackbar({
                     variant: "error",
                     message: "Please Select a Location",
+                  });
+                  return;
+                }
+                if (stepOneData.notes.length < 0) {
+                  enqueueSnackbar({
+                    variant: "error",
+                    message: "Please Save your Notes",
                   });
                   return;
                 }
@@ -346,6 +373,20 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
           return "Public";
       }
     }
+
+
+
+      useEffect(() => {
+  if (!h.existing?.data) return;
+  const d = h.existing.data;
+  setStepOneData({
+    shareOption: getSharedOption(d.privacy),
+    allowComments: d.others_can_comment,
+    allowShare: d.others_can_share,
+    specificUsers: d.shared_with ?? [],
+  });
+  setNotes(d.notes);
+}, [h.existing, setStepOneData, setNotes]);
 
     const payload = {
       items: stepOneData.items,
@@ -582,7 +623,7 @@ const StepperForm: React.FC<StepperFormProps> = ({ title, isNew, close }) => {
               type="submit"
               className="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 flex items-center gap-2"
               onClick={() => {
-                h.publish(payload);
+                id ? h.updateList(id,payload) : h.publish(payload)
               }}
             >
               {h.loading === true ? "Publishing" : "Publish"}

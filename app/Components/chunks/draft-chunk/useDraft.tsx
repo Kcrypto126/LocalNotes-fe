@@ -8,7 +8,7 @@ import businessService from "~/http/business-api/business.service";
 import listService from "~/http/list-api/list.service";
 import { useListStore } from "~/stores/listStore";
 
-export function useDraft() {
+export function useDraft(id?: string) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [draftLoading, setDraftLoading] = useState(false);
@@ -75,11 +75,42 @@ export function useDraft() {
   );
   console.log(categories?.data);
   console.log(categories)
+const {
+  data: existing,
+  isLoading: existLoading,
+  mutate: mutateExisting,
+} = useSWR(
+  id ? `listService.retrieveList/${id}` : null, // null key = no fetch
+  SWRFetcher(() => listService.retrieveList(id!)),
+  { revalidateOnFocus: false }
+);
+const updateList = async (id:string, dto: CreateListDTO) => {
+  if (!id) throw new Error("updateList called without id");
+  setLoading(true);
+  const { data, error } = await listService.updateList(id, dto);
+  if (error) {
+    enqueueSnackbar({ variant: "error", message: error.message });
+    setLoading(false);
+    return { error };
+  }
+  if (data) {
+    h.setSuccess(true)
+    setLoading(false);
+    h.resetStepOneData()
+  }
+  mutateExisting();          
+  setLoading(false);
+  enqueueSnackbar({ variant: "success", message: "List updated" });
+  return { data: data?.data ?? null };
+};
   return {
     publish,
     loading,
     success,
     createDraft,
+    existing,
+    existLoading,
+    updateList,
     draftLoading,
     business: businesses?.data,
     isLoading,

@@ -72,20 +72,15 @@ const ListCard: React.FC<CardProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const isUser = user?.id === account.id;
-  // const sortedColors = Object?.entries(personality_color).sort(
-  //   (a: any, b: any) => b[1] - a[1]
-  // );
 
-  let cummulative = 0;
-// line ~80 (where the crash occurs)
 const gradientStops = Object.entries(personality_color || {})   // ← fallback to {}
   .sort(([, a], [, b]) => b - a)
   .map(([color]) => color);
 
 const gradientStyle =
   gradientStops.length === 0
-    ? { background: '#9ca3af' }               // neutral gray-400
-    : { background: `linear-gradient(135deg, ${gradientStops.join(', ')})` };
+    ? { background: '#9ca3af' }              
+    : { background: `linear-gradient(135deg, ${gradientStops.slice(2,4).join(', ')})` };
     
   console.log(gradientStyle);
   useEffect(() => {

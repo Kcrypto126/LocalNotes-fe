@@ -8,7 +8,7 @@ import PersonalitySection from "~/Components/landing/PersonalitySection";
 import Explore from "~/Components/landing/Explore";
 import Start from "~/Components/landing/Start";
 import Footer from "~/Components/landing/Footer";
-import Follow from "~/Components/landing/Follow";
+import MobileAppPromo from "~/Components/landing/Follow";
 
 export function Welcome() {
   return (
@@ -19,8 +19,7 @@ export function Welcome() {
       <SectionTwo />
       <PersonalitySection />
       <Explore />
-      <Follow />
-      <Start/>
+      <MobileAppPromo />
       <Footer />
     </div>
   );
