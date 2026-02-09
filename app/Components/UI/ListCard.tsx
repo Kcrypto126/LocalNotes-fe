@@ -73,15 +73,23 @@ const ListCard: React.FC<CardProps> = ({
 
   const isUser = user?.id === account.id;
 
-const gradientStops = Object.entries(personality_color || {})   // ← fallback to {}
-  .sort(([, a], [, b]) => b - a)
-  .map(([color]) => color);
+  const gradientStops = Object.entries(personality_color || {}) // ← fallback to {}
+    .sort(([, a], [, b]) => b - a)
+    .map(([color]) => color);
 
-const gradientStyle =
-  gradientStops.length === 0
-    ? { background: '#9ca3af' }              
-    : { background: `linear-gradient(135deg, ${gradientStops.slice(2,4).join(', ')})` };
-    
+  const gradientStyle =
+    gradientStops.length === 0
+      ? { background: "#9ca3af" }
+      : {
+          background: `linear-gradient(135deg, ${gradientStops.slice(2, 4).join(", ")})`,
+        };
+  const gradientStyle2 =
+    gradientStops.length === 0
+      ? { background: "#9ca3af" }
+      : {
+          background: `linear-gradient(135deg, ${gradientStops.slice(1, 4).join(", ")})`,
+        };
+
   console.log(gradientStyle);
   useEffect(() => {
     setLocalPinnedState(is_pinned);
@@ -182,208 +190,225 @@ const gradientStyle =
 
   return (
     <>
-      <div className="bg-white rounded-xl h-fit max-h-[350px] lg:max-h-[300px] p-6 shadow-sm border border-gray-100 grid grid-rows-[1fr_1.3fr_0.2fr]">
-        <div className="flex items-start justify-between mb-2">
-          <div className="flex items-start space-x-3">
-            <div>
+      <div className="h-full max-h-[380px]  flex flex-col">
+        <div className="bg-white rounded-xl flex-1 flex flex-col p-6 shadow-sm border border-gray-100">
+          <div className="flex items-start justify-between mb-4 shrink-0">
+            <div className="flex items-start space-x-3 flex-1">
               <div
-                className={`flex ${!isUser ? "gap-x-4" : ""} items-center text-gray-500 text-sm`}
+                style={gradientStyle2}
+                className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 p-[2.5px] ${isUser ? "hidden" : "block"}`}
               >
-                <div>
+                <div className="w-full h-full rounded-full flex items-center justify-center">
                   {!isUser ? (
                     account.profile_image === null ? (
-                      <div className="bg-primary text-white text-2xl rounded-full px-4 py-2">
+                      <div className="bg-primary text-white text-sm z-1 sm:text-base lg:text-lg rounded-full w-full h-full flex items-center justify-center font-semibold">
                         {account.name.charAt(0)}
                       </div>
                     ) : (
                       <img
                         src={account.profile_image}
                         alt={account.name}
-                        className="w-10 h-10 rounded-full object-cover"
+                        className="w-full h-full rounded-full object-cover"
                       />
                     )
                   ) : null}
                 </div>
-                <div className="flex justify-start flex-col gap-y-2">
-                  <div>
-                    {!isUser ? (
-                      <span className="text-lg text-black font-bold">
-                        {account.name}
-                      </span>
-                    ) : null}
-                  </div>
-                  <span className="font-semibold text-sm text-gray-400">
-                    {formatDate(published_at)}
-                  </span>
-                </div>
               </div>
-              <h3 className="font-bold text-gray-900 mt-4 text-xl">{title}</h3>
-            </div>
-          </div>
-          {isUser ? (
-            <button
-              onClick={() => toggleFavorite(id)}
-              disabled={pinnedLoading === id}
-              className={`p-1 rounded transition-colors ${
-                localPinnedState
-                  ? "text-red-500 hover:text-red-600"
-                  : "text-gray-400 hover:text-gray-600"
-              } ${pinnedLoading === id ? "opacity-50 cursor-not-allowed" : ""}`}
-            >
-              {pinnedLoading === id ? (
-                <Icon icon="svg-spinners:ring-resize" className="w-5 h-5" />
-              ) : localPinnedState ? (
-                <Icon
-                  icon="ph:push-pin-fill"
-                  className="w-5 h-5 text-primary"
-                />
-              ) : (
-                <Icon
-                  icon="ph:push-pin-light"
-                  className="w-5 h-5 text-gray-500"
-                />
-              )}
-            </button>
-          ) : (
-            <button
-              onClick={() => toggleFollow(account.id)}
-              disabled={followLoading === account.id}
-              className={`px-4 py-1.5 flex items-center gap-x-3 text-sm transition-colors duration-200 ${
-                localFollowState ? "bg-white text-green-500" : "text-gray-500"
-              } ${followLoading === account.id ? "opacity-50 cursor-not-allowed" : ""}`}
-            >
-              {localFollowState ? null : (
-                <Icon icon="ic:twotone-plus" className="text-gray-500" />
-              )}
-              {followLoading === account.id ? (
-                <Icon icon="svg-spinners:ring-resize" className="w-4 h-4" />
-              ) : localFollowState ? (
-                "Following"
-              ) : (
-                "Follow"
-              )}
-            </button>
-          )}
-        </div>
 
-        <div className="">
-          <div className="mb-2">
-            <div
-              className="w-full h-fit text-gray-600 text-sm mb-2 max-h-[45px] overflow-hidden text-ellipsis line-clamp-1 tiptap-editor"
-              dangerouslySetInnerHTML={{ __html: description }}
-            />
+              <div className="flex flex-col gap-y-1 flex-1">
+                {!isUser && (
+                  <span className="text-xs sm:text-sm lg:text-lg text-black font-bold">
+                    {account.name}
+                  </span>
+                )}
+                <span className="font-semibold text-xs sm:text-xs lg:text-sm text-gray-400">
+                  {formatDate(published_at)}
+                </span>
+              </div>
+            </div>
+
+            {/* Action Button */}
+            {isUser ? (
+              <button
+                onClick={() => toggleFavorite(id)}
+                disabled={pinnedLoading === id}
+                className={`p-1 rounded transition-colors flex-shrink-0 ${
+                  localPinnedState
+                    ? "text-red-500 hover:text-red-600"
+                    : "text-gray-400 hover:text-gray-600"
+                } ${pinnedLoading === id ? "opacity-50 cursor-not-allowed" : ""}`}
+              >
+                {pinnedLoading === id ? (
+                  <Icon
+                    icon="svg-spinners:ring-resize"
+                    className="w-4 h-4 sm:w-5 sm:h-5"
+                  />
+                ) : localPinnedState ? (
+                  <Icon
+                    icon="ph:push-pin-fill"
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-primary"
+                  />
+                ) : (
+                  <Icon
+                    icon="ph:push-pin-light"
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500"
+                  />
+                )}
+              </button>
+            ) : (
+              <button
+                onClick={() => toggleFollow(account.id)}
+                disabled={followLoading === account.id}
+                className={`px-2 sm:px-4 py-1 sm:py-1.5 flex items-center gap-x-2 sm:gap-x-3 text-xs sm:text-sm transition-colors duration-200 flex-shrink-0 ${
+                  localFollowState ? "bg-white text-green-500" : "text-gray-500"
+                } ${followLoading === account.id ? "opacity-50 cursor-not-allowed" : ""}`}
+              >
+                {localFollowState ? null : (
+                  <Icon
+                    icon="ic:twotone-plus"
+                    className="text-gray-500 w-3 h-3 sm:w-4 sm:h-4"
+                  />
+                )}
+                {followLoading === account.id ? (
+                  <Icon
+                    icon="svg-spinners:ring-resize"
+                    className="w-3 h-3 sm:w-4 sm:h-4"
+                  />
+                ) : localFollowState ? (
+                  <span className="hidden sm:inline">Following</span>
+                ) : (
+                  <span className="hidden sm:inline">Follow</span>
+                )}
+              </button>
+            )}
+          </div>
+
+          {/* Title */}
+          <h3 className="font-bold text-gray-900 text-sm sm:text-base lg:text-xl mb-2 sm:mb-3 line-clamp-2 flex-shrink-0">
+            {title}
+          </h3>
+
+          <div className="flex flex-col mb-2 sm:mb-3 gap-y-1">
+            <div className="flex items-start gap-x-2">
+              <div
+                className="flex-1 text-gray-600 text-xs sm:text-sm max-h-[50px] overflow-hidden line-clamp-3"
+                dangerouslySetInnerHTML={{ __html: description }}
+              />
+            </div>
             <button
               onClick={openListModal}
-              className="text-blue-500 hover:underline text-sm"
+              className="text-blue-500 hover:underline text-xs sm:text-sm w-fit"
             >
               See more...
             </button>
           </div>
 
-          {/* Stats */}
-          <div className="border-b border-gray-200 w-full mb-2"></div>
-          <div className="flex items-center space-x-6 mb-4 text-sm text-gray-500">
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={() => handleLike(id)}
-                disabled={likeLoading === id}
-                className={`flex items-center space-x-1 ${
-                  likeLoading === id ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-              >
-                {likeLoading === id ? (
-                  <Icon
-                    icon="svg-spinners:ring-resize"
-                    className="w-4 h-4 text-blue-500"
-                  />
-                ) : localLikedState ? (
-                  <span className="flex items-center">
+          <div className="shrink-0 border-t border-gray-200 pt-2 sm:pt-3 mb-2 sm:my-3">
+            <div className="flex items-center space-x-2 sm:space-x-4 text-xs sm:text-sm text-gray-500 flex-wrap gap-y-2">
+              <div className="flex items-center space-x-1 sm:space-x-2">
+                <button
+                  onClick={() => handleLike(id)}
+                  disabled={likeLoading === id}
+                  className={`flex items-center space-x-1 ${
+                    likeLoading === id ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
+                >
+                  {likeLoading === id ? (
                     <Icon
-                      icon="ph:thumbs-up-fill"
-                      className="text-blue-500 w-4 h-4"
+                      icon="svg-spinners:ring-resize"
+                      className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500"
                     />
-                    <Icon
-                      icon="mdi:heart"
-                      width="16"
-                      height="16"
-                      style={{ color: "#FF5454" }}
-                      className="-ml-2"
-                    />
-                  </span>
-                ) : (
-                  <span className="flex items-center">
-                    <Icon
-                      icon="ph:thumbs-up-light"
-                      className="text-gray-400 w-4 h-4"
-                    />
-                    <Icon
-                      icon="mdi:heart-outline"
-                      width="16"
-                      height="16"
-                      style={{ color: "#999" }}
-                      className="-ml-2"
-                    />
-                  </span>
-                )}
-              </button>
-              <span>
-                {localReactions} reaction{localReactions !== 1 ? "s" : ""}
-              </span>
-            </div>
+                  ) : localLikedState ? (
+                    <span className="flex items-center">
+                      <Icon
+                        icon="ph:thumbs-up-fill"
+                        className="text-blue-500 w-3 h-3 sm:w-4 sm:h-4"
+                      />
+                      <Icon
+                        icon="mdi:heart"
+                        width="12"
+                        height="12"
+                        className="sm:w-4 sm:h-4 -ml-1 sm:-ml-2"
+                        style={{ color: "#FF5454" }}
+                      />
+                    </span>
+                  ) : (
+                    <span className="flex items-center">
+                      <Icon
+                        icon="ph:thumbs-up-light"
+                        className="text-gray-400 w-3 h-3 sm:w-4 sm:h-4"
+                      />
+                      <Icon
+                        icon="mdi:heart-outline"
+                        width="12"
+                        height="12"
+                        className="sm:w-4 sm:h-4 -ml-1 sm:-ml-2"
+                        style={{ color: "#999" }}
+                      />
+                    </span>
+                  )}
+                </button>
+                <span className="text-xs">
+                  {localReactions}{" "}
+                  {localReactions !== 1 ? "reactions" : "reaction"}
+                </span>
+              </div>
 
-            {/* Save button and save count */}
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={() => handleSave(id)}
-                disabled={saveLoading === id}
-                className={`flex items-center space-x-1 ${
-                  saveLoading === id ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-              >
-                {saveLoading === id ? (
-                  <Icon icon="svg-spinners:ring-resize" className="w-4 h-4" />
-                ) : localSavedState ? (
-                  <Icon
-                    icon="ph:bookmark-fill"
-                    className="w-4 h-4 text-primary"
-                  />
-                ) : (
-                  <Icon
-                    icon="ph:bookmark-light"
-                    className="w-4 h-4 text-gray-400"
-                  />
-                )}
-              </button>
-              <span>{localSaves} saved</span>
-            </div>
+              <div className="flex items-center space-x-1 sm:space-x-2">
+                <button
+                  onClick={() => handleSave(id)}
+                  disabled={saveLoading === id}
+                  className={`flex items-center space-x-1 ${
+                    saveLoading === id ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
+                >
+                  {saveLoading === id ? (
+                    <Icon
+                      icon="svg-spinners:ring-resize"
+                      className="w-3 h-3 sm:w-4 sm:h-4"
+                    />
+                  ) : localSavedState ? (
+                    <Icon
+                      icon="ph:bookmark-fill"
+                      className="w-3 h-3 sm:w-4 sm:h-4 text-primary"
+                    />
+                  ) : (
+                    <Icon
+                      icon="ph:bookmark-light"
+                      className="w-3 h-3 sm:w-4 sm:h-4 text-gray-400"
+                    />
+                  )}
+                </button>
+                <span className="text-xs">{localSaves} saved</span>
+              </div>
 
-            {/* Share count */}
-            <div className="ml-auto">
-              <span>
-                {shares} share{shares !== 1 ? "s" : ""}
-              </span>
+              <div className="ml-auto text-xs">
+                {shares} {shares !== 1 ? "shares" : "share"}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2">
-          <span
-            style={gradientStyle}
-            className="rounded-md py-0.5 text-sm px-3 text-white"
-          >
-            {" "}
-            Personality Color
-          </span>
-          <span className="px-2 py-0.5 rounded text-xs text-gray-500 bg-gray-200 flex items-center">
-            <Icon icon="ph:map-pin-fill" className="w-4 h-4 mr-1" />
-            {location.country}
-          </span>
-          {category && (
-            <span className="px-2 py-0.5 rounded text-xs text-gray-500 bg-gray-200 flex items-center">
-              {category}
+          {/* Tags - Always Bottom */}
+          <div className="flex flex-wrap gap-1 sm:gap-2 flex-shrink-0">
+            <span
+              style={gradientStyle}
+              className="rounded-md py-0.5 text-xs px-2 sm:px-3 text-white"
+            >
+              Personality
             </span>
-          )}
+            <span className="px-2 sm:px-3 py-0.5 rounded text-xs text-gray-500 bg-gray-200 flex items-center gap-1">
+              <Icon
+                icon="ph:map-pin-fill"
+                className="w-2.5 h-2.5 sm:w-3 sm:h-3"
+              />
+              {location.country}
+            </span>
+            {category && (
+              <span className="px-2 sm:px-3 py-0.5 rounded text-xs text-gray-500 bg-gray-200 flex items-center">
+                {category}
+              </span>
+            )}
+          </div>
         </div>
       </div>
       {isModalOpen && (
@@ -618,7 +643,8 @@ const gradientStyle =
                       >
                         <div className="flex col-span-1 items-center gap-4 mb-2">
                           <span className="font-medium text-gray-900 mr-4 text-nowrap">
-                            {tag?.business?.name || tag?.unverified_business?.name}
+                            {tag?.business?.name ||
+                              tag?.unverified_business?.name}
                           </span>
                           <div className="flex gap-2 flex-wrap">
                             {tag?.tags.map((tag) => (

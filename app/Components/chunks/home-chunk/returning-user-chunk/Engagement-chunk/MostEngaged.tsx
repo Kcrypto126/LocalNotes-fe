@@ -72,7 +72,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
     }
 
     return (
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-h-[380px] px-3 overflow-y-scroll">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-h-[380px] px-3 overflow-y-scroll py-3 no-scrollbar">
         {topCreators.map((card) => (
           <EngagedCreator
             key={card.id}

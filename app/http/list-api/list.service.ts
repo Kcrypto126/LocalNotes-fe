@@ -23,10 +23,11 @@ class ListService extends AppHttpService{
       
       })
     }
-    async fethFollowingList(){
+    async fethFollowingList(category?:string){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
-        path: "/following-lists"
+        path: "/following-lists",
+        query: { category }
       })
     }
     async fethSimilarList(){
