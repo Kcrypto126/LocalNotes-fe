@@ -132,7 +132,43 @@ const ListCardSlider = () => {
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth <= 767 : false
 );
-const cardsPerPage = isMobile ? 1 : 3;
+  const [isTablet, setIsTablet] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 767 && window.innerWidth <= 1280 : false
+);
+const [isLaptop, setIsLaptop] = useState<boolean>(() =>
+  typeof window !== "undefined" ? window.innerWidth > 1280 && window.innerWidth <= 1440 : false
+);
+
+useEffect(() => {
+  if (typeof window === "undefined") return;
+
+  const handleResize = () => {
+    const width = window.innerWidth;
+    setIsMobile(width <= 767);
+    setIsTablet(width > 767 && width <= 1280);
+    setIsLaptop(width > 1280 && width <= 1440);
+  };
+
+  handleResize();
+
+  window.addEventListener("resize", handleResize);
+  return () => {
+    window.removeEventListener("resize", handleResize);
+  };
+}, []);
+
+const cardsPerPage = (() => {
+  switch (true) {
+    case isMobile:
+      return 1;
+    case isTablet:
+      return 2;
+    case isLaptop:
+      return 3;
+    default:
+      return 4;
+  }
+})();
 const maxIndex = mockData.length - cardsPerPage;
 
   useEffect(() => {
@@ -208,7 +244,7 @@ const maxIndex = mockData.length - cardsPerPage;
         </div>
       </div>
 
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden pb-3">
         <div
           className="flex transition-transform duration-500 ease-in-out gap-6 mt-6"
           style={{
@@ -219,7 +255,7 @@ const maxIndex = mockData.length - cardsPerPage;
             <div
               key={card.id}
               className="flex-shrink-0"
-              style={{ width: `calc(${100 / cardsPerPage}% - 1rem)` }}
+              style={{ width: `calc(${100 / cardsPerPage}%)` }}
             >
               <LandingListCard {...card} />
             </div>

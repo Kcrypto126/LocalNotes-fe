@@ -11,13 +11,11 @@ const CardGrid: React.FC<GridProps> = ({
   gap = 4, 
   viewMode 
 }) => {
-  // Grid classes for different view modes
   const getGridClasses = () => {
     if (viewMode === "list") {
-      return "grid-cols-1"; // Always single column for list view
+      return "grid-cols-1"; 
     }
-    
-    // Grid view with responsive columns
+
     const gridCols = {
       1: 'grid-cols-1',
       2: 'grid-cols-1 md:grid-cols-2',

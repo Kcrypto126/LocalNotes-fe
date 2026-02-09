@@ -60,11 +60,11 @@ const useSimilarUsers = (userId: string) => {
   };
 };
 
-const useFollowingLists = () => {
-  // Fixed: Remove unnecessary " + 1" from key
+const useFollowingLists = (id:string) => {
+
   const { data, isLoading, error } = useSWR(
-    ['listService', 'fetchFollowingList'],
-    SWRFetcher(() => listService.fethFollowingList())
+    ['listService', 'fetchFollowingList', id],
+    SWRFetcher(() => listService.fethFollowingList(id))
   );
   
   return { 
@@ -92,14 +92,18 @@ const useSimilarLists = () => {
   };
 };
 
+  const fetchCategories =()=>{
     const {
       data: categories,
       isLoading:categoriesLoading,
       error:categoriesError,
       
     } = useSWR(
-      "homeSrevice.fetchCategories" + 1,
+      "homeService.fetchCategories" + 1,
       SWRFetcher(() => homeService.fetchCategories())
     );
 
-export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists, categories,};
+    return {categories}
+  }
+
+export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists, fetchCategories};

@@ -15,6 +15,7 @@ export interface Category {
 interface SimilarListCardProps extends Category {
   is_pinned?: boolean;
   onPinChange?: (id: string, newPinnedState: boolean) => void;
+  onClick?: () => void;
 }
 
 const SimilarListCard: React.FC<SimilarListCardProps> = ({
@@ -23,6 +24,7 @@ const SimilarListCard: React.FC<SimilarListCardProps> = ({
   metadata,
   is_pinned = false,
   onPinChange,
+  onClick
 }) => {
   const [localPinnedState, setLocalPinnedState] = useState(is_pinned);
   const [pinnedLoading, setPinnedLoading] = useState(false);
@@ -50,7 +52,7 @@ const SimilarListCard: React.FC<SimilarListCardProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow">
+    <div className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-shadow" onClick={() => onClick}>
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-3">

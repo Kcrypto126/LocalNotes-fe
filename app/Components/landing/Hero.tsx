@@ -64,8 +64,8 @@ export default function Hero() {
             100% { opacity: 1; transform: translateY(0); }
           }
         `}</style>
-        <div className="flex items-center w-11/12 mx-auto max-w-screen-2xl relative z-10">
-          <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[50%] 2xl:w-[55%] pt-20 lg:pt-32 2xl:pt-[157px] text-black pb-12 lg:pb-40 xl:pb-[200px]">
+        <div className="flex items-center w-11/12 max-xl:gap-6 mx-auto max-w-screen-2xl relative z-10 max-md:py-8 lg: pb-36 xl:pb-48 xl:pt-12">
+          <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[50%] 2xl:w-[55%] text-black ">
             <h1 className="text-[40px] lg:text-[56px] xl:text-6xl 2xl:text-7xl font-semibold lg:leading-20 2xl:leading-[90px]">
               <span className="relative">
                 Discover{" "}
@@ -84,12 +84,12 @@ export default function Hero() {
             </p>
             <div className="w-full xl:max-w-lg 2xl:max-w-xl">
               <div className="flex items-center gap-x-4">
-                <UiButton className="bg-primary text-white text-base w-1/2 max-w-[173px] lg:text-xl rounded-xl text-center px-5 lg:px-10 py-3" to="/sign-in" >
+                <UiButton className="bg-primary text-white text-base w-1/2 text-nowrap max-w-[173px] lg:text-xl rounded-xl text-center px-5 lg:px-10 py-3" to="/sign-in" >
                   Create a list
                 </UiButton>
                 <UiButton
                 onClick={() => setOpenWaitlist(true)}
-                  className="text-white bg-black flex-center text-base w-1/2 lg:text-xl rounded-xl px-3 lg:px-10 py-3"
+                  className="text-white bg-black flex-center text-base w-1/2 lg:text-xl text-nowrap rounded-xl px-3 lg:px-10 py-3"
                   backIcon={<Icon icon="mdi:arrow-right" className="" type="button"  />}
                 >
                   Join The Waitlist
@@ -131,9 +131,9 @@ export default function Hero() {
                     className="w-8 h-8 lg:w-12 lg:h-12 rounded-full border-2 border-white"
                   />
                 </div>
-                <div>
+                <div className="text-xs md:text-sm">
                   <span className="inline-flex items-center gap-x-1.5"><span className="font-semibold">5.0</span> <Icon icon="solar:star-bold" width="18" height="18"  style={{color: '#FFAE00'}} /> doesn't mean <span>you'll love it.</span></span>
-                  <div className="flex items-center gap-1 text-sm text-black">
+                  <div className="flex items-center gap-1  text-black">
                     <span>Explore through people who get you</span>
                   </div>
                 </div>
@@ -141,7 +141,7 @@ export default function Hero() {
             </div>
           </div>
 
-           <div className="hidden md:grid grid-cols-2 gap-3 max-w-[700px] max-h-[860px]">
+           <div className="hidden md:grid grid-cols-2 gap-3 md:w-[43%] lg:w-[60%] xl:w-[50%] 2xl:w-[45%] md:pt-16 max-w-[700px] md:max-h-140 lg:max-h-[700px]">
             <div className="col-one flex flex-col space-y-3 w-full">
                 <div className="flex h-[28%] gap-x-3">
                   <div

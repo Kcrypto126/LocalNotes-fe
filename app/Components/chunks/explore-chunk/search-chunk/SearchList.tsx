@@ -282,53 +282,56 @@ const SearchList = () => {
 
   return (
     <div className="">
-      <div className="bg-light py-8 px-4 relative flex items-center justify-center h-fit lg:h-[196px]">
+      <div className="bg-light py-4 sm:py-6 md:py-8 px-3 sm:px-4 relative flex items-center justify-center h-fit lg:h-[196px]">
         <img
           src={bg}
           alt=""
-          className="absolute top-0 right-0 hidden lg:block h-[196px]"
+          className="absolute top-0 right-0 hidden 2xl:block h-[196px]"
         />
         <img
           src={reversed}
           alt=""
-          className="absolute top-0 left-0 hidden lg:block h-[196px]"
+          className="absolute top-0 left-0 hidden 2xl:block h-[196px]"
         />
-        <div className="bg-white rounded-md lg:rounded-2xl shadow-sm border border-gray-200 overflow-hidden mx-auto w-full lg:max-w-6xl">
-          <div className="flex items-center">
-            <div className="flex items-center flex-1 px-2 py-2.5 lg:px-6 lg:py-4">
+        <div className="bg-white rounded-lg md:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 overflow-hidden mx-auto w-full lg:max-w-6xl">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-0">
+            {/* Search Input Section */}
+            <div className="flex items-center flex-1 px-2 sm:px-3 md:px-4 lg:px-6 py-2 sm:py-2.5 lg:py-4">
               <Icon
                 icon="ph:magnifying-glass"
-                className="w-3 h-3 lg:w-6 lg:h-6 text-gray-400 mr-1.5 lg:mr-3"
+                className="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-gray-400 mr-1 sm:mr-2 lg:mr-3 flex-shrink-0"
               />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Search for lists, lists, users, businesses ..."
-                className="flex-1 outline-none text-sm lg:text-base text-gray-700 placeholder-gray-400"
+                placeholder="Search lists, users, businesses..."
+                className="flex-1 outline-none text-xs sm:text-sm md:text-base lg:text-base text-gray-700 placeholder-gray-400 min-w-0"
               />
               {searchQuery && (
                 <button
                   onClick={handleClearSearch}
-                  className="ml-1 lg:ml-2 p-1 text-gray-400 hover:text-gray-600"
+                  className="ml-1 sm:ml-2 p-0.5 sm:p-1 text-gray-400 hover:text-gray-600 flex-shrink-0"
                 >
-                  <Icon icon="ph:x" className="w-3 h-3 lg:w-4 lg:h-4" />
+                  <Icon icon="ph:x" className="w-3 h-3 sm:w-4 sm:h-4 lg:w-4 lg:h-4" />
                 </button>
               )}
             </div>
 
-            <div className="relative border-l border-gray-200">
+            {/* Search By Dropdown - Hidden on Mobile, shown on SM+ */}
+            <div className="hidden sm:flex relative border-t sm:border-l sm:border-t-0 border-gray-200">
               <button
                 onClick={() => setShowSearchByDropdown(!showSearchByDropdown)}
-                className="flex items-center gap-1 lg:gap-2 px-2 py-2.5 lg:px-6 lg:py-4 text-gray-700 hover:bg-gray-50"
+                className="flex items-center gap-1 md:gap-2 px-2 sm:px-3 md:px-4 lg:px-6 py-2 sm:py-2.5 lg:py-4 text-gray-700 hover:bg-gray-50 text-xs md:text-sm lg:text-base whitespace-nowrap"
               >
-                <span className="font-medium text-xs lg:text-base text-nowrap">Search By</span>
-                <Icon icon="ph:caret-down" className="w-3 lg:w-5 h-3 lg:h-5" />
+                <span className="font-medium hidden md:inline">Search By</span>
+                <span className="font-medium md:hidden text-xs">By</span>
+                <Icon icon="ph:caret-down" className="w-3 h-3 sm:w-4 sm:h-4 lg:w-5 lg:h-5" />
               </button>
 
               {showSearchByDropdown && (
-                <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-10">
+                <div className="absolute right-0 top-full mt-2 w-40 sm:w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-10">
                   {searchByOptions.map((option) => (
                     <button
                       key={option}
@@ -336,7 +339,7 @@ const SearchList = () => {
                         setSearchBy(option);
                         setShowSearchByDropdown(false);
                       }}
-                      className={`w-full text-left px-4 py-2 hover:bg-gray-50 ${
+                      className={`w-full text-left px-3 sm:px-4 py-2 text-xs sm:text-sm hover:bg-gray-50 ${
                         searchBy === option
                           ? "bg-orange-50 text-orange-600"
                           : "text-gray-700"
@@ -348,6 +351,8 @@ const SearchList = () => {
                 </div>
               )}
             </div>
+
+            {/* Search Button */}
             <button
               onClick={handleSearch}
               disabled={isLoading || !searchQuery.trim()}
@@ -355,21 +360,45 @@ const SearchList = () => {
                 isLoading || !searchQuery.trim()
                   ? "bg-orange-300 cursor-not-allowed"
                   : "bg-orange-500 hover:bg-orange-600"
-              } text-white px-2 py-2 lg:px-8 lg:py-4 flex items-center gap-1 lg:gap-2 font-medium transition-colors`}
+              } text-white px-2 sm:px-3 md:px-4 lg:px-8 py-2 sm:py-2.5 lg:py-4 flex items-center justify-center sm:justify-start gap-1 md:gap-2 font-medium transition-colors text-xs sm:text-sm lg:text-base border-t sm:border-l border-gray-200 sm:border-t-0`}
             >
               {isLoading ? (
                 <>
-                  <Icon icon="ph:spinner" className="w-3 h-3 lg:w-5 lg:h-5 animate-spin" />
-                  <span className="text-xs lg:text-base">Searching...</span>
+                  <Icon icon="ph:spinner" className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-5 lg:h-5 animate-spin flex-shrink-0" />
+                  <span className="hidden sm:inline">Searching...</span>
                 </>
               ) : (
                 <>
-                  <span className="text-xs lg:text-base">Search</span>
-                  <Icon icon="ph:magnifying-glass-bold" className="w-3 h-3 lg:w-5 lg:h-5" />
+                  <span className="hidden sm:inline">Search</span>
+                  <Icon icon="ph:magnifying-glass-bold" className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-5 lg:h-5 flex-shrink-0" />
                 </>
               )}
             </button>
           </div>
+
+          {/* Mobile Search By Dropdown */}
+          {showSearchByDropdown && (
+            <div className="sm:hidden border-t border-gray-200 bg-gray-50">
+              <div className="flex flex-wrap gap-1 p-2">
+                {searchByOptions.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => {
+                      setSearchBy(option);
+                      setShowSearchByDropdown(false);
+                    }}
+                    className={`px-3 py-1.5 text-xs rounded-md transition-colors ${
+                      searchBy === option
+                        ? "bg-orange-600 text-white"
+                        : "bg-white text-gray-700 border border-gray-200"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
       {isLoading && (
@@ -590,7 +619,7 @@ const SearchList = () => {
           )}
         </div>
       ) : !isLoading && !error && !hasSearched ? (
-        <div className="flex flex-col items-center justify-center py-10 lg:py-20">
+        <div className="flex flex-col items-center justify-center py-10">
           {/* <Icon icon="ph:magnifying-glass" className="w-24 h-24 text-gray-300 mb-4" />
           <h3 className="text-xl font-semibold text-gray-700 mb-2">Start Your Search</h3>
           <p className="text-gray-500">Enter a search term and click Search to see results</p> */}

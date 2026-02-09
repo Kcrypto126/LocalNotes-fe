@@ -11,12 +11,11 @@ import {
 import { PATHS } from "~/router/path";
 import { useNavigate } from "react-router";
 import UserCard from "./UserCard";
-import { useSimilarUsers } from "./useProfileList";
+import { useSimilarUsers, fetchCategories } from "./useProfileList";
 import { useUserStore } from "~/stores/UserStore";
 import SimilarListCard from "~/Components/UI/SimilarListCard";
 import { useListStore } from "~/stores/listStore";
 import SelectDropdown from "~/Components/UI/SelectDropdown"
-import { categories } from "./useProfileList";
 import type { categoriesItemDAO } from "~/http/home-api/type";
 import type { ListItemDAO } from "~/http/list-api/types";
 
@@ -61,12 +60,14 @@ const ProfileList: React.FC = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [favorites, setFavorites] = useState<string[]>(["1", "2", "3"]);
   const [activeTab, setActiveTab] = useState<TabType>("my-lists");
+  const [selectedCategoryId, setSelectedCategoryId] = useState("")
   const { followingList, followingListLoading, followingError, } =
-    useFollowingLists();
+    useFollowingLists(selectedCategoryId);
+  const {categories} = fetchCategories()
   const navigate = useNavigate();
 const categoryNames = categories?.data.map((c:categoriesItemDAO)=> c.name) ?? []
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedLocation,  setSelectedLocation]  = useState<string>('All');
+  // const [selectedLocation,  setSelectedLocation]  = useState<string>('All');
 const [selectedStatus,    setSelectedStatus]    = useState<string>('Published');
 const statusOpts   = ['Published', 'Draft', 'Archived'];
 
@@ -91,6 +92,10 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
       icon: "ph:share-network-fill",
     },
   ];
+
+  useEffect(() => {
+  console.log("Selected category changed:", selectedCategoryId);
+}, [selectedCategoryId]);
 
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
@@ -333,6 +338,11 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
                       id={list.id}
                       name={list.name}
                       metadata={list.metadata}
+                      onClick={() => {
+    console.log("Clicked list:", list);
+    console.log("Category:", list.id);
+    setSelectedCategoryId(list.id);
+  }}
                     />
                   ))}
                 </CardGrid>
