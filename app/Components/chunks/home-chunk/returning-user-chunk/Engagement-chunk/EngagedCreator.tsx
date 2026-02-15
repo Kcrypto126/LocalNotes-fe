@@ -4,6 +4,7 @@ import { useState } from "react";
 import accountServices from "~/http/account-api/account.services";
 import { Link } from "react-router";
 import { PATHS } from "~/router/path";
+import { useUserStore } from "~/stores/UserStore";
 
 interface UserCardProps {
   name: string;
@@ -12,7 +13,7 @@ interface UserCardProps {
   color?: string;
   is_followed: boolean;
   id: string;
-  onFollowChange?: (id: string, newFollowState: boolean) => void; // Optional callback for parent components
+  onFollowChange?: (id: string, newFollowState: boolean) => void; 
 }
 
 const EngagedCreator: React.FC<UserCardProps> = ({
@@ -27,6 +28,8 @@ const EngagedCreator: React.FC<UserCardProps> = ({
   const [followLoading, setFollowLoading] = useState<string | null>(null);
   const [localFollowState, setLocalFollowState] = useState(is_followed);
   const letter = name.charAt(0);
+  const {user} = useUserStore()
+  const isBusiness = user?.account_type === "business";
   const toggleFollow = async (userId: string) => {
     if (followLoading) return;
 
@@ -39,15 +42,14 @@ const EngagedCreator: React.FC<UserCardProps> = ({
         await accountServices.followUser(userId);
       }
 
-      // Update local state
+
       const newFollowState = !localFollowState;
       setLocalFollowState(newFollowState);
 
-      // Notify parent component if callback provided
       onFollowChange?.(userId, newFollowState);
     } catch (err) {
       console.error(`Failed to toggle follow for user ${userId}:`, err);
-      // Revert local state on error
+ 
       setLocalFollowState(localFollowState);
     } finally {
       setFollowLoading(null);
@@ -60,7 +62,9 @@ const EngagedCreator: React.FC<UserCardProps> = ({
         <div className="flex items-center gap-3">
           <Link to={PATHS.DASHBOARD.OTHERPROFILE.url.replace(":id", id)}>
             {avatar ? (
-                <img src={avatar} alt="" />
+                <div className="overflow-clip rounded-full w-10 h-10">
+                  <img src={avatar} alt="" className="w-full h-full object-cover" />
+                </div>
             ): (
                 <div
               className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold ${color || "bg-primary"}`}
@@ -97,7 +101,7 @@ const EngagedCreator: React.FC<UserCardProps> = ({
             </button>
         </div>
       </div>
-      <div className="flex items-center justify-between w-4/5 mx-auto mt-3">
+      <div className="flex items-center justify-between w-11/12 mx-auto mt-3">
         <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
           <span className="flex items-center">
             <Icon icon="ph:thumbs-up-fill" className="text-blue-500 w-4 h-4" />

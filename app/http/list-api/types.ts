@@ -128,3 +128,34 @@ export type communityPickItem = {
   primary_image: string;
   created_at: string;
 };
+
+// types.ts - Add these types to your existing types file
+
+export interface Comment {
+  id: string;
+  list: string;
+  parent: string | null;
+  content: string;
+  account: {
+    id: string;
+    name: string;
+    profile_image: string | null;
+  };
+  replies_count: number;
+  created_at: string;
+  likes_count: number;
+  is_liked?: boolean; // Optional field for client-side state
+}
+export interface CreateCommentDTO {
+  content: string;
+  parent?: string; 
+}
+
+export interface UpdateCommentDTO {
+  content: string;
+}
+
+export interface CommentsPagination {
+  page: number;
+  parent?: string;
+}

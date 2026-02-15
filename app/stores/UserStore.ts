@@ -20,6 +20,7 @@ export type CombinedUser = {
   id?: string;
   bio?: string;
   list_count?: string;
+  profile_image_url:string;
 };
 
 interface UserState {

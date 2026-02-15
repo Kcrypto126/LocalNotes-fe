@@ -307,7 +307,7 @@ const SearchList = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Search lists, users, businesses..."
-                className="flex-1 outline-none text-xs sm:text-sm md:text-base lg:text-base text-gray-700 placeholder-gray-400 min-w-0"
+                className="lg:flex-1 outline-none text-xs sm:text-sm md:text-base lg:text-base text-gray-700 placeholder-gray-400 min-w-0"
               />
               {searchQuery && (
                 <button
@@ -360,7 +360,7 @@ const SearchList = () => {
                 isLoading || !searchQuery.trim()
                   ? "bg-orange-300 cursor-not-allowed"
                   : "bg-orange-500 hover:bg-orange-600"
-              } text-white px-2 sm:px-3 md:px-4 lg:px-8 py-2 sm:py-2.5 lg:py-4 flex items-center justify-center sm:justify-start gap-1 md:gap-2 font-medium transition-colors text-xs sm:text-sm lg:text-base border-t sm:border-l border-gray-200 sm:border-t-0`}
+              } text-white px-2 sm:px-3 md:px-4 lg:px-8 py-2 sm:py-2.5 lg:py-4 flex items-center justify-center sm:justify-start gap-1 md:gap-2 font-medium transition-colors text-xs sm:text-sm lg:text-base `}
             >
               {isLoading ? (
                 <>
@@ -376,7 +376,7 @@ const SearchList = () => {
             </button>
           </div>
 
-          {/* Mobile Search By Dropdown */}
+          {/* Mobile Search By Dropdown
           {showSearchByDropdown && (
             <div className="sm:hidden border-t border-gray-200 bg-gray-50">
               <div className="flex flex-wrap gap-1 p-2">
@@ -398,7 +398,7 @@ const SearchList = () => {
                 ))}
               </div>
             </div>
-          )}
+          )} */}
         </div>
       </div>
       {isLoading && (

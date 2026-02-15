@@ -82,7 +82,7 @@ const filteredList = list?.filter((card:ListItemDAO) => {
   }
 
   return (
-    <div className="bg-white p-4 pb-8 rounded-xl mt-6">
+    <div className="bg-white p-10 pb-8 rounded-xl mt-6">
       <div className="">
         <div className="flex items-center justify-between mb-6">
           <div>

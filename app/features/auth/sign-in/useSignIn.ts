@@ -7,7 +7,7 @@ import SessionManager, { SessionManagerKeys } from "~/utils/config/SessionManage
 import { useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 import { useUserStore } from "~/stores/UserStore";
-import { googleLogout, useGoogleLogin } from '@react-oauth/google';
+import { googleLogout, useGoogleLogin, GoogleLogin } from '@react-oauth/google';
 
 function useSignIn() {
   const {user, setUser} = useUserStore()
@@ -93,8 +93,11 @@ const [signInData, setSignInData] = useState<signInDAO | null>(null);
     return {data: data?.data ?? null };
   };
   const googleLogin = useGoogleLogin({
-    onSuccess: async (codeResponse)=>{
-      signInWithGoogle({id_token:codeResponse.access_token})
+    onSuccess: async (TokenResponse)=>{
+      console.log(TokenResponse)
+      
+      
+      // signInWithGoogle({id_token:TokenResponse.access_token})
     }
   })
 
