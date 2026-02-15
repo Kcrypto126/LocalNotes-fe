@@ -28,7 +28,7 @@ const smartPickFeatures: SmartPickFeature[] = [
 function SectionTwo() {
   return (
     <div className="bg-lighter">
-      <div className="w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl py-20 lg:py-16 xl:py-20 2xl:py-36 3xl:py-16 text-black flex flex-col gap-y-12 lg:flex-row items-start justify-between">
+      <div className="w-[85%] lg:w-11/12 mx-auto max-w-screen-2xl py-20 lg:py-16  text-black flex flex-col gap-y-12 lg:flex-row items-start justify-between">
         <div className="w-full lg:w-[45%]">
         <SmartPickAnimation />
         </div>

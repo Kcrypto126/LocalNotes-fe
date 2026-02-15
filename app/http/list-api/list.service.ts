@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem, Category, userListDTO, listedDTO } from "./types";
+import type { CreateListDTO, serchDTO, ListItemDAO,listDTO, communityPickItem, Category, userListDTO, listedDTO, Comment, } from "./types";
 
 class ListService extends AppHttpService{
     constructor() {
@@ -105,6 +105,27 @@ class ListService extends AppHttpService{
         method:"get",
         path:"/other-lists",
         query:dto,
+      })
+    }
+async fetchListComments(listId: string, params?: { page?: number; parent?: string }) {
+  return await this.SendRequest<Comment[]>({
+    method: "get",
+    path: `/${listId}/comments`,
+    query: params,  
+  });
+}
+    async createListComment(listId:string, dto:{content:string}, parent?: string){
+      return await this.SendRequest<Comment>({
+        method:"post",
+        path:`/${listId}/comments`,
+        body:dto,
+        query: parent ? { parent } : undefined,
+      })
+    }
+     async likeUnlikeComment(commentId:string){
+      return await this.SendRequest({
+        method:"post",
+        path:`/comments/${commentId}/like`,
       })
     }
     async searchLists(dto:serchDTO){

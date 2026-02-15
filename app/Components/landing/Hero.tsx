@@ -64,7 +64,7 @@ export default function Hero() {
             100% { opacity: 1; transform: translateY(0); }
           }
         `}</style>
-        <div className="flex items-center w-11/12 max-xl:gap-6 mx-auto max-w-screen-2xl relative z-10 max-md:py-8 lg: pb-36 xl:pb-48 xl:pt-12">
+        <div className="flex items-center w-11/12 max-xl:gap-6 mx-auto max-w-screen-2xl relative z-10 max-md:py-8 lg:pb-24 xl:pb-20 2xl:pb-32">
           <div className="w-full md:w-[53%] lg:w-[63%] xl:w-[50%] 2xl:w-[55%] text-black ">
             <h1 className="text-[40px] lg:text-[56px] xl:text-6xl 2xl:text-7xl font-semibold lg:leading-20 2xl:leading-[90px]">
               <span className="relative">
@@ -141,7 +141,7 @@ export default function Hero() {
             </div>
           </div>
 
-           <div className="hidden md:grid grid-cols-2 gap-3 md:w-[43%] lg:w-[60%] xl:w-[50%] 2xl:w-[45%] md:pt-16 max-w-[700px] md:max-h-140 lg:max-h-[700px]">
+           <div className="hidden md:grid grid-cols-2 gap-3 md:w-[43%] lg:w-[60%] xl:w-[50%] 2xl:w-[45%] md:pt-3 max-w-[700px] md:max-h-140 lg:max-h-[700px]">
             <div className="col-one flex flex-col space-y-3 w-full">
                 <div className="flex h-[28%] gap-x-3">
                   <div
