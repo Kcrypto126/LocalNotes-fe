@@ -374,7 +374,7 @@ const Navbar: React.FC<HeaderProps> = ({
 														>
 															<div className="flex gap-3">
 																{/* Notification Icon */}
-																<div className={`p-2 rounded-full text-black flex-shrink-0`}>
+																<div className={`p-2 rounded-full text-black shrink-0`}>
 																	<Icon icon={notificationIcon} className="w-5 h-5" />
 																</div>
 																

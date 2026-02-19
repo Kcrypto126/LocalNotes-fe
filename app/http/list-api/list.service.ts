@@ -131,7 +131,7 @@ async fetchListComments(listId: string, params?: { page?: number; parent?: strin
     async searchLists(dto:serchDTO){
       return await this.SendRequest<ListItemDAO[]>({
         method:"get",
-        path:"/search",
+        path:"/unified-search",
         query:dto,
       })
     }

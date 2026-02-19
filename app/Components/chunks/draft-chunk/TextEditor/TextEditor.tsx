@@ -45,44 +45,29 @@ export default function TextEditor({ value, onChange }: Props) {
       .replace(/<p>\s*(<ol[\s\S]*?>[\s\S]*?<\/ol>)\s*<\/p>/g, "$1");
   };
 
-  const autoSave = useMemo(
-    () =>
-      debounce((editor) => {
-        if (!isDirtyRef.current) return;
+  // const autoSave = useMemo(
+  //   () =>
+  //     debounce((editor) => {
+  //       if (!isDirtyRef.current) return;
 
-        const html = cleanHTML(editor.getHTML());
+  //       const html = cleanHTML(editor.getHTML());
 
-        lastSavedRef.current = html;
-        isDirtyRef.current = false;
+  //       lastSavedRef.current = html;
+  //       isDirtyRef.current = false;
 
-        saveStatusRef.current = "saved";
-        forceRender();
+  //       saveStatusRef.current = "saved";
+  //       forceRender();
 
-        onChange?.(html);
-      }, 1200),
-    [onChange]
-  );
+  //       onChange?.(html);
+  //     }, 1200),
+  //   [onChange]
+  // );
 
   const editor = useEditor({
     extensions,
     content: value,
     shouldRerenderOnTransaction: false,
     immediatelyRender: true,
-    onUpdate: ({ editor }) => {
-      const html = editor.getHTML();
-      const isDirty = html !== lastSavedRef.current;
-
-      if (isDirty) {
-        isDirtyRef.current = true;
-
-        if (saveStatusRef.current !== "saving") {
-          saveStatusRef.current = "saving";
-          forceRender();
-        }
-
-        autoSave(editor);
-      }
-    },
     editorProps: {
       attributes: {
         class: "tiptap-editor focus:outline-none min-h-[150px] p-2",
@@ -95,13 +80,12 @@ export default function TextEditor({ value, onChange }: Props) {
     selector: (ctx) => ({
       canSave:
         !!ctx.editor &&
-        !ctx.editor.isEmpty &&
-        isDirtyRef.current,
+        !ctx.editor.isEmpty
     }),
   });
 
   const handleSave = () => {
-    if (!editor || !canSave) return;
+    if (!editor) return;
 
     const html = cleanHTML(editor.getHTML());
 
@@ -139,7 +123,6 @@ export default function TextEditor({ value, onChange }: Props) {
           <button
             type="button"
             onClick={handleSave}
-            disabled={!canSave}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition
               ${
                 !canSave

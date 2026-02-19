@@ -37,6 +37,13 @@ class AccountService extends AppHttpService {
       body: dto,
     });
   }
+    async createWaitlist(dto: any) {
+    return await this.SendRequest({
+      method: "post",
+      path: `/waitlist`,
+      body: dto,
+    });
+  }
   async getPersonalityProfile() {
     return await this.SendRequest<UserProfileData>({
       method: "get",
@@ -86,6 +93,13 @@ class AccountService extends AppHttpService {
     return await this.SendRequest({
       method: "patch",
       path: "/profile",
+      body:dto
+    });
+  }
+      async updateAccountImage(dto:any) {
+    return await this.SendRequest<profileItemDAO>({
+      method: "patch",
+      path: "/profile-image",
       body:dto
     });
   }

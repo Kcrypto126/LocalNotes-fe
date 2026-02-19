@@ -36,4 +36,5 @@ export type signInDAO ={
     total_likes:number;
     token:string;
     has_completed_walkthrough: boolean;
+    profile_image_url:string;
 }
