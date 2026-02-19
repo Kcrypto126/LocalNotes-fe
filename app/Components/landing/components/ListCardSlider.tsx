@@ -254,7 +254,7 @@ const maxIndex = mockData.length - cardsPerPage;
           {mockData.map((card) => (
             <div
               key={card.id}
-              className="flex-shrink-0"
+              className="shrink-0"
               style={{ width: `calc(${100 / cardsPerPage}%)` }}
             >
               <LandingListCard {...card} />

@@ -4,7 +4,7 @@ import { ActivityFeed } from './activity-feed-chunk/ActivityFeedChunk'
 import EngagementCard from './Engagement-chunk/EngagementCard'
 import MostEngagedSection from './Engagement-chunk/MostEngaged'
 import MyFavoritesDashboard from './Favourite-card-chunk/Favourites'
-import StepperForm from '~/Components/chunks/draft-chunk/StepperForm'
+import CreateListForm from '~/Components/chunks/draft-chunk/StepperForm'
 import { useDraft } from '../../draft-chunk/useDraft'
 import PublishedModal from '../../draft-chunk/PublishedModal'
 import { useUserStore } from '~/stores/UserStore'
@@ -66,7 +66,7 @@ export const ReturningUser = () => {
   
       {openModal && (
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
-          <StepperForm isNew={false} close={() => setOpenModal(false)} />
+          <CreateListForm isNew={false} close={() => setOpenModal(false)} />
         </div>
       )}
 

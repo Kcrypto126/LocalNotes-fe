@@ -1,11 +1,11 @@
-import { Icon } from '@iconify/react';
-import { useState } from 'react';
-import CreatorCard from '../../../UI/CreatorCard';
-import PlaceCard from '~/Components/UI/PlaceCard';
-import TrendingLists from '../trending-chunk/TrendingList';
-import { useCommunityPicks } from './useDiscover';
-import { useGetCreators } from './useDiscover';
-import { useUserStore } from '~/stores/UserStore';
+import { Icon } from "@iconify/react";
+import { useState, useMemo } from "react";
+import CreatorCard from "../../../UI/CreatorCard";
+import PlaceCard from "~/Components/UI/PlaceCard";
+import TrendingLists from "../trending-chunk/TrendingList";
+import { useCommunityPicks } from "./useDiscover";
+import { useGetCreators } from "./useDiscover";
+import { useUserStore } from "~/stores/UserStore";
 
 // Loading components
 const PlaceCardSkeleton = () => (
@@ -37,44 +37,44 @@ const CreatorCardSkeleton = () => (
 const DiscoverySections = () => {
   const { user } = useUserStore();
   const account_type = user?.account_type;
-  
+
   // Use the hooks with proper error handling
-  const { 
-    community: communityPicks = [], 
-    isLoading: isCommunityLoading, 
-    error: communityError 
+  const {
+    community: communityPicks = [],
+    isLoading: isCommunityLoading,
+    error: communityError,
   } = useCommunityPicks();
-  
-  const { 
-    creators = [], 
-    isLoading: isCreatorsLoading, 
-    error: creatorsError 
-  } = useGetCreators(account_type || ''); // Provide fallback empty string
 
-  const mockCreators = [
-    { letter: 'G', bgColor: 'bg-green-400', name: 'Gerda', verified: true, description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', followers: 201, people: ['Zaid', 'Lynk'] },
-    { letter: 'C', bgColor: 'bg-orange-300', name: 'Caryln', verified: true, description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', followers: 201, people: ['Zaid', 'Lynk'] },
-    { letter: 'O', bgColor: 'bg-blue-400', name: 'Oralie', verified: true, description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', followers: 201, people: ['Zaid', 'Lynk'] },
-    { letter: 'V', bgColor: 'bg-teal-300', name: 'Verity', verified: true, description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit...', followers: 201, people: ['Zaid', 'Lynk'] }
-  ];
+  const {
+    creators = [],
+    isLoading: isCreatorsLoading,
+    error: creatorsError,
+  } = useGetCreators(account_type || ""); // Provide fallback empty string
 
-  // Use actual data if available, otherwise fallback to mock data
-  const displayCreators = creators.length > 0 ? creators : mockCreators;
+  const displayCreators = creators;
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleCreators = useMemo(() => {
+    if (showAll) return displayCreators;
+    return displayCreators.slice(0, 6);
+  }, [displayCreators, showAll]);
 
   return (
     <div className="bg-gray-50 min-h-screen py-6 px-[3%]">
       <div className="mx-auto space-y-8">
         <TrendingLists />
-        
+
         {/* Community Pick and Discover New Creators */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Community Pick Section */}
-          <section className='col-span-2'>
+          <section className="col-span-2">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
-                <h2 className="text-2xl text-gray-900 madimi-one-regular">Community Pick</h2>
+                <h2 className="text-2xl text-gray-900 madimi-one-regular">
+                  Community Pick
+                </h2>
                 <span className="px-2 py-1 bg-gray-200 rounded-full text-sm text-gray-600">
-                  ({isCommunityLoading ? '...' : communityPicks.length})
+                  ({isCommunityLoading ? "..." : communityPicks.length})
                 </span>
               </div>
             </div>
@@ -97,13 +97,13 @@ const DiscoverySections = () => {
               ) : communityPicks.length > 0 ? (
                 // Actual data
                 communityPicks.map((place) => (
-                  <PlaceCard 
+                  <PlaceCard
                     key={place.id}
                     share_count={place.share_count}
                     shares_summary={place.shares_summary}
                     notes={place.notes}
                     name={place.name}
-                    className="w-full lg:w-[49%]" 
+                    className="w-full lg:w-[49%]"
                   />
                 ))
               ) : (
@@ -115,7 +115,9 @@ const DiscoverySections = () => {
             </div>
 
             <button className="w-full mt-4 py-2 text-sm text-gray-600 hover:text-gray-900 flex items-center justify-center gap-2">
-              <span>All List ({isCommunityLoading ? '...' : communityPicks.length})</span>
+              <span>
+                All List ({isCommunityLoading ? "..." : communityPicks.length})
+              </span>
               <Icon icon="ph:caret-down" className="w-4 h-4" />
             </button>
           </section>
@@ -124,9 +126,11 @@ const DiscoverySections = () => {
           <section>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
-                <h2 className="text-2xl text-gray-900 madimi-one-regular">Discover New Creators</h2>
+                <h2 className="text-2xl text-gray-900 madimi-one-regular">
+                  Discover New Creators
+                </h2>
                 <span className="px-2 py-1 bg-gray-200 rounded-full text-sm text-gray-600">
-                  ({isCreatorsLoading ? '...' : displayCreators.length})
+                  ({isCreatorsLoading ? "..." : displayCreators.length})
                 </span>
               </div>
             </div>
@@ -137,7 +141,11 @@ const DiscoverySections = () => {
               </div>
             )}
 
-            <div className="space-y-3">
+            <div
+              className={`space-y-3 overflow-y-auto transition-all duration-300 ${
+                showAll ? "max-h-[750px]" : "max-h-[650px]"
+              }`}
+            >
               {isCreatorsLoading ? (
                 // Loading state for creators
                 <>
@@ -146,9 +154,18 @@ const DiscoverySections = () => {
                   <CreatorCardSkeleton />
                   <CreatorCardSkeleton />
                 </>
-              ) : displayCreators.length > 0 ? (
-                displayCreators.map((creator, index) => (
-                  <CreatorCard key={index} {...creator} />
+              ) : visibleCreators.length > 0 ? (
+                visibleCreators.map((creator, index) => (
+                  <CreatorCard
+                    key={index}
+                    id={creator.id}
+                    name={creator.name}
+                    profile_image={creator.profile_image}
+                    followers_count={creator.followers_count}
+                    is_followed={creator.is_followed}
+                    account_type={creator.account_type}
+                    num_lists={creator.num_lists}
+                  />
                 ))
               ) : (
                 // Empty state
@@ -158,10 +175,22 @@ const DiscoverySections = () => {
               )}
             </div>
 
-            <button className="w-full mt-4 py-2 text-sm text-gray-600 hover:text-gray-900 flex items-center justify-center gap-2">
-              <span>All List ({isCreatorsLoading ? '...' : displayCreators.length})</span>
-              <Icon icon="ph:caret-down" className="w-4 h-4" />
-            </button>
+            {displayCreators.length > 6 && (
+              <button
+                onClick={() => setShowAll(!showAll)}
+                className="w-full mt-4 py-2 text-sm text-gray-600 hover:text-gray-900 flex items-center justify-center gap-2"
+              >
+                <span>
+                  {showAll
+                    ? "Show Less"
+                    : `Show All (${displayCreators.length})`}
+                </span>
+                <Icon
+                  icon="ph:caret-down"
+                  className={`w-4 h-4 transition-transform ${showAll ? "rotate-180" : ""}`}
+                />
+              </button>
+            )}
           </section>
         </div>
       </div>

@@ -49,6 +49,10 @@ export const PATHS = {
         SMARTPICK:{
             url:"/dashboard/smart-pick/:id",
             path:"./features/dashboard/smart-pick/DetailedView.tsx"
+        },
+        LIST:{
+            url:"/dashboard/list/:id",
+            path:"./features/dashboard/list/index.tsx"
         }
     },
     BUSINESSDASHBOARD:{

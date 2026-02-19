@@ -389,7 +389,7 @@ export default function TagManager() {
             )}
           </div>
           {/* Inner Tags */}
-          <div className="relative flex items-center max-w-[300px] flex-shrink-0">
+          <div className="relative flex items-center max-w-[300px] shrink-0">
             <div className="flex items-center gap-2 pr-2 overflow-x-auto">
               {innerTags.map((tag, index) => (
                 <div

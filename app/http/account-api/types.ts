@@ -8,6 +8,7 @@ export interface profileItemDAO {
   total_likes: number;
   bio?: string;
   list_count?: string;
+  profile_image_url:string;
 }
 
 export type profileDAO = {
@@ -61,6 +62,7 @@ export interface topCreatorItem {
   account_type: string;
   followers_count: number;
   is_followed: boolean;
+  num_lists:number;
 }
 
 export interface topCreatorDAO{

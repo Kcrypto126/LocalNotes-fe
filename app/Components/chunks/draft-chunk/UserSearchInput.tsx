@@ -108,7 +108,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = React.memo(({
             <input
               type="text"
               // The key fix: This component handles its own local state, 
-              // minimizing re-renders in the parent StepperForm.
+              // minimizing re-renders in the parent CreateListForm.
               value={usernameInput}
               onChange={(e) => setUsernameInput(e.target.value)}
               placeholder="Search for users..."
@@ -158,7 +158,7 @@ const UserSearchInput: React.FC<UserSearchInputProps> = React.memo(({
                         : 'hover:bg-gray-50'
                     }`}
                   >
-                    <div className="flex-shrink-0">
+                    <div className="shrink-0">
                       <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
                        <Icon icon={"ph:user"}  className="w-4 h-4 text-orange-600" /> {/* Iconify: ph:user -> Lucide: User */}
                       </div>

@@ -5,6 +5,7 @@ import listService from "~/http/list-api/list.service";
 import recommendationsService from "~/http/recommendations-api/recommendations.service";
 import homeService from '~/http/home-api/home.service';
 import type { categoriesItemDAO } from '~/http/home-api/type';
+import accountServices from '~/http/account-api/account.services';
 
 interface UseProfileParams {
   category?: string;
@@ -106,4 +107,6 @@ const useSimilarLists = () => {
     return {categories}
   }
 
-export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists, fetchCategories};
+
+
+export { useProfile, useSimilarUsers, useFollowingLists, useSimilarLists, fetchCategories };

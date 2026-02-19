@@ -63,6 +63,7 @@ export interface CreateListDTO {
   others_can_comment?: boolean;
   others_can_share?: boolean;
   shared_with?: string[];
+  status:string;
 }
 export interface ListItemDAO {
   id:string;

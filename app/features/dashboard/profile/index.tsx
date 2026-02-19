@@ -2,7 +2,8 @@ import React, {useState, useEffect} from 'react'
 import ProfileList from '~/Components/chunks/profile-chunk/ProfileList'
 import ProfileHeader from '~/Components/chunks/profile-chunk/ProfileOverview'
 import { useUserStore } from '~/stores/UserStore'
-import StepperForm from '~/Components/chunks/draft-chunk/StepperForm'
+import CreateListForm from '~/Components/chunks/draft-chunk/StepperForm'
+import EditListForm from '~/Components/chunks/draft-chunk/EditListForm'
 import PublishedModal from '~/Components/chunks/draft-chunk/PublishedModal'
 import DraftedModal from '~/Components/chunks/draft-chunk/DraftModal'
 import { useListStore } from '~/stores/listStore'
@@ -47,6 +48,7 @@ const index = () => {
         following={user?.followers_count || 0}
         likes={user?.total_likes?.toString() || ""}
         bio={user?.bio || ""}
+        profile_image_url={user?.profile_image_url || ""}
         externalLinks={[
           { platform: "linkedin", url: "https://linkedin.com" },
           { platform: "facebook", url: "https://facebook.com" },
@@ -60,8 +62,8 @@ const index = () => {
         {h.showEditForm === true &&  (
       
       <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
-        <StepperForm
-        id={h.editFormId}
+        <EditListForm
+        id={h.editFormId || ""}
         isNew={false}
         close={() => h.closeEditForm()}
       />
