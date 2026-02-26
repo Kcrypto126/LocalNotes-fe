@@ -229,7 +229,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
               const fullCategory = h.categories?.find((cat: any) => cat.id === selected?.value);
               setStepOneData({ category: fullCategory });
             }}
-            defaultValue={h?.existing?.data?.category || stepOneData.category}
+            
           />
         </div>
 
@@ -307,7 +307,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     const basePayload = {
       items: stepOneData.items,
       name: stepOneData.name,
-      category: stepOneData.category.id || getCategoryId(stepOneData.category.name, h.categories ?? []),
+      category: getCategoryId(stepOneData.category.name, h.categories ?? []) ?? stepOneData.category.id,
       location: stepOneData.location,
       notes: stepOneData.notes,
       privacy: getSharedOption(stepOneData.shareOption),

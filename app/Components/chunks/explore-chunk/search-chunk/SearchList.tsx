@@ -288,6 +288,7 @@ const SearchList = () => {
         <div className="w-96 overflow-y-auto space-y-4">
           {searchedLists.map((card) => (
             <ListCard key={card.id} title={card.name} id={card.id} published_at={card.created_at}
+            isMap={true}
               description={card.notes} reactions={card.likes} saves={card.saves}
               shares={card.shared_with.length} is_pinned={card.isPinned}
               is_followed={card.account_is_followed} location={card.location}

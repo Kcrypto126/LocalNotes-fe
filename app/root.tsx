@@ -37,15 +37,15 @@ export const links: Route.LinksFunction = () => [
     href:"https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
   }
 ];
-// export function HydrateFallback() {
-//   return (
-//     <div className="flex items-center justify-center h-screen w-screen bg-white">
-//       <div className="text-gray-700 text-lg font-medium animate-pulse">
-//         Loading your experience...
-//       </div>
-//     </div>
-//   );
-// }
+export function HydrateFallback() {
+  return (
+    <div className="flex items-center justify-center h-screen w-screen bg-white">
+      <div className="text-gray-700 text-lg font-medium animate-pulse">
+        Loading your experience...
+      </div>
+    </div>
+  );
+}
 export function Layout({ children }: { children: React.ReactNode }) {
   const CLIENTID = Environment.GOOGLE_CLIENT_ID
   return (

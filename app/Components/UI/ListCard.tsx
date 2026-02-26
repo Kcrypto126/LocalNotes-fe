@@ -14,6 +14,7 @@ import { PATHS } from "~/router/path";
 
 interface CardProps {
   id: string;
+  isMap?:boolean;
   title: string;
   published_at: string;
   description: string;
@@ -56,6 +57,7 @@ const ListCard: React.FC<CardProps> = ({
   is_followed,
   account,
   onPinChange,
+  isMap,
   personality_color,
   tags,
 }) => {
@@ -219,7 +221,7 @@ const ListCard: React.FC<CardProps> = ({
   }
 
   return (
-    <div className="h-full max-h-[380px] flex flex-col">
+    <div className={`${isMap ? "h-fit" : "h-full"} max-h-[380px] flex flex-col`}>
       <div className="bg-white rounded-xl flex-1 flex flex-col p-4 shadow-sm border border-gray-100">
         <div className="flex items-start justify-between mb-1 shrink-0">
           <div className="flex items-start space-x-3 flex-1">

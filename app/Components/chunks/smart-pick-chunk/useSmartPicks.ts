@@ -45,16 +45,13 @@ const useCreateConversation = () => {
   return { createConversation };
 };
 
-const useGetDetailedConversation =(id:string) =>{
-  const {data , isLoading, error }= useSWR(
-    "smartPickServices.fetchDetailedConversations(id)" + 1,
-        SWRFetcher(()=>
-      smartPickServices.fetchDetailedConversations(id)
-    )
-  )
-  console.log(data?.data)
+const useGetDetailedConversation = (id: string) => {
+  const { data, isLoading, error } = useSWR(
+    id ? `smartPickServices.fetchDetailedConversations(${id})` : null,
+    SWRFetcher(() => smartPickServices.fetchDetailedConversations(id))
+  );
 
-  return{detailedConversation: data?.data, detailedLoading:isLoading, error}
-}
+  return { detailedConversation: data?.data, detailedLoading: isLoading, error };
+};
 
 export {useGetPreviousConversations, useCreateConversation, useGetDetailedConversation}
