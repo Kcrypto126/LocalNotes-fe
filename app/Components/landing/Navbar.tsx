@@ -15,7 +15,7 @@ function Navbar() {
 
   return (
     <div className="bg-white">
-      <nav className="max-w-screen-2xl py-3.5 lg:py-7 mx-auto w-[85%] md:w-11/12 flex items-center justify-between relative">
+      <nav className="max-w-screen-2xl py-3.5 mx-auto w-[85%] md:w-11/12 flex items-center justify-between relative">
         <Icon
           icon="icon-park:hamburger-button"
           width="20.44"

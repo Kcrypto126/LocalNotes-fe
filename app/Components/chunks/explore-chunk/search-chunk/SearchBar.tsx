@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Icon } from "@iconify/react";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import { Environment } from "~/utils/config/environment.config";
 import type { SearchFilters, SearchTypeEnum } from "~/http/search-api/type";
 

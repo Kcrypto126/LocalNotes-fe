@@ -39,9 +39,11 @@ const index = () => {
       return `${color} `
     }).flat()
     
-    const gradientStyle = {
-      background: `linear-gradient(90deg, ${gradientStops.join(", ")})`
-    };
+  const topColors = sortedColors.slice(0, 3).map(([color]) => color);
+
+  const gradientStyle = {
+    background: `linear-gradient(135deg, ${topColors[0]} 0%, ${topColors[1] || topColors[0]} 50%, ${topColors[2] || topColors[1] || topColors[0]} 100%)`,
+  };
 
   const handleStartChat = () => {
     setChatMode("conversation");
@@ -317,7 +319,7 @@ const index = () => {
         </div>
         )}
 
-        <div>
+        {/* <div>
           <h3 className="font-bold text-gray-900 mb-4">
             Find places just around the corner
           </h3>
@@ -326,7 +328,7 @@ const index = () => {
               Map placeholder
             </div>
           </div>
-          {/* <div className="space-y-3">
+          <div className="space-y-3">
             {[1, 2].map((i) => (
               <div
                 key={i}
@@ -353,8 +355,8 @@ const index = () => {
                 />
               </div>
             ))}
-          </div> */}
-        </div>
+          </div>
+        </div> */}
       </div>
       {personalityPick && (
         <ColorPersonalityQuiz 

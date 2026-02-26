@@ -11,7 +11,7 @@ import Map from "../../UI/Map";
 import { useDraft } from "./useDraft";
 import UserSearchInput from "./UserSearchInput";
 import { enqueueSnackbar } from "notistack";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import accountServices from "~/http/account-api/account.services";
 import type { searchUserDAO } from "~/http/account-api/types";
 import type { Tag, Item } from "~/http/list-api/types";
