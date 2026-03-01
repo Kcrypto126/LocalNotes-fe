@@ -1,5 +1,5 @@
 import { AppHttpService } from "..";
-import type { similarCreatorItem } from "./types";
+import type { similarCreatorItem, similarUserScore } from "./types";
 
 class RecommendationService extends AppHttpService{
     constructor() {
@@ -13,7 +13,12 @@ async fetchSimilarUsers(userId:string){
         path:`/users/${userId}/similar-users`,
        }) 
     }
-
+async fetchSimilarScores(userId:string){
+       return await this.SendRequest<similarUserScore>({
+        method:"get",
+        path:`/users/${userId}/similarity`,
+       }) 
+    }
     
 }
 

@@ -1,11 +1,16 @@
 import { useGetPreviousConversations } from "./useSmartPicks";
 import { formatDate } from "~/utils/helpers/ui-helpers";
-import {Link} from "react-router"
+import { useParams, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
 
 const PreviousConversationsSection = () => {
-  const h= useGetPreviousConversations();
+  const h = useGetPreviousConversations();
+  const navigate = useNavigate();
 
+  const handleConversationClick = (id: string) => {
+    navigate(`/dashboard/smart-pick/${id}`);
+  };
+  const { id } = useParams<{ id: string }>();
   // Loading State
   if (h.previousConvoLoading) {
     return (
@@ -18,7 +23,7 @@ const PreviousConversationsSection = () => {
             <p className="text-sm text-gray-500">Loading conversations...</p>
           </div>
         </div>
-        
+
         {/* Skeleton Loaders */}
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -39,13 +44,13 @@ const PreviousConversationsSection = () => {
   if (h.previousConvoError) {
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-        <div className="rounded-full bg-red-50 p-3 mb-4">
-        </div>
+        <div className="rounded-full bg-red-50 p-3 mb-4"></div>
         <h3 className="text-lg font-medium text-gray-900 mb-2">
           Unable to load conversations
         </h3>
         <p className="text-sm text-gray-500 mb-6 max-w-sm">
-          {h.previousConvoError.message || "There was an error loading your previous conversations."}
+          {h.previousConvoError.message ||
+            "There was an error loading your previous conversations."}
         </p>
         <button
           onClick={() => window.location.reload()}
@@ -61,8 +66,7 @@ const PreviousConversationsSection = () => {
   if (!h.previousConversation?.data?.length) {
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-        <div className="rounded-full bg-blue-50 p-3 mb-4">
-        </div>
+        <div className="rounded-full bg-blue-50 p-3 mb-4"></div>
         <h3 className="text-lg font-medium text-gray-900 mb-2">
           No conversations yet
         </h3>
@@ -76,29 +80,32 @@ const PreviousConversationsSection = () => {
   // Success State - Render Conversations
   return (
     <div>
-        <h3 className="text-xs font-semibold text-gray-500 uppercase mb-3 px-3 pt-2">
-              PREVIOUS PICKS
-            </h3>
-    <div className="space-y-3">
-
-      {h?.previousConversation?.data?.map((group, idx) => (
-        <div key={`${group.created_at}-${idx}`} className="mb-3">
-          <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">
-            {formatDate(group.created_at)}
-          </h4>
-          <div className="space-y-1 mx-2">
-            <Link to={PATHS.DASHBOARD.SMARTPICK.url.replace(":id", group.id)}
-              className="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50  hover:rounded-lg transition-all duration-200 flex items-center justify-between group"
-            >
-              <span className="truncate">{group.label}</span>
-            </Link>
+      <h3 className="text-xs font-semibold text-gray-500 uppercase mb-3 px-3 pt-2">
+        PREVIOUS PICKS
+      </h3>
+      <div className="space-y-3">
+        {h?.previousConversation?.data?.map((group, idx) => (
+          <div key={`${group.created_at}-${idx}`} className="mb-3">
+            <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">
+              {formatDate(group.created_at)}
+            </h4>
+            <div className="space-y-1 mx-2">
+              <div
+                onClick={() => handleConversationClick(group.id)}
+                className={`w-full text-left px-4 py-3 text-sm transition-all duration-200 flex items-center justify-between group rounded-lg ${
+                  id === group.id
+                    ? "bg-orange-50 text-orange-600 font-medium"
+                    : "text-gray-700 hover:bg-gray-50"
+                }`}
+              >
+                <span className="truncate">{group.label}</span>
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
     </div>
   );
 };
 
-export default PreviousConversationsSection
-
+export default PreviousConversationsSection;

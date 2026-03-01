@@ -11,9 +11,13 @@ import accountServices from "~/http/account-api/account.services";
 import { useListStore } from "~/stores/listStore";
 import { Link, useNavigate, useLocation } from "react-router";
 import { PATHS } from "~/router/path";
+import recommendationsService from "~/http/recommendations-api/recommendations.service";
+import { type similarUserScore } from "~/http/recommendations-api/types";
+import { useSimilarScores } from "~/utils/misc/useSimilarScores";
 
 interface CardProps {
   id: string;
+  isMap?:boolean;
   title: string;
   published_at: string;
   description: string;
@@ -56,6 +60,7 @@ const ListCard: React.FC<CardProps> = ({
   is_followed,
   account,
   onPinChange,
+  isMap,
   personality_color,
   tags,
 }) => {
@@ -117,6 +122,8 @@ const ListCard: React.FC<CardProps> = ({
   };
 
   const isUser = user?.id === account.id;
+
+const {similarScores} = useSimilarScores(account.id)
 
   const gradientStops = Object.entries(personality_color || {})
     .sort(([, a], [, b]) => b - a)
@@ -219,7 +226,7 @@ const ListCard: React.FC<CardProps> = ({
   }
 
   return (
-    <div className="h-full max-h-[380px] flex flex-col">
+    <div className={`${isMap ? "h-fit" : "h-full"} max-h-[380px] flex flex-col`}>
       <div className="bg-white rounded-xl flex-1 flex flex-col p-4 shadow-sm border border-gray-100">
         <div className="flex items-start justify-between mb-1 shrink-0">
           <div className="flex items-start space-x-3 flex-1">
@@ -445,6 +452,13 @@ const ListCard: React.FC<CardProps> = ({
               className="w-2.5 h-2.5 sm:w-3 sm:h-3"
             />
             {location.country}
+          </span>
+          <span>
+            {!isUser && similarScores && (
+              <span className="text-xs">
+                {similarScores.reason.overall_score.toFixed(0)}% Match
+              </span>
+            )}
           </span>
         </div>
           <div>

@@ -2,9 +2,10 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Icon } from "@iconify/react";
 import { useSmartPickStore } from "~/stores/smartPickStore";
 import { useCreateConversation } from "./useSmartPicks";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import accountServices from "../../../http/account-api/account.services";
 import type { searchUserDAO } from "~/http/account-api/types";
+import AIRecommendationResult from "./AIRecommendationResult";
 
 interface SelectedUser {
   id: string;
@@ -452,7 +453,7 @@ const OptionMode = () => {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-900">Smart Pick Results</h2>
               <button
-                className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors"
+                className="flex items-center gap-2 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors"
                 onClick={handleNewChat}
               >
                 <Icon
@@ -502,81 +503,82 @@ const OptionMode = () => {
             )}
             
             {store.success && store.currentConversation && (
-              <div className="mb-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl border border-orange-100">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-orange-500 rounded-lg">
-                    <Icon
-                      icon="ph:sparkle-fill"
-                      className="w-6 h-6 text-white"
-                    />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900">
-                    Your Personalized Recommendations
-                  </h3>
-                </div>
+              // <div className="mb-6 p-6 bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl border border-orange-100">
+              //   <div className="flex items-center gap-3 mb-4">
+              //     <div className="p-2 bg-orange-500 rounded-lg">
+              //       <Icon
+              //         icon="ph:sparkle-fill"
+              //         className="w-6 h-6 text-white"
+              //       />
+              //     </div>
+              //     <h3 className="text-2xl font-bold text-gray-900">
+              //       Your Personalized Recommendations
+              //     </h3>
+              //   </div>
 
-                {/* Display current conversation data */}
-                <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
-                  <div className="mb-4">
-                    <h4 className="font-semibold text-gray-900 mb-2">
-                      Selected Options:
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
-                        Occasion: {selectedOccasion}
-                      </span>
-                      <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
-                        Time: {selectedTime}
-                      </span>
-                      <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
-                        {selectedMode}:{" "}
-                        {selectedMode === "Personality"
-                          ? selectedPersonalityOption
-                          : selectedVibeOption}
-                      </span>
-                      {selectedUsers.length > 0 && (
-                        <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-                          {selectedUsers.length} profile{selectedUsers.length > 1 ? 's' : ''} linked
-                        </span>
-                      )}
-                    </div>
-                  </div>
+              //   {/* Display current conversation data */}
+              //   <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+              //     <div className="mb-4">
+              //       <h4 className="font-semibold text-gray-900 mb-2">
+              //         Selected Options:
+              //       </h4>
+              //       <div className="flex flex-wrap gap-2">
+              //         <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
+              //           Occasion: {selectedOccasion}
+              //         </span>
+              //         <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
+              //           Time: {selectedTime}
+              //         </span>
+              //         <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">
+              //           {selectedMode}:{" "}
+              //           {selectedMode === "Personality"
+              //             ? selectedPersonalityOption
+              //             : selectedVibeOption}
+              //         </span>
+              //         {selectedUsers.length > 0 && (
+              //           <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
+              //             {selectedUsers.length} profile{selectedUsers.length > 1 ? 's' : ''} linked
+              //           </span>
+              //         )}
+              //       </div>
+              //     </div>
 
-                  {/* Display the conversation content */}
-                  <div className="mt-6">
-                    <h4 className="font-semibold text-gray-900 mb-3">
-                      AI Recommendations:
-                    </h4>
-                    <div className="prose max-w-none">
-                      <div className="p-4 bg-gray-50 rounded-lg">
-                        <pre className="whitespace-pre-wrap font-sans text-gray-800">
-                          {JSON.stringify(store.currentConversation, null, 2)}
-                        </pre>
-                      </div>
-                    </div>
-                  </div>
+              //     {/* Display the conversation content */}
+              //     <div className="mt-6">
+              //       <h4 className="font-semibold text-gray-900 mb-3">
+              //         AI Recommendations:
+              //       </h4>
+              //       <div className="prose max-w-none">
+              //         <div className="p-4 bg-gray-50 rounded-lg">
+              //           <pre className="whitespace-pre-wrap font-sans text-gray-800">
+              //             {JSON.stringify(store.currentConversation, null, 2)}
+              //           </pre>
+              //         </div>
+              //       </div>
+              //     </div>
 
-                  {/* Display linked profiles if any */}
-                  {selectedUsers.length > 0 && (
-                    <div className="mt-6">
-                      <h4 className="font-semibold text-gray-900 mb-2">
-                        Linked Profiles:
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {selectedUsers.map((user) => (
-                          <div
-                            key={user.id}
-                            className="flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1 rounded-lg border border-blue-100"
-                          >
-                            <Icon icon="ph:user" className="w-4 h-4" />
-                            <span>{user.name}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+              //     {/* Display linked profiles if any */}
+              //     {selectedUsers.length > 0 && (
+              //       <div className="mt-6">
+              //         <h4 className="font-semibold text-gray-900 mb-2">
+              //           Linked Profiles:
+              //         </h4>
+              //         <div className="flex flex-wrap gap-2">
+              //           {selectedUsers.map((user) => (
+              //             <div
+              //               key={user.id}
+              //               className="flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1 rounded-lg border border-blue-100"
+              //             >
+              //               <Icon icon="ph:user" className="w-4 h-4" />
+              //               <span>{user.name}</span>
+              //             </div>
+              //           ))}
+              //         </div>
+              //       </div>
+              //     )}
+              //   </div>
+              // </div>
+              <AIRecommendationResult conversation={store.currentConversation} />
             )}
           </div>
         )}

@@ -11,7 +11,7 @@ import Map from "../../UI/Map";
 import { useDraft } from "./useDraft";
 import UserSearchInput from "./UserSearchInput";
 import { enqueueSnackbar } from "notistack";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import accountServices from "~/http/account-api/account.services";
 import type { searchUserDAO } from "~/http/account-api/types";
 import type { Tag, Item } from "~/http/list-api/types";
@@ -42,7 +42,7 @@ interface EditListFormProps {
   close: () => void;
 }
 
-// ── Pure helpers ──────────────────────────────────────────────────────────────
+
 
 const formatLocation = (location: any): string => {
   if (!location) return "";
@@ -73,18 +73,16 @@ const mapApiItemsToStore = (items: Item[]): Tag[] =>
     unverified_business: it.unverified_business?.name,
   }));
 
-// ─────────────────────────────────────────────────────────────────────────────
 
 const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const { stepOneData, setNotes, setStepOneData, resetStepOneData } = useListStore();
   const h = useDraft(id);
 
-  // ── Prefill store from existing data ───────────────────────────────────────
-
   useEffect(() => {
     if (!h.existing?.data || currentStep !== 1) return;
     const d = h.existing.data;
+    console.log("List data",d)
     setStepOneData({
       name: d.name,
       category: { id: d.category, name: d.category },
@@ -98,6 +96,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
   useEffect(() => {
     if (!h.existing?.data || currentStep !== 2) return;
     const d = h.existing.data;
+    
     setStepOneData({
       shareOption: getSharedOption(d.privacy),
       allowComments: d.others_can_comment,
@@ -106,7 +105,6 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     });
   }, [h.existing, currentStep]);
 
-  // ── Notes ──────────────────────────────────────────────────────────────────
 
   const [notes, setNotesState] = useState(stepOneData.notes);
   const updateNote = (content: string) => {
@@ -114,7 +112,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     setNotes(content);
   };
 
-  // ── User search ────────────────────────────────────────────────────────────
+
 
   const [usernameInput, setUsernameInput] = useState("");
   const [searchResults, setSearchResults] = useState<searchUserDAO[]>([]);
@@ -182,22 +180,21 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     setStepOneData({ specificUsers: next.map((u) => u.id) });
   };
 
-  // ── Form ───────────────────────────────────────────────────────────────────
 
   const { register, formState, control, watch, getValues } = useForm<FormValues>({
     defaultValues: {
-      name: stepOneData.name,
+      name: stepOneData.name || h.existing?.data?.name,
       category: stepOneData.category.name,
       location: stepOneData.location,
-      notes: stepOneData.notes,
-      shareOption: stepOneData.shareOption,
-      allowComments: stepOneData.allowComments,
-      allowShare: stepOneData.allowShare,
-      specificUsers: stepOneData.specificUsers,
+      notes: stepOneData.notes || h.existing?.data?.notes,
+      shareOption: stepOneData.shareOption || h.existing?.data?.privacy,
+      allowComments: stepOneData.allowComments || h.existing?.data?.others_can_comment,
+      allowShare: stepOneData.allowShare || h.existing?.data?.others_can_share,
+      specificUsers: stepOneData.specificUsers || h.existing?.data?.shared_with,
     },
   });
 
-  // ── Step 1 ─────────────────────────────────────────────────────────────────
+
 
   const Step1 = () => (
     <div>
@@ -232,7 +229,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
               const fullCategory = h.categories?.find((cat: any) => cat.id === selected?.value);
               setStepOneData({ category: fullCategory });
             }}
-            defaultValue={h?.existing?.data?.category || stepOneData.category}
+            
           />
         </div>
 
@@ -251,7 +248,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
 
       <div className="mb-6">
         <label className="block text-sm font-bold text-black mb-2">Notes</label>
-        <TextEditor value={notes} onChange={updateNote} />
+        <TextEditor value={notes || h?.existing?.data?.notes} onChange={updateNote} />
         <label className="block text-sm font-bold text-black mt-5">Add Place</label>
         <TagManager />
       </div>
@@ -310,7 +307,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     const basePayload = {
       items: stepOneData.items,
       name: stepOneData.name,
-      category: stepOneData.category.id || getCategoryId(stepOneData.category.name, h.categories ?? []),
+      category: getCategoryId(stepOneData.category.name, h.categories ?? []) ?? stepOneData.category.id,
       location: stepOneData.location,
       notes: stepOneData.notes,
       privacy: getSharedOption(stepOneData.shareOption),
@@ -498,6 +495,23 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
     );
   };
 
+  if (h.existLoading) {
+  return (
+    <div className="relative max-h-4/5 bg-white w-3/4 py-8 flex items-center justify-center min-h-64">
+      <button
+        type="button"
+        className="text-black font-bold text-xl absolute right-2 top-2"
+        onClick={() => { close(); resetStepOneData(); }}
+      >
+        ✕
+      </button>
+      <div className="flex flex-col items-center gap-3 text-gray-400">
+        <Icon icon="eos-icons:three-dots-loading" width="64" height="24" />
+        <span className="text-sm">Loading list…</span>
+      </div>
+    </div>
+  );
+}
   return (
     <div className="relative max-h-4/5 overflow-y-scroll bg-white no-scrollbar w-3/4 py-8">
       <button

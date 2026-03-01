@@ -11,7 +11,7 @@ export interface Business {
   id: string;
   name: string;
   location: Location;
-  status: 'Unclaimed' | 'Claimed' | 'Verified' | string; // You can add more statuses
+  status: 'Unclaimed' | 'Claimed' | 'Verified' | string; 
   business_type: string;
   contact_email: string;
   phone_number: string;
@@ -23,11 +23,13 @@ export interface ConversationResult {
   description: string;
   id: string;
   ranking: number;
+    unverified_business: { name: string } | null;
 }
 
 export interface LinkedUser {
-  name: string;
-  id: string;
+name: string; 
+id: string; 
+profile_image_url: string | null 
 }
 
 export type SenderType = 'SMART_PICK' | 'USER' | 'SYSTEM';

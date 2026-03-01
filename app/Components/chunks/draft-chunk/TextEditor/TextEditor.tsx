@@ -9,7 +9,7 @@ import { TextStyle } from "@tiptap/extension-text-style";
 import Image from "@tiptap/extension-image";
 import TextAlign from "@tiptap/extension-text-align";
 import Toolbar from "./Toolbar";
-import { debounce } from "lodash";
+import { enqueueSnackbar } from "notistack";
 
 interface Props {
   value?: string;
@@ -30,7 +30,6 @@ export default function TextEditor({ value, onChange }: Props) {
   const isDirtyRef = useRef(false);
   const saveStatusRef = useRef<SaveStatus>("idle");
 
-  // Forces UI update only when we explicitly want it
   const [, forceRender] = useReducer(x => x + 1, 0);
 
   const cleanHTML = (html: string) => {
@@ -94,6 +93,7 @@ export default function TextEditor({ value, onChange }: Props) {
 
     saveStatusRef.current = "saved";
     forceRender();
+    enqueueSnackbar("Content saved!", { variant: "success" });
 
     onChange?.(html);
   };

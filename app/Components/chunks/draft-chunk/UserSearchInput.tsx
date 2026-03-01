@@ -1,5 +1,5 @@
 import React, {useState, useMemo, useEffect, useCallback} from "react";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import type { searchUserDAO } from "~/http/account-api/types";
 import accountServices from "~/http/account-api/account.services";
 import { Icon } from "@iconify/react";

@@ -10,9 +10,10 @@ import { Link, useParams, useNavigate } from "react-router";
 import { useGetDetailedConversation } from "../../../Components/chunks/smart-pick-chunk/useSmartPicks";
 import { PATHS } from "~/router/path";
 import { useSmartPickStore } from "~/stores/smartPickStore";
+import AIRecommendationResult from "~/Components/chunks/smart-pick-chunk/AIRecommendationResult";
 
 const DetailedView = () => {
-  const { id } = useParams();
+  const { id } = useParams<{id:string}>();
   const navigate = useNavigate();
   const [personalityPick, setPersonalityPick] = useState(false);
   const { setChatMode } = useSmartPickStore();
@@ -41,9 +42,9 @@ const DetailedView = () => {
   };
 
   return (
-    <div className="flex h-screen gap-x-8">
+    <div className="flex h-full gap-x-8">
       {/* Left Sidebar */}
-      <div className="w-64 bg-white border-r border-gray-200 flex flex-col relative">
+      <div className="w-64 bg-white border-r border-gray-200 flex flex-col relative h-full">
         <div className="p-4 border-b border-gray-200">
           <button className="flex items-center gap-2 text-gray-700 hover:text-gray-900">
             <Icon icon="ph:pencil-simple" className="w-5 h-5" />
@@ -51,7 +52,7 @@ const DetailedView = () => {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 h-fit max-h-4/5 overflow-y-auto">
           <PreviousConversationsSection />
         </div>
 
@@ -106,155 +107,10 @@ const DetailedView = () => {
                 </div>
               </div>
             ) : (
-              <div className="flex-1 flex flex-col relative h-full">
-                {/* Header with back button and tags */}
-                <div className="border-b border-gray-200 p-6">
-                  <button
-                    onClick={() => {
-                      setChatMode("options");
-                      navigate(PATHS.DASHBOARD.SMARTPICKS.url);
-                    }}
-                    className="flex items-center gap-2 text-gray-700 hover:text-gray-900 mb-4"
-                  >
-                    <Icon icon="ph:caret-left" className="w-5 h-5" />
-                    <span className="font-medium">
-                      {detailedConversation?.result_label}
-                    </span>
-                  </button>
+              <div className="flex-1 flex flex-col relative h-fit p-6">
 
-                  {/* Tags */}
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center shrink-0">
-                      <Icon icon="ph:user" className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="flex gap-2 flex-wrap bg-gray-200 p-4">
-                      {getResultTags()?.map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="px-4 py-2 bg-white text-gray-700 rounded-md text-sm font-medium"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <AIRecommendationResult conversation={detailedConversation!} />
 
-                <div className="flex-1 p-6 overflow-y-auto">
-                  <div className="max-w-4xl mx-auto space-y-6">
-                    <div className="flex items-center gap-2 text-orange-500">
-                      <Icon icon="ph:sparkle-fill" className="w-5 h-5" />
-                      <span className="font-medium">
-                        {
-                          detailedConversation?.messages?.find(
-                            (m) => m.sender === "SMART_PICK"
-                          )?.message
-                        }
-                      </span>
-                    </div>
-                    {topResult ? (
-                      <div className="bg-orange-50 rounded-2xl p-6">
-                        <p className="text-gray-900 mb-6">
-                          {topResult?.description}
-                        </p>
-
-                        <div className="bg-white rounded-xl p-5">
-                          <div className="flex items-start gap-4">
-                            <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center text-3xl shrink-0">
-                              {topResult?.business.logo}
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1">
-                                <h4 className="font-semibold text-gray-900 text-lg">
-                                  {topResult?.business.name}
-                                </h4>
-                                {topResult?.business?.status === "Verified" && (
-                                  <Icon
-                                    icon="mdi:check-decagram"
-                                    className="w-5 h-5 text-green-500"
-                                  />
-                                )}
-                              </div>
-                              <p className="text-sm text-gray-600 mb-3">
-                                {topResult?.business?.business_type}
-                              </p>
-                              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500">
-                                <span className="flex items-center gap-2">
-                                  <Icon
-                                    icon="ph:list-bullets"
-                                    className="w-4 h-4"
-                                  />
-                                  Mentioned in 10 lists
-                                </span>
-                                <span className="flex items-center gap-2">
-                                  <Icon icon="ph:map-pin" className="w-4 h-4" />
-                                  123 Main Street,{" "}
-                                  {topResult?.business?.location?.city},{" "}
-                                  {topResult?.business?.location?.region} 10001
-                                </span>
-                                <span className="flex items-center gap-2">
-                                  <Icon icon="ph:phone" className="w-4 h-4" />
-                                  {topResult?.business?.phone_number}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Other Options */}
-                        {otherResults?.length! > 0 && (
-                          <div className="mt-6">
-                            <p className="font-medium text-gray-900 mb-3">
-                              Other excellent options:
-                            </p>
-                            <div className="flex gap-3 overflow-x-auto pb-2">
-                              {otherResults?.map((result) => (
-                                <button
-                                  key={result.id}
-                                  className="flex items-center gap-3 p-4 bg-white rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors shrink-0"
-                                >
-                                  <span className="text-3xl">
-                                    {result.business.logo}
-                                  </span>
-                                  <div className="text-left">
-                                    <p className="text-sm font-medium text-gray-900 max-w-[100px] truncate">
-                                      {result.business.name}
-                                    </p>
-                                    <p className="text-xs text-gray-500 max-w-[100px] truncate">
-                                      {result.business.business_type}
-                                    </p>
-                                  </div>
-                                  <Icon
-                                    icon="ph:caret-right"
-                                    className="w-5 h-5 text-gray-400"
-                                  />
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div>
-                        <p>
-                          Ooops, no results were generated in this conversation
-                        </p>
-                      </div>
-                    )}
-                    <div>
-                      <button
-                        className="flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-medium transition-colors"
-                        onClick={() => {
-                          setChatMode("options");
-                          navigate(PATHS.DASHBOARD.SMARTPICKS.url);
-                        }}
-                      >
-                        <Icon icon="ph:sparkle-fill" className="w-5 h-5" />
-                        Generate Another
-                      </button>
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
           </>
@@ -303,7 +159,7 @@ const DetailedView = () => {
           </div>
         )}
 
-        <div>
+        {/* <div>
           <h3 className="font-bold text-gray-900 mb-4">
             Find places just around the corner
           </h3>
@@ -340,7 +196,7 @@ const DetailedView = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
       {personalityPick && (
         <ColorPersonalityQuiz

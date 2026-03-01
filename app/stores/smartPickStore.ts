@@ -13,7 +13,7 @@ export interface Location {
 export interface Business {
   id: string;
   name: string;
-  location: Location;
+  location: Location | null;
   status: 'Unclaimed' | 'Claimed' | 'Verified' | string; // You can add more statuses
   business_type: string;
   contact_email: string;
@@ -22,15 +22,17 @@ export interface Business {
 }
 
 export interface ConversationResult {
-  business: Business;
+  business: Business | null;
+  unverified_business: { name: string } | null;
   description: string;
   id: string;
   ranking: number;
 }
 
 export interface LinkedUser {
-  name: string;
-  id: string;
+name: string; 
+id: string; 
+profile_image_url: string | null
 }
 
 export type SenderType = 'SMART_PICK' | 'USER' | 'SYSTEM';
@@ -48,7 +50,7 @@ export interface ConversationMessage {
 export interface DetailedConversation {
   id: string;
   messages: ConversationMessage[];
-  linked_users: LinkedUser[];
+  linked_users?: LinkedUser[];
   result_label: string;
   results: ConversationResult[];
   is_free_text: boolean;

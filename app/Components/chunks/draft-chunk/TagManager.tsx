@@ -28,7 +28,7 @@ interface Tag {
 }
 
 import { useRef } from "react";
-import { debounce } from "lodash";
+import { debounce } from "lodash-es";
 import businessService from "~/http/business-api/business.service";
 
 interface SortableTagProps {

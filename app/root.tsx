@@ -21,6 +21,10 @@ export const links: Route.LinksFunction = () => [
     crossOrigin: "anonymous",
   },
   {
+    rel:"preconnect",
+    href:"https://api.localnotesapp.com",
+  },
+  {
     rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
@@ -43,6 +47,7 @@ export function HydrateFallback() {
   );
 }
 export function Layout({ children }: { children: React.ReactNode }) {
+  const CLIENTID = Environment.GOOGLE_CLIENT_ID
   return (
     <html lang="en">
       <head>
@@ -52,7 +57,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-       <GoogleOAuthProvider clientId={"37012528428-qpn0b0bbrup6jvkkmk7s2sa9ffq6vjeh.apps.googleusercontent.com"}>
+       <GoogleOAuthProvider clientId={CLIENTID}>
         <SnackbarProvider
           dense
           anchorOrigin={{ horizontal: "center", vertical: "top" }}
@@ -68,17 +73,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    // 👇 This is the first-time mount loader (optional)
-    return <HydrateFallback />;
-  }
-
   return <Outlet />;
 }
 
