@@ -8,3 +8,15 @@ export interface similarCreatorItem {
   num_lists:number;
   follows_summary:string;
 }
+
+export interface similarUserScore{
+  personal_similarity:number;
+  taste_similarity:number;
+  location_similarity:number;
+  overall_similarity:number;
+  reason:{
+    overall_score:number;
+    reasons:[]
+  };
+  last_calculated:Date;
+}

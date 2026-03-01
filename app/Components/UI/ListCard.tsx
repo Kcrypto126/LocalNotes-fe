@@ -11,6 +11,9 @@ import accountServices from "~/http/account-api/account.services";
 import { useListStore } from "~/stores/listStore";
 import { Link, useNavigate, useLocation } from "react-router";
 import { PATHS } from "~/router/path";
+import recommendationsService from "~/http/recommendations-api/recommendations.service";
+import { type similarUserScore } from "~/http/recommendations-api/types";
+import { useSimilarScores } from "~/utils/misc/useSimilarScores";
 
 interface CardProps {
   id: string;
@@ -119,6 +122,8 @@ const ListCard: React.FC<CardProps> = ({
   };
 
   const isUser = user?.id === account.id;
+
+const {similarScores} = useSimilarScores(account.id)
 
   const gradientStops = Object.entries(personality_color || {})
     .sort(([, a], [, b]) => b - a)
@@ -447,6 +452,13 @@ const ListCard: React.FC<CardProps> = ({
               className="w-2.5 h-2.5 sm:w-3 sm:h-3"
             />
             {location.country}
+          </span>
+          <span>
+            {!isUser && similarScores && (
+              <span className="text-xs">
+                {similarScores.reason.overall_score.toFixed(0)}% Match
+              </span>
+            )}
           </span>
         </div>
           <div>
