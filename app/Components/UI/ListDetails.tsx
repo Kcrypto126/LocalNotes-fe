@@ -28,8 +28,6 @@ const ListDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user } = useUserStore();
-
-  // Fetch list data via the useDraft hook
   const h = useDraft(id!);
     const listData = h.existing?.data
   const {

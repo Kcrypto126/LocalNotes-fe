@@ -15,10 +15,9 @@ import { useSimilarUsers, fetchCategories } from "./useProfileList";
 import { useUserStore } from "~/stores/UserStore";
 import SimilarListCard from "~/Components/UI/SimilarListCard";
 import { useListStore } from "~/stores/listStore";
-import SelectDropdown from "~/Components/UI/SelectDropdown"
+import SelectDropdown from "~/Components/UI/SelectDropdown";
 import type { categoriesItemDAO } from "~/http/home-api/type";
 import type { ListItemDAO } from "~/http/list-api/types";
-
 
 // Dropdown Component
 interface DropdownProps {
@@ -56,20 +55,19 @@ interface Tab {
 }
 
 const ProfileList: React.FC = () => {
-
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [favorites, setFavorites] = useState<string[]>(["1", "2", "3"]);
   const [activeTab, setActiveTab] = useState<TabType>("my-lists");
-  const [selectedCategoryId, setSelectedCategoryId] = useState("")
-  const { followingList, followingListLoading, followingError, } =
+  const [selectedCategoryId, setSelectedCategoryId] = useState("");
+  const { followingList, followingListLoading, followingError } =
     useFollowingLists(selectedCategoryId);
-  const {categories} = fetchCategories()
+  const { categories } = fetchCategories();
   const navigate = useNavigate();
-const categoryNames = categories?.data.map((c:categoriesItemDAO)=> c.name) ?? []
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  // const [selectedLocation,  setSelectedLocation]  = useState<string>('All');
-const [selectedStatus,    setSelectedStatus]    = useState<string>('Published');
-const statusOpts   = ['Published', 'Draft', 'Archived'];
+  const categoryNames =
+    categories?.data.map((c: categoriesItemDAO) => c.name) ?? [];
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedStatus, setSelectedStatus] = useState<string>("Published");
+  const statusOpts = ["Published", "Draft", "Archived"];
 
   const tabs: Tab[] = [
     { id: "my-lists", label: "My Lists", icon: "ph:kanban-fill" },
@@ -94,8 +92,9 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
   ];
 
   useEffect(() => {
-  console.log("Selected category changed:", selectedCategoryId);
-}, [selectedCategoryId]);
+    console.log("Selected category changed:", selectedCategoryId);
+    useFollowingLists(selectedCategoryId);
+  }, [selectedCategoryId]);
 
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
@@ -103,17 +102,17 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
   };
   const { user } = useUserStore();
   const id = user?.id;
-      const { similarList, similarListLoading } = useSimilarLists();
-    
+  const { similarList, similarListLoading } = useSimilarLists();
+
   const { list, isLoading, error } = useProfile({
     category: activeTab === "draft" ? "my-lists" : activeTab,
     dto: {
       status: selectedStatus,
     },
   });
-  const filteredList = list?.filter((card:ListItemDAO) => {
-    console.log(selectedCategory, card.category)
-    return selectedCategory === 'All' || card.category === selectedCategory;
+  const filteredList = list?.filter((card: ListItemDAO) => {
+    console.log(selectedCategory, card.category);
+    return selectedCategory === "All" || card.category === selectedCategory;
   });
   const {
     list: draftList,
@@ -158,7 +157,8 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
           </div>
         </div>
         <div className="flex flex-col lg:flex-row gap-y-3 lg:items-center justify-between mb-8">
-          <div className="flex flex-wrap items-center space-x-3 lg:space-x-4">
+          {!isActivityFeed && (
+            <div className="flex flex-wrap items-center space-x-3 lg:space-x-4">
             <span className="text-sm text-gray-600">Filter by:</span>
             <SelectDropdown
               label="Category"
@@ -181,9 +181,14 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
               value={selectedStatus}
               onChange={setSelectedStatus}
               options={statusOpts}
-              icon={<div className={`w-4 h-4 rounded-full bg-gray-300 ${activeTab === "draft" ? "hidden" : ""}`} />}
+              icon={
+                <div
+                  className={`w-4 h-4 rounded-full bg-gray-300 ${activeTab === "draft" ? "hidden" : ""}`}
+                />
+              }
             />
           </div>
+          )}
 
           <div className="flex items-center space-x-4">
             <span className="text-sm text-gray-600">Sort by:</span>
@@ -339,10 +344,10 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
                       name={list.name}
                       metadata={list.metadata}
                       onClick={() => {
-    console.log("Clicked list:", list);
-    console.log("Category:", list.id);
-    setSelectedCategoryId(list.id);
-  }}
+                        console.log("Clicked list:", list);
+                        console.log("Category:", list.id);
+                        setSelectedCategoryId(list.id);
+                      }}
                     />
                   ))}
                 </CardGrid>
@@ -485,7 +490,6 @@ const statusOpts   = ['Published', 'Draft', 'Archived'];
           </>
         )}
       </div>
-      
     </div>
   );
 };
