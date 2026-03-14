@@ -65,7 +65,7 @@ const useFollowingLists = (id:string) => {
 
   const { data, isLoading, error } = useSWR(
     ['listService', 'fetchFollowingList', id],
-    SWRFetcher(() => listService.fethFollowingList(id))
+    SWRFetcher(() => listService.fethFollowingList("556ba7ac-55ea-4b03-bb83-83d1c968bae1"))
   );
   
   return { 
@@ -76,7 +76,6 @@ const useFollowingLists = (id:string) => {
 };
 
 const useSimilarLists = () => {
-  // Fixed: Remove unnecessary " + 1" from key
   const { data, isLoading, error } = useSWR(
     ['listService', 'fetchSimilarList'],
     SWRFetcher(() => listService.fethSimilarList())

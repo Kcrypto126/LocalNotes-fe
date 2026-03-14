@@ -15,7 +15,7 @@ export interface Category {
 interface SimilarListCardProps extends Category {
   is_pinned?: boolean;
   onPinChange?: (id: string, newPinnedState: boolean) => void;
-  onClick?: () => void;
+  onClick: () => void;
 }
 
 const SimilarListCard: React.FC<SimilarListCardProps> = ({
