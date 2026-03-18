@@ -17,7 +17,7 @@ import SimilarListCard from "~/Components/UI/SimilarListCard";
 import { useListStore } from "~/stores/listStore";
 import SelectDropdown from "~/Components/UI/SelectDropdown";
 import type { categoriesItemDAO } from "~/http/home-api/type";
-import type { ListItemDAO } from "~/http/list-api/types";
+import LoadingState from "~/Components/UI/LoadingState";
 
 // Dropdown Component
 interface DropdownProps {
@@ -91,28 +91,21 @@ const ProfileList: React.FC = () => {
     },
   ];
 
-  useEffect(() => {
-    console.log("Selected category changed:", selectedCategoryId);
-    useFollowingLists(selectedCategoryId);
-  }, [selectedCategoryId]);
+
 
   const handleTabChange = (tabId: TabType) => {
     setActiveTab(tabId);
-    console.log("Active tab:", tabId);
+    
   };
   const { user } = useUserStore();
   const id = user?.id;
-  const { similarList, similarListLoading } = useSimilarLists();
+  const { similarList } = useSimilarLists();
 
   const { list, isLoading, error } = useProfile({
     category: activeTab === "draft" ? "my-lists" : activeTab,
     dto: {
       status: selectedStatus,
     },
-  });
-  const filteredList = list?.filter((card: ListItemDAO) => {
-    console.log(selectedCategory, card.category);
-    return selectedCategory === "All" || card.category === selectedCategory;
   });
   const {
     list: draftList,
@@ -190,7 +183,7 @@ const ProfileList: React.FC = () => {
           </div>
           )}
 
-          <div className="flex items-center space-x-4">
+          <div className={`flex items-center space-x-4 ${isActivityFeed ? "hidden" : ""}`}>
             <span className="text-sm text-gray-600">Sort by:</span>
             <Dropdown
               label="Sort"
@@ -230,12 +223,7 @@ const ProfileList: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
               {followingListLoading && (
-                <div className="flex items-center justify-center py-20">
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
-                    <p className="text-gray-500">Loading Lists...</p>
-                  </div>
-                </div>
+                <LoadingState title="Loading Following Lists..." />
               )}
               {followingError && !followingListLoading && (
                 <div className="flex items-center justify-center py-20">
@@ -310,8 +298,8 @@ const ProfileList: React.FC = () => {
                   Similar Users You May like
                 </h3>
               </div>
-              <div className="space-y-2 max-h-[600px] overflow-y-auto">
-                {similarUsers?.map((similarUser, index) => (
+              <div className="space-y-2 max-h-[400px] pb-2 overflow-y-auto">
+                {similarUsers?.map((similarUser) => (
                   <UserCard
                     key={similarUser.id}
                     name={similarUser.name}
@@ -344,8 +332,6 @@ const ProfileList: React.FC = () => {
                       name={list.name}
                       metadata={list.metadata}
                       onClick={() => {
-                        console.log("Clicked list:", list);
-                        console.log("Category:", list.id);
                         setSelectedCategoryId(list.id);
                       }}
                     />
@@ -356,17 +342,11 @@ const ProfileList: React.FC = () => {
           </div>
         ) : (
           <>
-            {/* Loading State */}
+
             {isLoadingState && (
-              <div className="flex items-center justify-center py-20">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
-                  <p className="text-gray-500">Loading Lists...</p>
-                </div>
-              </div>
+              <LoadingState title="Loading Lists..." />
             )}
 
-            {/* Error State */}
             {errorState && !isLoadingState && (
               <div className="flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-3">

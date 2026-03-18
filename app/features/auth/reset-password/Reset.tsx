@@ -21,7 +21,7 @@ export default function Reset() {
 
 
   const onSubmit = (data: ResetPasswordDto) => {
-    console.log("Form submitted with data:", data);
+    
     
     if (!email || !code) {
       console.error("Missing email or code");
@@ -34,7 +34,7 @@ export default function Reset() {
       new_password: data.new_password, 
     };
     
-    console.log("Payload:", payload);
+    
      resetPassword(payload);
   };
 

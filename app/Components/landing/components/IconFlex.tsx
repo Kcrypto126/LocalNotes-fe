@@ -1,6 +1,7 @@
 // ...existing code...
 import React from "react";
 import { Icon } from "@iconify/react";
+import Marquee from "react-fast-marquee";
 
 interface IconItem {
   icon: string;
@@ -22,15 +23,21 @@ const mockIcons: IconItem[] = [
 
 export default function IconGrid() {
   return (
-    <div className="flex items-center justify-between flex-wrap gap-4">
-      {mockIcons.map((item) => (
+    <Marquee
+      gradient={true}
+      speed={60}
+      pauseOnHover={true}
+      autoFill={true}
+      className=""
+    >
+      {mockIcons.map((item, index) => (
         <div
-          key={item.name}
-          className="flex flex-col items-center justify-center gap-2 p-3 bg-white "
+          key={`${item.name}-${index}`}
+          className="flex flex-col items-center justify-center gap-2 p-3 bg-white rounded-lg hover:shadow-md transition-shadow cursor-pointer mx-2 min-w-[100px]"
         >
           <Icon icon={item.icon} className="w-8 h-8 text-gray-700" />
-          <span className="text-sm font-medium text-gray-800">{item.name}</span>
+          <span className="text-sm font-medium text-gray-800 text-center">{item.name}</span>
         </div>
       ))}
-    </div>
+    </Marquee>
   )}

@@ -76,6 +76,13 @@ class ListService extends AppHttpService{
         path:`/${listId}/save`,
       })
     }
+     async shareList(listId:string, medium:string | null){
+      return await this.SendRequest({
+        method:"post",
+        path:`/${listId}/share`,
+        body: { medium }
+      })
+    }
         async likeUnlikeList(listId:string){
       return await this.SendRequest({
         method:"post",

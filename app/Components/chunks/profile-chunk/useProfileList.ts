@@ -32,8 +32,8 @@ const useProfile = ({ category = "my-lists", dto, enabled = true }: UseProfilePa
   );
 
   if (list) {
-    console.log("List data:", list.data);
-    console.log("Full list:", list);
+    
+    
   }
 
   return { 
@@ -51,7 +51,7 @@ const useSimilarUsers = (userId: string) => {
   );
   
   if (data) {
-    console.log(data);
+    
   }
   
   return { 
@@ -65,11 +65,18 @@ const useFollowingLists = (id:string) => {
 
   const { data, isLoading, error } = useSWR(
     ['listService', 'fetchFollowingList', id],
-    SWRFetcher(() => listService.fethFollowingList("556ba7ac-55ea-4b03-bb83-83d1c968bae1"))
+    () => {
+      
+      return listService.fethFollowingList(id);
+    },
+    {
+      onSuccess: (data) => console.log("Fetch successful, data:", data),
+      onError: (err) => console.log("Fetch error:", err),
+    }
   );
   
   return { 
-    followingList: data?.data, 
+    followingList: data?.data?.data, 
     followingListLoading: isLoading, 
     followingError: error 
   };
@@ -82,7 +89,7 @@ const useSimilarLists = () => {
   );
   
   if (data) {
-    console.log(data);
+    
   }
   
   return { 

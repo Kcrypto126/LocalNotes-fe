@@ -9,7 +9,7 @@ const useGetCreators = (account_type: string) => {
     SWRFetcher(() => accountServices.fetchTopCreators({ account_type }))
   );
   if (data) {
-    console.log(data);
+    
   }
   return { topCreators: data?.data, isLoading, error };
 };
@@ -20,7 +20,7 @@ const useGetBusiness = (account_type: string) => {
     SWRFetcher(() => accountServices.fetchTopCreators({ account_type }))
   );
   if (data) {
-    console.log(data);
+    
   }
   return {
     topBusiness: data?.data,

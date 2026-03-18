@@ -42,7 +42,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       const { data, error } = await accountServices.updateAccountImage(formData);
       
       if (data) {
-        console.log("Image uploaded successfully:", data);
+        
         updateUser(data.data);
       }
 

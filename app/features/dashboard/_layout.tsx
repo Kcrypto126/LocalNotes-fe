@@ -58,19 +58,19 @@ export default function DashboardLayout() {
   };
 
   const handleSearch = (query: string) => {
-    console.log("Search query:", query);
+    
   };
 
   const handleVoiceSearch = () => {
-    console.log("Voice search activated");
+    
   };
 
   const handleSettings = () => {
-    console.log("Settings clicked");
+    
   };
 
   const handleNotifications = () => {
-    console.log("Notifications clicked");
+    
   };
 
   const { user } = useUserStore();
