@@ -20,7 +20,7 @@ const MostEngaged: React.FC<MostEngagedSectionProps> = () => {
   const {topBusiness, businessLoading, businessError}= useGetBusiness("Business")
   const { topLists, topLoading, topError } = useTopList();
   if (topCreators) {
-    console.log("Top Creators:", topCreators);
+    
   }
 
 

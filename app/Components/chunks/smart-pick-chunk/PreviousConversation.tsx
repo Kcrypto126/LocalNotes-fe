@@ -1,7 +1,6 @@
 import { useGetPreviousConversations } from "./useSmartPicks";
 import { formatDate } from "~/utils/helpers/ui-helpers";
 import { useParams, useNavigate } from "react-router";
-import { PATHS } from "~/router/path";
 
 const PreviousConversationsSection = () => {
   const h = useGetPreviousConversations();

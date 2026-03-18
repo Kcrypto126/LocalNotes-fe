@@ -3,6 +3,7 @@ import { useState } from "react";
 import useTrending from "./useTrending";
 import CardGrid from "~/Components/UI/CardGrid";
 import ListCard from "~/Components/UI/ListCard";
+import LoadingState from "~/Components/UI/LoadingState";
 
 const TrendingLists = () => {
   const { trendingLists, isLoading, error } = useTrending();
@@ -21,12 +22,7 @@ const TrendingLists = () => {
         </span>
       </div>
       {isLoading && (
-        <div className="flex items-center justify-center py-20">
-          <div className="flex flex-col items-center gap-3">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div>
-            <p className="text-gray-500">Loading Lists...</p>
-          </div>
-        </div>
+        <LoadingState title="Loading Lists..." />
       )}
 
       {/* Error State */}

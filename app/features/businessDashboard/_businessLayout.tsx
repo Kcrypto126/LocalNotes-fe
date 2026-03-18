@@ -34,7 +34,7 @@ const BusinessDashboardLayout = () => {
 
   const handleLogout = () => {
     // Add your logout logic here
-    console.log('Logging out...');
+    
     // Example: clear auth token, redirect to login, etc.
     // localStorage.removeItem('token');
     // navigate('/login');

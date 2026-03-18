@@ -55,17 +55,17 @@ const BusinessSearchMap = () => {
 const mapboxToken =Environment.MAP_BOX_TOKEN;
 
 useEffect(() => {
-  console.log("=== MAP INITIALIZATION START ===");
+  
   if (!hasSearched) return;
   
   if (!mapRef.current) {
     console.error("mapRef.current is null!");
     return;
   }
-  console.log("✓ mapRef exists");
+  
   
   if (mapInstanceRef.current) {
-    console.log("Map already initialized, skipping");
+    
     return;
   }
 
@@ -79,10 +79,10 @@ useEffect(() => {
   }
 
   mapboxgl.accessToken = publicToken;
-  console.log("✓ Token set");
+  
 
   try {
-    console.log("Creating map instance...");
+    
     console.log("Container dimensions:", {
       width: mapRef.current.offsetWidth,
       height: mapRef.current.offsetHeight
@@ -95,10 +95,10 @@ useEffect(() => {
       zoom: 12,
     });
 
-    console.log("✓ Map instance created");
+    
 
     mapInstanceRef.current.on('load', () => {
-      console.log("✓✓✓ MAP FULLY LOADED!");
+      
     });
 
     mapInstanceRef.current.on('error', (e) => {
@@ -107,14 +107,14 @@ useEffect(() => {
 
     // Add controls
     mapInstanceRef.current.addControl(new mapboxgl.NavigationControl());
-    console.log("✓ Controls added");
+    
 
   } catch (error) {
     console.error("Error initializing map:", error);
   }
 
   return () => {
-    console.log("Cleanup: Removing map");
+    
     if (mapInstanceRef.current) {
       mapInstanceRef.current.remove();
       mapInstanceRef.current = null;
@@ -123,22 +123,22 @@ useEffect(() => {
 }, [hasSearched]);
 
 useEffect(() => {
-  console.log("=== MARKERS UPDATE ===");
-  console.log("Map instance:", mapInstanceRef.current);
-  console.log("searchedBusiness:", searchedBusiness);
+  
+  
+  
   
   if (!mapInstanceRef.current) {
-    console.log("Map not initialized yet");
+    
     return;
   }
   
   if (!searchedBusiness || searchedBusiness.length === 0) {
-    console.log("No businesses to display");
+    
     return;
   }
 
   // Clear existing markers
-  console.log("Clearing existing markers:", markersRef.current.length);
+  
   markersRef.current.forEach((marker) => {
     if (marker && marker.remove) {
       marker.remove();
@@ -147,7 +147,7 @@ useEffect(() => {
   markersRef.current = [];
 
   // Add new markers
-  console.log("Adding", searchedBusiness.length, "new markers");
+  
   searchedBusiness.forEach((business: Business, index: number) => {
     try {
       console.log(`Creating marker ${index + 1} for ${business.name}`, {
@@ -193,13 +193,13 @@ useEffect(() => {
         ])
         .addTo(mapInstanceRef.current!);
 
-      console.log(`✓ Marker ${index + 1} created successfully`);
+      
 
       // Add click handler
       el.addEventListener("click", (e: MouseEvent) => {
         e.stopPropagation();
         setSelectedBusiness(business);
-        console.log("Marker clicked:", business.name);
+        
       });
 
       markersRef.current.push(marker);
@@ -211,7 +211,7 @@ useEffect(() => {
   // Fit map to show all markers
   if (searchedBusiness.length > 0 && mapInstanceRef.current) {
     try {
-      console.log("Fitting bounds to show all markers");
+      
       const bounds = new mapboxgl.LngLatBounds();
       
       searchedBusiness.forEach((business: Business) => {
@@ -227,7 +227,7 @@ useEffect(() => {
         duration: 1000 // Smooth animation
       });
       
-      console.log("✓ Bounds fitted successfully");
+      
     } catch (error) {
       console.error("Error fitting bounds:", error);
     }
@@ -657,7 +657,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 // Handle view profile
-                console.log("View profile:", business.id);
+                
               }}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium flex items-center justify-center gap-2"
             >
@@ -668,7 +668,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 // Handle edit details
-                console.log("Edit details:", business.id);
+                
               }}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium flex items-center justify-center gap-2"
             >
@@ -682,7 +682,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 // Handle claim business
-                console.log("Claim business:", business.id);
+                
               }}
               className="flex-1 px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors text-sm font-medium flex items-center justify-center gap-2"
             >
@@ -693,7 +693,7 @@ const BusinessCard: React.FC<BusinessCardProps> = ({
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 // Handle view details
-                console.log("View details:", business.id);
+                
               }}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium flex items-center justify-center gap-2"
             >

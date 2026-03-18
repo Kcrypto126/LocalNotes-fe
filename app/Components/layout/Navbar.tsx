@@ -49,8 +49,8 @@ const Navbar: React.FC<HeaderProps> = ({
 		try {
 			setIsLoading(true);
 			const response = await accountServices.getNotification({ page });
-			console.log("Full API Response:", response);
-			console.log("Response data:", response?.data);
+			
+			
 			
 			// Check the actual structure of the response
 			if (response?.data) {
@@ -71,7 +71,7 @@ const Navbar: React.FC<HeaderProps> = ({
 					notificationData = response.data;
 				}
 				
-				console.log("Notification data to set:", notificationData);
+				
 				
 				// Set to store
 				setNotification(notificationData);

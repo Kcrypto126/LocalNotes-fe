@@ -18,10 +18,10 @@ export function useDraft(id?: string) {
     setLoading(true);
     const { data, error } = await listService.createList(dto);
     if (error) {
-      console.log(error.message);
+      
       setSuccess(false);
       setLoading(false);
-      console.log(success, loading);
+      
       enqueueSnackbar({
         variant: "error",
         message: error?.message,
@@ -33,7 +33,7 @@ export function useDraft(id?: string) {
       setLoading(false);
       h.resetStepOneData()
     }
-    console.log(success, loading, "Second one");
+    
     setLoading(false);
     return { data: data?.data ?? null };
   };
@@ -41,10 +41,10 @@ export function useDraft(id?: string) {
     setDraftLoading(true);
     const { data, error } = await listService.createList(dto);
     if (error) {
-      console.log(error.message);
+      
       setDraftSuccess(false);
       setDraftLoading(false);
-      console.log(success, loading);
+      
       enqueueSnackbar({
         variant: "error",
         message: error?.message,
@@ -56,7 +56,7 @@ export function useDraft(id?: string) {
       setDraftLoading(false);
       h.resetStepOneData()
     }
-    console.log(success, loading, "Second one");
+    
     setLoading(false);
     return { data: data?.data ?? null };
   };
@@ -73,7 +73,7 @@ export function useDraft(id?: string) {
     "homeSrevice.fetchCategories" + 1,
     SWRFetcher(() => homeService.fetchCategories())
   );
-  console.log(categories?.data);
+  
   console.log(categories)
 const {
   data: existing,

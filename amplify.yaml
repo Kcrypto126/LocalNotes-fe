@@ -1,0 +1,9 @@
+build:
+  commands:
+    - echo "Checking VITE_MAPBOX_TOKEN..."
+    - if [ -z "$VITE_MAPBOX_TOKEN" ]; then echo "TOKEN IS EMPTY/UNSET"; else echo "TOKEN IS SET"; fi
+    - echo "VITE_API_BASE_URL is set to: $VITE_API_BASE_URL"
+    - echo "VITE_MAPBOX_TOKEN first 10 chars: ${VITE_MAPBOX_TOKEN:0:10}"
+    - echo "VITE_GOOGLE_CLIENT_ID is set to: $VITE_GOOGLE_CLIENT_ID"
+    - echo "VITE_MAPBOX_TOKEN=$VITE_MAPBOX_TOKEN" >> .env
+    - npm run build

@@ -33,7 +33,7 @@ interface Props {
   conversation: DetailedConversation;
 }
 
-// ── Helpers ────────────────────────────────────────────────────────────────────
+
 const getLabel = (messages: ConversationMessage[], type: string) =>
   messages.find((m) => m.message_type === type)?.message ?? null;
 
@@ -55,7 +55,6 @@ const getInitials = (name: string) =>
     .join("")
     .toUpperCase();
 
-// ── BusinessLogo ───────────────────────────────────────────────────────────────
 const BusinessLogo = ({
   logo,
   name,
@@ -84,7 +83,6 @@ const BusinessLogo = ({
   );
 };
 
-// ── PrimaryCard ────────────────────────────────────────────────────────────────
 const PrimaryCard = ({ result }: { result: ConversationResult }) => {
   const name = getBusinessName(result);
   const type = getBusinessType(result);
@@ -136,7 +134,7 @@ const PrimaryCard = ({ result }: { result: ConversationResult }) => {
   );
 };
 
-// ── MiniCard ───────────────────────────────────────────────────────────────────
+
 const MiniCard = ({
   result,
   onClick,
@@ -168,7 +166,7 @@ const MiniCard = ({
   );
 };
 
-// ── Tags ───────────────────────────────────────────────────────────────────────
+
 const MessageTags = ({ messages }: { messages: Message[] }) => {
   const tags = messages.map((m) => m.message).filter(Boolean);
   return (
@@ -185,7 +183,6 @@ const MessageTags = ({ messages }: { messages: Message[] }) => {
   );
 };
 
-// ── Main Component ─────────────────────────────────────────────────────────────
 export const AIRecommendationResult = ({ conversation }: Props) => {
   const sorted = useMemo(
     () => [...conversation.results].sort((a, b) => a.ranking - b.ranking),
@@ -273,7 +270,7 @@ const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
       {/* AI label */}
       <div className="flex items-start gap-3 mb-4">
-        <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+        <div className="w-9 h-9 flex items-center justify-center shrink-0">
           <Icon icon="ph:sparkle-fill" className="w-6 h-6 text-orange-400" />
         </div>
         <p className="text-gray-800 text-base pt-1">{conversation.result_label}</p>

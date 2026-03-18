@@ -73,7 +73,7 @@ const OptionMode = () => {
         if (response.data?.data) {
           setSearchResults(response.data.data);
           setShowSearchResults(true);
-          console.log("Search results:", response.data.data);
+          
         } else {
           setSearchResults([]);
         }
