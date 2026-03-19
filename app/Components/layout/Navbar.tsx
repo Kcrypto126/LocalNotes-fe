@@ -55,20 +55,21 @@ const Navbar: React.FC<HeaderProps> = ({
 			// Check the actual structure of the response
 			if (response?.data) {
 				// Try different possible response structures
-				let notificationData = [];
+				let notificationData: notificationItemDAO[] = [];
 				let paginationInfo = { page: 1, total: 1 };
-				
-				if (response.data.data?.data) {
+				const payload = response.data as any;
+
+				if (Array.isArray(payload?.data?.data)) {
 					// Structure: data.data.data
-					notificationData = response.data.data.data;
-					paginationInfo = response.data.data.pagination;
-				} else if (response.data.data) {
+					notificationData = payload.data.data;
+					paginationInfo = payload.data.pagination ?? paginationInfo;
+				} else if (Array.isArray(payload?.data)) {
 					// Structure: data.data
-					notificationData = response.data.data;
-					paginationInfo = response.data.pagination || { page: 1, total: 1 };
-				} else if (Array.isArray(response.data)) {
+					notificationData = payload.data;
+					paginationInfo = payload.pagination ?? paginationInfo;
+				} else if (Array.isArray(payload)) {
 					// Structure: direct array
-					notificationData = response.data;
+					notificationData = payload;
 				}
 				
 				

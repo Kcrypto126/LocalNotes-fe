@@ -47,7 +47,18 @@ export function HydrateFallback() {
   );
 }
 export function Layout({ children }: { children: React.ReactNode }) {
-  const CLIENTID = Environment.GOOGLE_CLIENT_ID
+  const clientId = Environment.GOOGLE_CLIENT_ID?.trim() || "";
+  const hasGoogleClientId = clientId.length > 0;
+
+  const content = (
+    <SnackbarProvider
+      dense
+      anchorOrigin={{ horizontal: "center", vertical: "top" }}
+    >
+      {children}
+    </SnackbarProvider>
+  );
+
   return (
     <html lang="en">
       <head>
@@ -57,14 +68,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-       <GoogleOAuthProvider clientId={CLIENTID}>
-        <SnackbarProvider
-          dense
-          anchorOrigin={{ horizontal: "center", vertical: "top" }}
-        >
-          {children}
-        </SnackbarProvider>
-       </GoogleOAuthProvider>
+        {hasGoogleClientId ? (
+          <GoogleOAuthProvider clientId={clientId}>{content}</GoogleOAuthProvider>
+        ) : (
+          content
+        )}
         <ScrollRestoration />
         <Scripts />
       </body>

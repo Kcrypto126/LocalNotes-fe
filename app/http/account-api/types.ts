@@ -113,7 +113,8 @@ export interface notificationItemDAO{
   related_list: RelatedList;
   text: string | null;            
     created_at: string;        
-    id: string;                
+    id: string;
+    read?: boolean;
  }
 
 export type notificationDAO = {

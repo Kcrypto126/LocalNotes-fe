@@ -10,14 +10,24 @@ import { useSignIn, useSignInWithGoogle } from "./useSignIn";
 import { type signInDTO } from "~/http/auth-api/types";
 import { Link, useNavigate } from "react-router";
 import { PATHS } from "~/router/path";
-import Logo from "~/assets/Logo.png"
+import Logo from "~/assets/Logo.png";
+import { Environment } from "~/utils/config/environment.config";
 
-
+/** Only mount when Google client ID is set so useGoogleLogin does not run without a provider. */
+function GoogleSignInButton() {
+  const { googleLogin } = useSignInWithGoogle();
+  return (
+    <div className="flex items-center gap-x-1 cursor-pointer" onClick={() => googleLogin()} role="button" tabIndex={0}>
+      <Icon icon="flat-color-icons:google" width="24" height="24" />
+      <p>Google</p>
+    </div>
+  );
+}
 
 function SignIn() {
   const navigate = useNavigate();
   const h = useSignIn();
-  const {googleLogin} = useSignInWithGoogle()
+  const hasGoogleClientId = Boolean(Environment.GOOGLE_CLIENT_ID?.trim());
   const [formType, setFormType] = useState("individual");
   const [step, setStep] = useState("selection"); // New state for the stepper
 
@@ -201,14 +211,14 @@ function SignIn() {
                   <div className="border border-gray-200 w-full"></div>
                 </div>
                 <div className="flex items-center gap-x-24 w-11/12 lg:w-3/5 mx-auto h-fit">
-                  <div className="flex items-center gap-x-1" onClick={()=> googleLogin()}>
-                    <Icon
-                      icon="flat-color-icons:google"
-                      width="24"
-                      height="24"
-                    />
-                    <p>Google</p>
-                  </div>
+                  {hasGoogleClientId ? (
+                    <GoogleSignInButton />
+                  ) : (
+                    <div className="flex items-center gap-x-1 text-gray-400" title="Configure VITE_GOOGLE_CLIENT_ID in .env">
+                      <Icon icon="flat-color-icons:google" width="24" height="24" />
+                      <p>Google (not configured)</p>
+                    </div>
+                  )}
                   <div className="flex items-center gap-x-1">
                     <Icon icon="logos:apple" width="24" height="24" />
                     <p>Apple</p>
