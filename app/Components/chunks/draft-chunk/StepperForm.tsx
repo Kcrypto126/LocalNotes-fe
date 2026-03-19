@@ -38,10 +38,8 @@ interface FormValues {
 interface CreateListFormProps {
   title?: string;
   isNew?: boolean;
-  close?: () => void;
+  close: () => void;
 }
-
-// ── Pure helpers ──────────────────────────────────────────────────────────────
 
 const formatLocation = (location: any): string => {
   if (!location) return "";
@@ -63,21 +61,18 @@ const getCategoryId = (categoryName: string, categories: any[]): string => {
   return categories.find((c: any) => c.name === categoryName)?.id ?? "";
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
 
 const CreateListForm: React.FC<CreateListFormProps> = ({ title, isNew, close }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const { stepOneData, setNotes, setStepOneData, resetStepOneData } = useListStore();
   const h = useDraft();
 
-  // Notes
   const [notes, setNotesState] = useState(stepOneData.notes);
   const updateNote = (content: string) => {
     setNotesState(content);
     setNotes(content);
   };
 
-  // User search
   const [usernameInput, setUsernameInput] = useState("");
   const [searchResults, setSearchResults] = useState<searchUserDAO[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -144,11 +139,9 @@ const CreateListForm: React.FC<CreateListFormProps> = ({ title, isNew, close }) 
     setStepOneData({ specificUsers: next.map((u) => u.id) });
   };
 
-  // Form
   const { register, formState, control, watch, getValues } = useForm<FormValues>({
     defaultValues: {
       name: stepOneData.name,
-      category: stepOneData.category.name,
       location: stepOneData.location,
       notes: stepOneData.notes,
       shareOption: stepOneData.shareOption,
@@ -158,10 +151,9 @@ const CreateListForm: React.FC<CreateListFormProps> = ({ title, isNew, close }) 
     },
   });
 
-  // ── Step 1 ─────────────────────────────────────────────────────────────────
 
   const Step1 = () => (
-    <div>
+    <div >
       {title && <h2 className="mb-6 madimi-one-regular text-4xl">{title}</h2>}
 
       <div className={`grid ${isNew ? "grid-cols-1 lg:grid-cols-4" : ""}`}>
@@ -201,7 +193,7 @@ const CreateListForm: React.FC<CreateListFormProps> = ({ title, isNew, close }) 
                   const fullCategory = h.categories?.find((cat: any) => cat.id === selected?.value);
                   setStepOneData({ category: fullCategory });
                 }}
-                defaultValue={stepOneData.category}
+                
               />
             </div>
 
@@ -473,12 +465,23 @@ const CreateListForm: React.FC<CreateListFormProps> = ({ title, isNew, close }) 
   };
 
   return (
-    <div className="py-8">
-      <div className={`p-8 ${isNew ? "rounded-xl bg-white" : ""} shadow-xs`}>
-        {!isNew && <StepIndicator currentStep={currentStep} direction="horizontal" />}
-        {currentStep === 1 ? <Step1 /> : <Step2 />}
-      </div>
-    </div>
+        <div className="relative max-h-4/5 overflow-y-scroll bg-white no-scrollbar w-3/4 py-8">
+          <button
+            type="button"
+            className="text-black font-bold text-xl absolute right-2 top-2"
+            onClick={() => {
+              close();
+              resetStepOneData();
+            }}
+          >
+            ✕
+          </button>
+    
+          <div className="p-8 shadow-xs">
+            <StepIndicator currentStep={currentStep} direction="horizontal" />
+            {currentStep === 1 ? <Step1 /> : <Step2 />}
+          </div>
+        </div>
   );
 };
 
