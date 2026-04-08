@@ -8,6 +8,7 @@ import FormSelect from "~/Components/form/formSelect/FormSelect";
 import { useListStore } from "~/stores/listStore";
 import TagManager from "./TagManager";
 import Map from "../../UI/Map";
+import { Environment } from "~/utils/config/environment.config";
 import { useDraft } from "./useDraft";
 import UserSearchInput from "./UserSearchInput";
 import { enqueueSnackbar } from "notistack";
@@ -238,7 +239,7 @@ const EditListForm: React.FC<EditListFormProps> = ({ id, title, close }) => {
             Location <span className="text-red-500">*</span>
           </label>
           <Map
-            apiToken="REPLACE_WITH_VITE_MAPBOX_TOKEN"
+            apiToken={Environment.MAP_BOX_TOKEN}
             defaultValue={formatLocation(stepOneData.location)}
             onLocationSelected={(location) => setStepOneData({ location })}
             placeholder="Search for a city or location"
